@@ -1,0 +1,9 @@
+{
+  "ma_ticket": "TCK-102",
+  "tom_tat": "Ticket TCK-102 là yêu cầu tính năng mới (không phải bug, loại khac, mức nhẹ): hiển thị thời gian giao dự kiến (ETA) ngay dưới trạng thái trên trang chi tiết đơn, lấy từ field eta, hiện \"Đang cập nhật\" khi thiếu và theo GMT+7. Validator không có lỗi, nhưng định dạng ngày giờ, kiểu dữ liệu khi BE chưa trả ETA và hành vi khi đơn đã giao/hủy vẫn chưa được làm rõ.",
+  "can_hoi_lai": [
+    "Định dạng hiển thị ngày giờ của ETA (ví dụ dd/MM/yyyy HH:mm hay định dạng khác) chưa được nêu.",
+    "\"BE chưa trả về ETA\" nghĩa là field eta bị thiếu, là null, hay là chuỗi rỗng? Chưa rõ.",
+    "Khi đơn đã giao, đã hủy hoặc không còn ETA có ẩn dòng này không? Ticket chưa nói."
+  ]
+}

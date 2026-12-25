@@ -1,0 +1,5 @@
+{
+  "ma_ticket": "TCK-103",
+  "tom_tat": "Ticket TCK-103 (lỗi chức năng, nghiêm trọng): bấm nút \"Áp dụng\" liên tục làm gọi API nhiều lần và giảm giá bị trừ chồng lên, ảnh hưởng trực tiếp đến tiền khách. Dữ liệu 4 tiêu chí AC1–AC4 đầy đủ (bao gồm kiểm thử trên Chrome và Safari iOS), không có câu hỏi còn thiếu; kết quả validator không có lỗi.",
+  "can_hoi_lai": []
+}
