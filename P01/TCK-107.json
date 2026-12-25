@@ -1,0 +1,26 @@
+{
+  "ma_ticket": "TCK-107",
+  "trang_thai": "day_du",
+  "tieu_chi": [
+    {
+      "id": "AC1",
+      "can_cu": "Khi quán bấm \"Nhận đơn\", khách nhận push notification kèm trạng thái mới.",
+      "mo_ta": "Quán bấm \"Nhận đơn\"; khách nhận push notification hiển thị trạng thái mới của đơn."
+    },
+    {
+      "id": "AC2",
+      "can_cu": "Dùng Firebase Cloud Messaging cho cả Android và iOS.",
+      "mo_ta": "Push notification được gửi qua FCM và nhận được trên cả thiết bị Android lẫn iOS."
+    },
+    {
+      "id": "AC3",
+      "can_cu": "Notification bấm vào thì mở đúng trang đơn hàng đó.",
+      "mo_ta": "Bấm notification mở đúng trang chi tiết của đơn hàng vừa được nhận, không mở trang khác."
+    }
+  ],
+  "cau_hoi_con_thieu": [
+    "Nội dung cụ thể của notification (tiêu đề, nội dung) là gì và trạng thái mới hiển thị dưới dạng nào?",
+    "Khi app đang đóng hoặc chạy nền, notification có vẫn hiển thị và mở đúng trang đơn không? Chưa rõ phạm vi này.",
+    "Nếu khách tắt quyền thông báo hoặc chưa cài app thì xử lý thế nào? Ticket chưa nói."
+  ]
+}

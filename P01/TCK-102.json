@@ -1,0 +1,32 @@
+{
+  "ma_ticket": "TCK-102",
+  "trang_thai": "day_du",
+  "tieu_chi": [
+    {
+      "id": "AC1",
+      "can_cu": "Trang chi tiết đơn cần hiện thời gian giao dự kiến ngay dưới trạng thái đơn.",
+      "mo_ta": "Kiểm tra trang chi tiết đơn: thời gian giao dự kiến hiển thị ngay dưới trạng thái đơn."
+    },
+    {
+      "id": "AC2",
+      "can_cu": "Dữ liệu lấy từ field eta của API đơn hàng.",
+      "mo_ta": "Kiểm tra response API đơn hàng có field eta, và giá trị hiển thị khớp với eta."
+    },
+    {
+      "id": "AC3",
+      "can_cu": "Nếu BE chưa trả về ETA thì hiện \"Đang cập nhật\".",
+      "mo_ta": "Giả lập API trả eta rỗng/thiếu, kiểm tra UI hiển thị đúng chuỗi \"Đang cập nhật\"."
+    },
+    {
+      "id": "AC4",
+      "can_cu": "Giờ hiển thị theo múi giờ GMT+7.",
+      "mo_ta": "So sánh giờ hiển thị với eta đã đổi sang GMT+7, kiểm tra khớp, không lệch múi giờ."
+    }
+  ],
+  "cau_hoi_con_thieu": [
+    "Định dạng hiển thị ngày giờ cụ thể (ví dụ dd/MM/yyyy HH:mm) chưa được nêu.",
+    "Field eta trả về dạng chuỗi ISO 8601 có offset hay UTC (Z) chưa được nêu, ảnh hưởng cách quy đổi sang GMT+7.",
+    "Điều gì xảy ra nếu eta là giá trị không hợp lệ (không parse được) chưa được nêu.",
+    "Hành vi khi đơn ở trạng thái đã giao hoặc đã huỷ có cần ẩn ETA không chưa được nêu."
+  ]
+}

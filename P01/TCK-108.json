@@ -1,0 +1,27 @@
+{
+  "ma_ticket": "TCK-108",
+  "trang_thai": "thieu_thong_tin",
+  "tieu_chi": [
+    {
+      "id": "AC1",
+      "can_cu": "refactor gom về 1 component dùng chung",
+      "mo_ta": "Chỉ còn một định nghĩa OrderCard; home, lịch sử và admin đều import component đó, không còn bản copy. Kiểm tra bằng tìm kiếm mã trong repo."
+    },
+    {
+      "id": "AC2",
+      "can_cu": "Props giữ nguyên để khỏi sửa chỗ gọi.",
+      "mo_ta": "Chữ ký props của OrderCard không đổi, các chỗ gọi ở home, lịch sử và admin không cần sửa. Kiểm tra bằng diff file gọi và kết quả build."
+    },
+    {
+      "id": "AC3",
+      "can_cu": "Nhớ chạy lại snapshot test.",
+      "mo_ta": "Toàn bộ snapshot test liên quan OrderCard chạy và pass. Kiểm tra bằng lệnh test của dự án và xem kết quả."
+    }
+  ],
+  "cau_hoi_con_thieu": [
+    "Danh sách props hiện tại của OrderCard là gì? Ticket không liệt kê, nên tester không có gì để đối chiếu khi kiểm tra 'giữ nguyên'.",
+    "Ba bản copy ở home, lịch sử và admin có giống hệt nhau không? Nếu khác về hiển thị hoặc hành động, phải giữ hành vi của bản nào?",
+    "'Chạy lại snapshot test' nghĩa là snapshot cũ phải pass nguyên, hay được phép cập nhật snapshot? Nếu cập nhật, ai duyệt diff và theo tiêu chí nào?",
+    "Component dùng chung đặt ở thư mục nào trong repo?"
+  ]
+}
