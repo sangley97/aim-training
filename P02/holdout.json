@@ -1,0 +1,74 @@
+[
+  {
+    "id": "BR-01",
+    "noi_dung": "Logo nhà hàng bị méo khi xem trên màn hình điện thoại nhỏ.",
+    "loai": "loi_giao_dien",
+    "muc_do": "nhe"
+  },
+  {
+    "id": "BR-02",
+    "noi_dung": "Chữ trong ô tìm kiếm bị che một phần trên trình duyệt Safari iOS.",
+    "loai": "loi_giao_dien",
+    "muc_do": "trung_binh"
+  },
+  {
+    "id": "BR-03",
+    "noi_dung": "Nút Thêm vào giỏ không đổi màu khi người dùng di chuột vào.",
+    "loai": "loi_giao_dien",
+    "muc_do": "nhe"
+  },
+  {
+    "id": "BR-04",
+    "noi_dung": "Nút Thanh toán không phản hồi khi giỏ hàng có áp mã giảm giá, khiến người dùng không đặt được đơn.",
+    "loai": "loi_chuc_nang",
+    "muc_do": "nghiem_trong"
+  },
+  {
+    "id": "BR-05",
+    "noi_dung": "Tổng tiền trong giỏ hàng không cập nhật sau khi người dùng tăng hoặc giảm số lượng món.",
+    "loai": "loi_chuc_nang",
+    "muc_do": "trung_binh"
+  },
+  {
+    "id": "BR-06",
+    "noi_dung": "Địa chỉ giao hàng đã lưu bị mất sau khi người dùng chuyển sang tab khác rồi quay lại.",
+    "loai": "loi_chuc_nang",
+    "muc_do": "trung_binh"
+  },
+  {
+    "id": "BR-07",
+    "noi_dung": "Trang danh sách nhà hàng mất hơn 12 giây để tải khi kết nối mạng 4G.",
+    "loai": "hieu_nang",
+    "muc_do": "nghiem_trong"
+  },
+  {
+    "id": "BR-08",
+    "noi_dung": "Ứng dụng bị giật khi cuộn danh sách món ăn có nhiều hình ảnh.",
+    "loai": "hieu_nang",
+    "muc_do": "trung_binh"
+  },
+  {
+    "id": "BR-09",
+    "noi_dung": "Mã OTP xác nhận đăng nhập vẫn dùng lại được trong 24 giờ sau lần xác thực đầu tiên.",
+    "loai": "bao_mat",
+    "muc_do": "nghiem_trong"
+  },
+  {
+    "id": "BR-10",
+    "noi_dung": "Thông tin thẻ thanh toán bị ghi đầy đủ vào nhật ký lỗi gửi về máy chủ phân tích.",
+    "loai": "bao_mat",
+    "muc_do": "trung_binh"
+  },
+  {
+    "id": "BR-11",
+    "noi_dung": "Thông báo đẩy về đơn hàng đến chậm khoảng 30 phút sau khi cửa hàng xác nhận.",
+    "loai": "khac",
+    "muc_do": "trung_binh"
+  },
+  {
+    "id": "BR-12",
+    "noi_dung": "Trang điều khoản sử dụng vẫn hiển thị phiên bản cũ từ năm 2024.",
+    "loai": "khac",
+    "muc_do": "nhe"
+  }
+]
