@@ -1,0 +1,27 @@
+{
+  "ma_ticket": "TCK-101",
+  "trang_thai": "thieu_thong_tin",
+  "tieu_chi": [
+    {
+      "id": "AC1",
+      "can_cu": "Trên màn hình giỏ hàng, thêm nút \"Xoá hết\" nằm cạnh tổng tiền.",
+      "mo_ta": "Mở giỏ có sản phẩm, kiểm tra nút \"Xoá hết\" hiển thị cạnh tổng tiền trên màn hình giỏ hàng."
+    },
+    {
+      "id": "AC2",
+      "can_cu": "Khi bấm, app hiện hộp thoại xác nhận một lần trước khi xoá.",
+      "mo_ta": "Bấm \"Xoá hết\", kiểm tra hộp thoại xác nhận hiện đúng một lần và giỏ chưa bị xoá trước khi xác nhận."
+    },
+    {
+      "id": "AC3",
+      "can_cu": "Giỏ trống thì ẩn nút này đi.",
+      "mo_ta": "Đưa giỏ về trạng thái trống, kiểm tra nút \"Xoá hết\" không còn hiển thị."
+    }
+  ],
+  "cau_hoi_con_thieu": [
+    "Bấm \"Huỷ\" trong hộp thoại xác nhận thì giỏ hàng có giữ nguyên không?",
+    "Sau khi xoá xong, app có hiện thông báo hay cho phép hoàn tác không?",
+    "\"Giỏ trống\" nghĩa là chỉ sau khi xoá hết, hay cả trường hợp giỏ trống ngay từ đầu?",
+    "Ticket chưa nói rõ nền tảng áp dụng (web, Android, iOS) và vị trí chính xác của nút so với tổng tiền."
+  ]
+}

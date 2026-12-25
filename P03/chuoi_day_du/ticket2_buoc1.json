@@ -1,0 +1,32 @@
+{
+  "ma_ticket": "TCK-102",
+  "trang_thai": "thieu_thong_tin",
+  "tieu_chi": [
+    {
+      "id": "AC1",
+      "can_cu": "Trang chi tiết đơn cần hiện thời gian giao dự kiến ngay dưới trạng thái đơn.",
+      "mo_ta": "Trang chi tiết đơn hiển thị thời gian giao dự kiến ngay dưới trạng thái đơn. Test: mở đơn có ETA, kiểm tra ETA nằm ngay dưới dòng trạng thái."
+    },
+    {
+      "id": "AC2",
+      "can_cu": "Dữ liệu lấy từ field eta của API đơn hàng.",
+      "mo_ta": "Giá trị ETA hiển thị lấy từ field eta của API đơn hàng. Test: so sánh giá trị trên giao diện với field eta trong response API."
+    },
+    {
+      "id": "AC3",
+      "can_cu": "Nếu BE chưa trả về ETA thì hiện \"Đang cập nhật\".",
+      "mo_ta": "Khi API không trả về ETA, hiển thị đúng chuỗi \"Đang cập nhật\". Test: giả lập response không có eta, kiểm tra text hiển thị."
+    },
+    {
+      "id": "AC4",
+      "can_cu": "Giờ hiển thị theo múi giờ GMT+7.",
+      "mo_ta": "Thời gian ETA hiển thị theo GMT+7. Test: dùng ETA có mốc UTC đã biết, kiểm tra giờ hiển thị lệch đúng +7 giờ."
+    }
+  ],
+  "cau_hoi_con_thieu": [
+    "Định dạng hiển thị ngày giờ của ETA (ví dụ dd/MM/yyyy HH:mm hay định dạng khác) chưa được nêu.",
+    "\"BE chưa trả về ETA\" nghĩa là field eta bị thiếu, là null, hay là chuỗi rỗng? Chưa rõ.",
+    "API trả eta ở dạng nào (ISO 8601 có offset, UTC, hay timestamp)? Điều này ảnh hưởng cách đổi sang GMT+7.",
+    "Khi đơn đã giao, đã hủy hoặc không còn ETA có ẩn dòng này không? Ticket chưa nói."
+  ]
+}
