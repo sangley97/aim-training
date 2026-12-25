@@ -1,0 +1,34 @@
+{
+  "ma_ticket": "TCK-104",
+  "trang_thai": "thieu_thong_tin",
+  "tieu_chi": [
+    {
+      "id": "AC1",
+      "can_cu": "Khách đang chọn COD có thể chuyển sang trả MoMo trước khi quán nhận đơn.",
+      "mo_ta": "Tạo đơn COD, chọn chuyển sang MoMo trước khi quán nhận; xác nhận đơn được chuyển sang thanh toán online."
+    },
+    {
+      "id": "AC2",
+      "can_cu": "BE đã có endpoint tạo link, FE gọi tiếp và redirect.",
+      "mo_ta": "Gọi endpoint tạo link MoMo với đơn COD hợp lệ; nhận link thanh toán và kiểm tra FE redirect tới link đó."
+    },
+    {
+      "id": "AC3",
+      "can_cu": "Dùng sandbox để test",
+      "mo_ta": "Cấu hình môi trường MoMo sandbox; toàn bộ giao dịch test COD→MoMo chạy trên sandbox, không gọi production."
+    },
+    {
+      "id": "AC4",
+      "can_cu": "nhớ xử lý case khách huỷ giữa chừng.",
+      "mo_ta": "Tạo link MoMo, huỷ giữa chừng trên trang sandbox; kiểm tra đơn xử lý đúng quy tắc đã thống nhất (xem câu hỏi 1)."
+    }
+  ],
+  "cau_hoi_con_thieu": [
+    "Khi khách huỷ giữa chừng, đơn giữ phương thức COD hay bị huỷ? Trạng thái đơn và thanh toán được đặt thế nào?",
+    "Khi MoMo thanh toán thành công, đơn chuyển sang trạng thái nào và phương thức thanh toán ghi là gì?",
+    "Khi thanh toán thất bại hoặc hết thời gian chờ, hệ thống xử lý ra sao?",
+    "Cơ chế xác nhận kết quả thanh toán: BE nhận IPN/callback từ MoMo hay FE hỏi trạng thái? Yêu cầu chống trùng lặp?",
+    "Giới hạn 'trước khi quán nhận đơn' được kiểm tra ở đâu và xử lý thế nào nếu quán đã nhận đơn lúc khách đang thanh toán?",
+    "Có yêu cầu về số tiền, phí, hoàn tiền hoặc đối soát khi đơn đã chuyển sang MoMo không?"
+  ]
+}

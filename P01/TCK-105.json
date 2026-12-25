@@ -1,0 +1,30 @@
+{
+  "ma_ticket": "TCK-105",
+  "trang_thai": "thieu_thong_tin",
+  "tieu_chi": [
+    {
+      "id": "AC1",
+      "can_cu": "Làm bộ lọc \"Quán gần tôi\" ở trang danh sách quán.",
+      "mo_ta": "Mở trang danh sách quán, kiểm tra có bộ lọc tên \"Quán gần tôi\" hiển thị và bấm được."
+    },
+    {
+      "id": "AC2",
+      "can_cu": "Lấy vị trí của user rồi sắp xếp quán theo khoảng cách",
+      "mo_ta": "Cho phép định vị trên trình duyệt, bấm \"Quán gần tôi\", kiểm tra app lấy được toạ độ hiện tại của user."
+    },
+    {
+      "id": "AC3",
+      "can_cu": "sắp xếp quán theo khoảng cách từ gần đến xa.",
+      "mo_ta": "Với toạ độ user đã biết, kiểm tra danh sách quán xếp từ gần đến xa theo khoảng cách."
+    }
+  ],
+  "cau_hoi_con_thieu": [
+    "Khi user từ chối quyền vị trí hoặc không lấy được vị trí thì hiển thị gì, và bộ lọc có bị vô hiệu không?",
+    "Khoảng cách tính theo đường chim bay (Haversine) hay theo đường đi thực tế?",
+    "Quán chưa có toạ độ hoặc toạ độ không hợp lệ thì hiển thị ở đâu trong danh sách, hay bị ẩn?",
+    "Có hiển thị số khoảng cách (ví dụ km) trên từng quán không?",
+    "Vị trí user được lấy một lần khi bấm bộ lọc hay cập nhật liên tục khi user di chuyển?",
+    "Bộ lọc \"Quán gần tôi\" có kết hợp được với bộ lọc khác, hoặc có giới hạn bán kính tối đa không?",
+    "Bỏ bộ lọc \"Quán gần tôi\" thì danh sách quay về thứ tự mặc định nào?"
+  ]
+}

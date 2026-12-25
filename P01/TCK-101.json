@@ -1,0 +1,30 @@
+{
+  "ma_ticket": "TCK-101",
+  "trang_thai": "thieu_thong_tin",
+  "tieu_chi": [
+    {
+      "id": "AC1",
+      "can_cu": "Trên màn hình giỏ hàng, thêm nút \"Xoá hết\" nằm cạnh tổng tiền.",
+      "mo_ta": "Mở giỏ có sản phẩm, kiểm tra nút \"Xoá hết\" hiển thị trên màn hình giỏ, nằm cạnh khu vực tổng tiền."
+    },
+    {
+      "id": "AC2",
+      "can_cu": "Khi bấm, app hiện hộp thoại xác nhận một lần trước khi xoá.",
+      "mo_ta": "Bấm \"Xoá hết\", kiểm tra hộp thoại xác nhận hiện đúng một lần và giỏ chưa bị xoá trước khi xác nhận."
+    },
+    {
+      "id": "AC3",
+      "can_cu": "Giỏ trống thì ẩn nút này đi.",
+      "mo_ta": "Xoá lần lượt hết sản phẩm hoặc mở giỏ trống, kiểm tra nút \"Xoá hết\" không hiển thị."
+    }
+  ],
+  "cau_hoi_con_thieu": [
+    "Bấm hủy trong hộp thoại xác nhận thì giỏ hàng giữ nguyên, đúng không?",
+    "Nội dung và nút trong hộp thoại xác nhận cần ghi gì (ví dụ \"Xác nhận\" / \"Huỷ\")?",
+    "Sau khi xoá hết, màn hình giỏ hiển thị thông báo gì (ví dụ \"Giỏ hàng trống\")?",
+    "Nút \"Xoá hết\" nằm bên trái hay bên phải tổng tiền, và trên nền tảng nào (web, Android, iOS)?",
+    "Khi giỏ vừa về trống (sau khi xoá từng món), nút ẩn ngay lập tức hay sau khi tải lại màn hình?",
+    "Xoá hết có hoàn tác (undo) được không, hay xoá là vĩnh viễn?",
+    "Khi người dùng chưa đăng nhập, giỏ hàng lưu ở đâu và nút có áp dụng tương tự không?"
+  ]
+}

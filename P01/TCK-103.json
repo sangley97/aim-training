@@ -1,0 +1,27 @@
+{
+  "ma_ticket": "TCK-103",
+  "trang_thai": "day_du",
+  "tieu_chi": [
+    {
+      "id": "AC1",
+      "can_cu": "Bấm nút \"Áp dụng\" liên tục thì gọi API nhiều lần, tổng tiền bị trừ giảm giá chồng lên.",
+      "mo_ta": "Bấm liên tiếp nhiều lần nút \"Áp dụng\" chỉ gửi đúng 1 request API và tổng tiền chỉ bị trừ giảm giá một lần."
+    },
+    {
+      "id": "AC2",
+      "can_cu": "Disable nút khi đang loading",
+      "mo_ta": "Khi request áp mã đang chạy, nút \"Áp dụng\" ở trạng thái disabled và không bấm được; kiểm tra thuộc tính disabled và trạng thái loading."
+    },
+    {
+      "id": "AC3",
+      "can_cu": "chặn request trùng",
+      "mo_ta": "Khi đang có request áp mã chưa xong, các lần bấm thêm không phát sinh request mới; kiểm tra Network tab chỉ có 1 request."
+    },
+    {
+      "id": "AC4",
+      "can_cu": "Test lại trên Chrome và Safari iOS.",
+      "mo_ta": "Thực hiện các bước AC1–AC3 trên Chrome (desktop) và Safari iOS, kết quả đều đạt."
+    }
+  ],
+  "cau_hoi_con_thieu": []
+}

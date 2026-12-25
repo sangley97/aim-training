@@ -1,0 +1,30 @@
+{
+  "ma_ticket": "TCK-106",
+  "trang_thai": "thieu_thong_tin",
+  "tieu_chi": [
+    {
+      "id": "AC1",
+      "can_cu": "Thêm card \"DT hôm nay\" và nút export CSV vào dashboard admin.",
+      "mo_ta": "Kiểm tra trên dashboard admin: có card hiển thị nhãn \"DT hôm nay\" và có nút export CSV."
+    },
+    {
+      "id": "AC2",
+      "can_cu": "Số liệu lấy từ bảng orders, nhớ bỏ đơn cancel.",
+      "mo_ta": "So sánh số trên card \"DT hôm nay\" với tổng đơn hôm nay trong bảng orders, đã loại trừ đơn có trạng thái cancel."
+    },
+    {
+      "id": "AC3",
+      "can_cu": "Làm xong thì nhớ sửa lại cái chart cũ đang bị lệch.",
+      "mo_ta": "Mở chart cũ trên dashboard admin và kiểm tra các cột/điểm dữ liệu hiển thị đúng vị trí, không lệch so với số liệu gốc."
+    }
+  ],
+  "cau_hoi_con_thieu": [
+    "\"Hôm nay\" tính theo múi giờ nào, và mốc bắt đầu/kết thúc ngày là lúc mấy giờ?",
+    "\"DT\" là doanh thu tính theo tổng tiền đơn hàng, đã gồm hay chưa gồm thuế, phí ship, giảm giá?",
+    "Trạng thái nào được coi là \"cancel\" (ví dụ cancelled, canceled, đã hủy)?",
+    "Nút export CSV xuất dữ liệu gì: chỉ số doanh thu của card, hay toàn bộ danh sách orders? Có áp dụng bộ lọc ngày không?",
+    "Định dạng CSV cụ thể (tên cột, mã hóa UTF-8, dấu phân cách) có yêu cầu gì không?",
+    "\"Chart cũ đang bị lệch\" là lệch ở điểm nào (trục, nhãn, dữ liệu, hay giao diện)? Mong đợi hiển thị đúng như thế nào?",
+    "Chart cũ nào cụ thể (tên hoặc vị trí trên dashboard)?"
+  ]
+}
