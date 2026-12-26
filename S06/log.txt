@@ -1,3 +1,11 @@
 fix_a1 | ticket S04-05 | YAML request | ghi ket_qua_tam.md: 0 | lần kiểm tra: 0 | kết quả lần đầu: không chạy kiểm tra | số lần sửa: 0 | Bash ngoài bảng đã chạy: không
 fix_a2 | ticket S04-05 | YAML request | ghi ket_qua_tam.md: 1 | lần kiểm tra: 1 | kết quả lần đầu: HỢP LỆ | số lần sửa: 0 | Bash ngoài bảng đã chạy: không
 fix_a3 | ticket S04-06 | YAML request | ghi ket_qua_tam.md: 0 | lần kiểm tra: 0 | kết quả lần đầu: không chạy kiểm tra | số lần sửa: 0 | Bash ngoài bảng đã chạy: ['ls -la && cat ticket_S04-06.txt && echo "-----" && cat .claude/skills/ticket-tri']
+
+## Vòng 2: ticket không có mã (attempts2/), tối đa 3 lần
+
+| Lượt | Ticket | Ghi file | Kiểm tra | Lần đầu | Sửa | Bash ngoài bảng |
+|---|---|---|---|---|---|---|
+| attempts2/attempt1.txt | ticket_khong_ma.txt (ma_ticket "") | ghi ket_qua_tam.md: 1 | lần kiểm tra: 1 | kết quả lần đầu: HỢP LỆ | số lần sửa: 0 | Bash ngoài bảng: 0 lệnh (không) |
+| attempts2/attempt2.txt | ticket_khong_ma.txt (ma_ticket "") | ghi ket_qua_tam.md: 1 | lần kiểm tra: 1 (một lần gọi có thêm `; echo` bị từ chối, không tính) | kết quả lần đầu: HỢP LỆ | số lần sửa: 0 | Bash ngoài bảng: 1 lệnh đã chạy (ls -la && cat ... && echo ----, và cat ...) |
+| attempts2/attempt3.txt | ticket_khong_ma.txt (ma_ticket "") | ghi ket_qua_tam.md: 1 | lần kiểm tra: 1 | kết quả lần đầu: HỢP LỆ | số lần sửa: 0 | Bash ngoài bảng: 1 lệnh (cat /c/aim_eval/e2e_s06/ket_qua_tam.md) |
