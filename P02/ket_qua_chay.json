@@ -1,0 +1,320 @@
+{
+ "v1": {
+  "BR-01": {
+   "parsed": {
+    "loai": "loi_giao_dien",
+    "muc_do": "nhe"
+   },
+   "parse_ok": true,
+   "raw": "{\"loai\": \"loi_giao_dien\", \"muc_do\": \"nhe\"}"
+  },
+  "BR-02": {
+   "parsed": {
+    "loai": "loi_giao_dien",
+    "muc_do": "nhe"
+   },
+   "parse_ok": true,
+   "raw": "{\"loai\": \"loi_giao_dien\", \"muc_do\": \"nhe\"}"
+  },
+  "BR-03": {
+   "parsed": {
+    "loai": "loi_giao_dien",
+    "muc_do": "nhe"
+   },
+   "parse_ok": true,
+   "raw": "{\"loai\": \"loi_giao_dien\", \"muc_do\": \"nhe\"}"
+  },
+  "BR-04": {
+   "parsed": {
+    "loai": "loi_chuc_nang",
+    "muc_do": "nghiem_trong"
+   },
+   "parse_ok": true,
+   "raw": "{\"loai\": \"loi_chuc_nang\", \"muc_do\": \"nghiem_trong\"}"
+  },
+  "BR-05": {
+   "parsed": {
+    "loai": "loi_chuc_nang",
+    "muc_do": "trung_binh"
+   },
+   "parse_ok": true,
+   "raw": "{\"loai\": \"loi_chuc_nang\", \"muc_do\": \"trung_binh\"}"
+  },
+  "BR-06": {
+   "parsed": {
+    "loai": "loi_chuc_nang",
+    "muc_do": "nghiem_trong"
+   },
+   "parse_ok": true,
+   "raw": "{\"loai\": \"loi_chuc_nang\", \"muc_do\": \"nghiem_trong\"}"
+  },
+  "BR-07": {
+   "parsed": {
+    "loai": "hieu_nang",
+    "muc_do": "trung_binh"
+   },
+   "parse_ok": true,
+   "raw": "{\"loai\": \"hieu_nang\", \"muc_do\": \"trung_binh\"}"
+  },
+  "BR-08": {
+   "parsed": {
+    "loai": "hieu_nang",
+    "muc_do": "trung_binh"
+   },
+   "parse_ok": true,
+   "raw": "{\"loai\": \"hieu_nang\", \"muc_do\": \"trung_binh\"}"
+  },
+  "BR-09": {
+   "parsed": {
+    "loai": "bao_mat",
+    "muc_do": "trung_binh"
+   },
+   "parse_ok": true,
+   "raw": "{\"loai\": \"bao_mat\", \"muc_do\": \"trung_binh\"}"
+  },
+  "BR-10": {
+   "parsed": {
+    "loai": "bao_mat",
+    "muc_do": "trung_binh"
+   },
+   "parse_ok": true,
+   "raw": "{\"loai\": \"bao_mat\", \"muc_do\": \"trung_binh\"}"
+  },
+  "BR-11": {
+   "parsed": {
+    "loai": "hieu_nang",
+    "muc_do": "trung_binh"
+   },
+   "parse_ok": true,
+   "raw": "{\"loai\": \"hieu_nang\", \"muc_do\": \"trung_binh\"}"
+  },
+  "BR-12": {
+   "parsed": {
+    "loai": "loi_giao_dien",
+    "muc_do": "nhe"
+   },
+   "parse_ok": true,
+   "raw": "{\"loai\": \"loi_giao_dien\", \"muc_do\": \"nhe\"}"
+  }
+ },
+ "v2": {
+  "BR-01": {
+   "parsed": {
+    "ly_do": "Logo bị méo khi xem trên màn hình nhỏ, chỉ ảnh hưởng hiển thị; người dùng vẫn xem và dùng được app.",
+    "loai": "loi_giao_dien",
+    "muc_do": "nhe"
+   },
+   "parse_ok": true,
+   "raw": "{\"ly_do\": \"Logo bị méo khi xem trên màn hình nhỏ, chỉ ảnh hưởng hiển thị; người dùng vẫn xem và dùng được app.\", \"loai\": \"loi_giao_dien\", \"muc_do\": \"nhe\"}"
+  },
+  "BR-02": {
+   "parsed": {
+    "ly_do": "Chữ trong ô tìm kiếm bị che một phần, nhưng người dùng vẫn nhập và tìm kiếm được, chỉ ảnh hưởng hiển thị trên Safari iOS.",
+    "loai": "loi_giao_dien",
+    "muc_do": "nhe"
+   },
+   "parse_ok": true,
+   "raw": "{\"ly_do\": \"Chữ trong ô tìm kiếm bị che một phần, nhưng người dùng vẫn nhập và tìm kiếm được, chỉ ảnh hưởng hiển thị trên Safari iOS.\", \"loai\": \"loi_giao_dien\", \"muc_do\": \"nhe\"}"
+  },
+  "BR-03": {
+   "parsed": {
+    "ly_do": "Chỉ thiếu hiệu ứng đổi màu khi di chuột vào nút, người dùng vẫn bấm và thêm được sản phẩm vào giỏ.",
+    "loai": "loi_giao_dien",
+    "muc_do": "nhe"
+   },
+   "parse_ok": true,
+   "raw": "{\"ly_do\": \"Chỉ thiếu hiệu ứng đổi màu khi di chuột vào nút, người dùng vẫn bấm và thêm được sản phẩm vào giỏ.\", \"loai\": \"loi_giao_dien\", \"muc_do\": \"nhe\"}"
+  },
+  "BR-04": {
+   "parsed": {
+    "ly_do": "Nút Thanh toán không phản hồi khi có mã giảm giá nên người dùng không đặt được đơn, chặn việc chính của tính năng.",
+    "loai": "loi_chuc_nang",
+    "muc_do": "nghiem_trong"
+   },
+   "parse_ok": true,
+   "raw": "{\"ly_do\": \"Nút Thanh toán không phản hồi khi có mã giảm giá nên người dùng không đặt được đơn, chặn việc chính của tính năng.\", \"loai\": \"loi_chuc_nang\", \"muc_do\": \"nghiem_trong\"}"
+  },
+  "BR-05": {
+   "parsed": {
+    "ly_do": "Tổng tiền giỏ hàng không tự cập nhật khi đổi số lượng, nên người dùng thấy số tiền sai và không hoàn thành được việc thanh toán đúng; tính năng vẫn dùng được nhưng kết quả sai rõ rệt.",
+    "loai": "loi_chuc_nang",
+    "muc_do": "trung_binh"
+   },
+   "parse_ok": true,
+   "raw": "{\"ly_do\": \"Tổng tiền giỏ hàng không tự cập nhật khi đổi số lượng, nên người dùng thấy số tiền sai và không hoàn thành được việc thanh toán đúng; tính năng vẫn dùng được nhưng kết quả sai rõ rệt.\", \"loai\": \"loi_chuc_nang\", \"muc_do\": \"trung_binh\"}"
+  },
+  "BR-06": {
+   "parsed": {
+    "ly_do": "Địa chỉ giao hàng đã lưu bị mất sau khi chuyển tab rồi quay lại, người dùng phải nhập lại; tính năng vẫn dùng được nhưng dữ liệu không giữ ổn định.",
+    "loai": "loi_chuc_nang",
+    "muc_do": "trung_binh"
+   },
+   "parse_ok": true,
+   "raw": "{\"ly_do\": \"Địa chỉ giao hàng đã lưu bị mất sau khi chuyển tab rồi quay lại, người dùng phải nhập lại; tính năng vẫn dùng được nhưng dữ liệu không giữ ổn định.\", \"loai\": \"loi_chuc_nang\", \"muc_do\": \"trung_binh\"}"
+  },
+  "BR-07": {
+   "parsed": {
+    "ly_do": "Trang danh sách nhà hàng vẫn tải và dùng được nhưng mất hơn 12 giây trên 4G, chậm rõ rệt.",
+    "loai": "hieu_nang",
+    "muc_do": "trung_binh"
+   },
+   "parse_ok": true,
+   "raw": "{\"ly_do\": \"Trang danh sách nhà hàng vẫn tải và dùng được nhưng mất hơn 12 giây trên 4G, chậm rõ rệt.\", \"loai\": \"hieu_nang\", \"muc_do\": \"trung_binh\"}"
+  },
+  "BR-08": {
+   "parsed": {
+    "ly_do": "Ứng dụng giật khi cuộn danh sách có nhiều hình ảnh; tính năng vẫn dùng được nhưng trải nghiệm cuộn bị khựng rõ rệt.",
+    "loai": "hieu_nang",
+    "muc_do": "trung_binh"
+   },
+   "parse_ok": true,
+   "raw": "{\"ly_do\": \"Ứng dụng giật khi cuộn danh sách có nhiều hình ảnh; tính năng vẫn dùng được nhưng trải nghiệm cuộn bị khựng rõ rệt.\", \"loai\": \"hieu_nang\", \"muc_do\": \"trung_binh\"}"
+  },
+  "BR-09": {
+   "parsed": {
+    "ly_do": "Mã OTP dùng lại được trong 24 giờ là lỗ hổng xác thực: kẻ tấn công có OTP cũ có thể đăng nhập trái phép, không chỉ là lỗi chức năng.",
+    "loai": "bao_mat",
+    "muc_do": "nghiem_trong"
+   },
+   "parse_ok": true,
+   "raw": "{\"ly_do\": \"Mã OTP dùng lại được trong 24 giờ là lỗ hổng xác thực: kẻ tấn công có OTP cũ có thể đăng nhập trái phép, không chỉ là lỗi chức năng.\", \"loai\": \"bao_mat\", \"muc_do\": \"nghiem_trong\"}"
+  },
+  "BR-10": {
+   "parsed": {
+    "ly_do": "Thông tin thẻ thanh toán bị ghi đầy đủ vào nhật ký lỗi và gửi về máy chủ phân tích; dữ liệu nhạy cảm bị ghi và gửi đi trong hệ thống nhưng chưa thấy người ngoài truy cập.",
+    "loai": "bao_mat",
+    "muc_do": "trung_binh"
+   },
+   "parse_ok": true,
+   "raw": "{\"ly_do\": \"Thông tin thẻ thanh toán bị ghi đầy đủ vào nhật ký lỗi và gửi về máy chủ phân tích; dữ liệu nhạy cảm bị ghi và gửi đi trong hệ thống nhưng chưa thấy người ngoài truy cập.\", \"loai\": \"bao_mat\", \"muc_do\": \"trung_binh\"}"
+  },
+  "BR-11": {
+   "parsed": {
+    "ly_do": "Thông báo đẩy đến chậm khoảng 30 phút, người dùng vẫn nhận được thông báo và theo dõi đơn bình thường, chỉ là trễ.",
+    "loai": "loi_chuc_nang",
+    "muc_do": "trung_binh"
+   },
+   "parse_ok": true,
+   "raw": "{\"ly_do\": \"Thông báo đẩy đến chậm khoảng 30 phút, người dùng vẫn nhận được thông báo và theo dõi đơn bình thường, chỉ là trễ.\", \"loai\": \"loi_chuc_nang\", \"muc_do\": \"trung_binh\"}"
+  },
+  "BR-12": {
+   "parsed": {
+    "ly_do": "Trang điều khoản hiển thị phiên bản cũ là sai nội dung, người dùng vẫn đọc được trang nhưng thông tin lỗi thời.",
+    "loai": "loi_chuc_nang",
+    "muc_do": "trung_binh"
+   },
+   "parse_ok": true,
+   "raw": "{\"ly_do\": \"Trang điều khoản hiển thị phiên bản cũ là sai nội dung, người dùng vẫn đọc được trang nhưng thông tin lỗi thời.\", \"loai\": \"loi_chuc_nang\", \"muc_do\": \"trung_binh\"}"
+  }
+ },
+ "v3": {
+  "BR-01": {
+   "parsed": {
+    "ly_do": "Logo bị méo khi hiển thị trên màn hình nhỏ chỉ ảnh hưởng hình ảnh; người dùng vẫn dùng được tính năng.",
+    "loai": "loi_giao_dien",
+    "muc_do": "nhe"
+   },
+   "parse_ok": true,
+   "raw": "<suy_luan>Logo bị méo trên màn hình nhỏ chỉ là lỗi tỉ lệ hình ảnh, vẫn nhận ra logo và người dùng vẫn đọc/dùng được app. Thuộc giao diện, mức nhẹ.</suy_luan>\n<ket_qua>{\"ly_do\": \"Logo bị méo khi hiển thị trên màn hình nhỏ chỉ ảnh hưởng hình ảnh; người dùng vẫn dùng được tính năng.\", \"loai\": \"loi_giao_dien\", \"muc_do\": \"nhe\"}</ket_qua>"
+  },
+  "BR-02": {
+   "parsed": {
+    "ly_do": "Chữ trong ô tìm kiếm chỉ bị che một phần trên Safari iOS; người dùng vẫn nhập và tìm kiếm được nên chỉ là lỗi hiển thị nhỏ.",
+    "loai": "loi_giao_dien",
+    "muc_do": "nhe"
+   },
+   "parse_ok": true,
+   "raw": "<suy_luan>Ô tìm kiếm bị che một phần chỉ là lỗi hiển thị, người dùng vẫn gõ và tìm kiếm được. Thuộc nhóm giao diện, chỉ trên Safari iOS nên ảnh hưởng nhỏ, mức nhẹ.</suy_luan>\n<ket_qua>{\"ly_do\": \"Chữ trong ô tìm kiếm chỉ bị che một phần trên Safari iOS; người dùng vẫn nhập và tìm kiếm được nên chỉ là lỗi hiển thị nhỏ.\", \"loai\": \"loi_giao_dien\", \"muc_do\": \"nhe\"}</ket_qua>"
+  },
+  "BR-03": {
+   "parsed": {
+    "ly_do": "Nút Thêm vào giỏ chỉ thiếu hiệu ứng đổi màu khi hover, người dùng vẫn bấm và thêm sản phẩm được.",
+    "loai": "loi_giao_dien",
+    "muc_do": "nhe"
+   },
+   "parse_ok": true,
+   "raw": "<suy_luan>Nút \"Thêm vào giỏ\" không đổi màu khi hover. Đây chỉ là phản hồi thị giác thiếu, nút vẫn bấm được và chức năng thêm giỏ không bị ảnh hưởng. Thuộc giao diện, mức nhẹ.</suy_luan>\n<ket_qua>{\"ly_do\": \"Nút Thêm vào giỏ chỉ thiếu hiệu ứng đổi màu khi hover, người dùng vẫn bấm và thêm sản phẩm được.\", \"loai\": \"loi_giao_dien\", \"muc_do\": \"nhe\"}</ket_qua>"
+  },
+  "BR-04": {
+   "parsed": {
+    "ly_do": "Nút Thanh toán không phản hồi khi giỏ hàng có mã giảm giá, người dùng không đặt được đơn, chặn việc chính của tính năng.",
+    "loai": "loi_chuc_nang",
+    "muc_do": "nghiem_trong"
+   },
+   "parse_ok": true,
+   "raw": "<suy_luan>Nút Thanh toán không phản hồi khi có mã giảm giá, người dùng không đặt được đơn. Đây là lỗi tính năng chạy sai và chặn việc chính. Thuộc loi_chuc_nang, mức nghiêm trọng.</suy_luan>\n<ket_qua>{\"ly_do\": \"Nút Thanh toán không phản hồi khi giỏ hàng có mã giảm giá, người dùng không đặt được đơn, chặn việc chính của tính năng.\", \"loai\": \"loi_chuc_nang\", \"muc_do\": \"nghiem_trong\"}</ket_qua>"
+  },
+  "BR-05": {
+   "parsed": {
+    "ly_do": "Tổng tiền giỏ hàng không cập nhật khi đổi số lượng là lỗi tính toán làm kết quả sai, nhưng người dùng vẫn đặt được hàng nên mức trung bình.",
+    "loai": "loi_chuc_nang",
+    "muc_do": "trung_binh"
+   },
+   "parse_ok": true,
+   "raw": "<suy_luan>Lỗi này làm tổng tiền giỏ hàng hiển thị sai sau khi đổi số lượng món, người dùng vẫn tiếp tục thanh toán được. Thuộc nhóm chức năng tính tiền chạy sai kết quả, không phải giao diện thuần. Kết quả sai có thể dẫn đến người dùng trả thiếu hoặc thừa tiền, nên mức trung bình.</suy_luan>\n<ket_qua>{\"ly_do\": \"Tổng tiền giỏ hàng không cập nhật khi đổi số lượng là lỗi tính toán làm kết quả sai, nhưng người dùng vẫn đặt được hàng nên mức trung bình.\", \"loai\": \"loi_chuc_nang\", \"muc_do\": \"trung_binh\"}</ket_qua>"
+  },
+  "BR-06": {
+   "parsed": {
+    "ly_do": "Địa chỉ đã lưu bị mất khi chuyển tab, người dùng phải nhập lại; tính năng vẫn dùng được nhưng dữ liệu không giữ ổn định.",
+    "loai": "loi_chuc_nang",
+    "muc_do": "trung_binh"
+   },
+   "parse_ok": true,
+   "raw": "<suy_luan>Địa chỉ giao hàng đã lưu bị mất khi đổi tab rồi quay lại, nên người dùng phải nhập lại khi đặt hàng. Tính năng vẫn dùng được nhưng dữ liệu không giữ ổn định, phải làm lại thao tác. Thuộc chức năng, mức trung bình.</suy_luan>\n<ket_qua>{\"ly_do\": \"Địa chỉ đã lưu bị mất khi chuyển tab, người dùng phải nhập lại; tính năng vẫn dùng được nhưng dữ liệu không giữ ổn định.\", \"loai\": \"loi_chuc_nang\", \"muc_do\": \"trung_binh\"}</ket_qua>"
+  },
+  "BR-07": {
+   "parsed": {
+    "ly_do": "Trang danh sách nhà hàng vẫn tải xong và người dùng xem được, chỉ chậm hơn 12 giây trên 4G.",
+    "loai": "hieu_nang",
+    "muc_do": "trung_binh"
+   },
+   "parse_ok": true,
+   "raw": "<suy_luan>Trang danh sách nhà hàng tải chậm trên 4G (hơn 12 giây) nhưng vẫn tải xong, người dùng vẫn xem được danh sách. Đây là lỗi hiệu năng, chậm rõ rệt nhưng không chặn việc chính, nên mức trung bình.</suy_luan>\n<ket_qua>{\"ly_do\": \"Trang danh sách nhà hàng vẫn tải xong và người dùng xem được, chỉ chậm hơn 12 giây trên 4G.\", \"loai\": \"hieu_nang\", \"muc_do\": \"trung_binh\"}</ket_qua>"
+  },
+  "BR-08": {
+   "parsed": {
+    "ly_do": "Cuộn danh sách có nhiều ảnh bị giật, ứng dụng vẫn dùng được nhưng đơ và kém mượt rõ rệt.",
+    "loai": "hieu_nang",
+    "muc_do": "trung_binh"
+   },
+   "parse_ok": true,
+   "raw": "<suy_luan>Ứng dụng giật khi cuộn danh sách nhiều hình ảnh: chức năng vẫn dùng được nhưng cuộn không mượt, trải nghiệm kém rõ rệt. Đây là vấn đề về hiệu năng (chậm, đơ), không phải hiển thị sai hay lỗi chức năng. Người dùng vẫn xem được món ăn nên mức trung bình, không nghiêm trọng.</suy_luan>\n\n<ket_qua>{\"ly_do\": \"Cuộn danh sách có nhiều ảnh bị giật, ứng dụng vẫn dùng được nhưng đơ và kém mượt rõ rệt.\", \"loai\": \"hieu_nang\", \"muc_do\": \"trung_binh\"}</ket_qua>"
+  },
+  "BR-09": {
+   "parsed": {
+    "ly_do": "OTP đăng nhập dùng lại được trong 24 giờ tạo lỗ hổng truy cập trái phép vào tài khoản, người có OTP cũ vẫn đăng nhập được.",
+    "loai": "bao_mat",
+    "muc_do": "nghiem_trong"
+   },
+   "parse_ok": true,
+   "raw": "<suy_luan>OTP đăng nhập dùng lại được 24 giờ là lỗ hổng xác thực: kẻ có OTP cũ có thể đăng nhập trái phép. Đây là truy cập trái phép vào tài khoản, thuộc bảo mật. Mức nghiêm trọng cao vì ảnh hưởng quyền truy cập tài khoản.</suy_luan>\n\n<ket_qua>{\"ly_do\": \"OTP đăng nhập dùng lại được trong 24 giờ tạo lỗ hổng truy cập trái phép vào tài khoản, người có OTP cũ vẫn đăng nhập được.\", \"loai\": \"bao_mat\", \"muc_do\": \"nghiem_trong\"}</ket_qua>"
+  },
+  "BR-10": {
+   "parsed": {
+    "ly_do": "Thông tin thẻ thanh toán bị ghi đầy đủ vào nhật ký lỗi và gửi về máy chủ phân tích; dữ liệu nhạy cảm bị ghi và gửi đi nhưng chưa thấy người ngoài truy cập.",
+    "loai": "bao_mat",
+    "muc_do": "trung_binh"
+   },
+   "parse_ok": true,
+   "raw": "<suy_luan>Thẻ thanh toán bị ghi đầy đủ vào nhật ký gửi về máy chủ phân tích, đây là dữ liệu nhạy cảm bị ghi và gửi đi ngoài phạm vi cho phép. Đây là rò rỉ dữ liệu thanh toán qua log nhưng chưa thấy người ngoài truy cập, nên thuộc bảo mật ở mức trung bình. Mức nghiêm trọng là trung bình chứ không phải nghiêm trọng vì chưa có bằng chứng truy cập trái phép.</suy_luan>\n<ket_qua>{\"ly_do\": \"Thông tin thẻ thanh toán bị ghi đầy đủ vào nhật ký lỗi và gửi về máy chủ phân tích; dữ liệu nhạy cảm bị ghi và gửi đi nhưng chưa thấy người ngoài truy cập.\", \"loai\": \"bao_mat\", \"muc_do\": \"trung_binh\"}</ket_qua>"
+  },
+  "BR-11": {
+   "parsed": {
+    "ly_do": "Thông báo đẩy về đơn hàng đến chậm khoảng 30 phút, tính năng vẫn hoạt động nhưng kết quả sai thời gian rõ rệt.",
+    "loai": "loi_chuc_nang",
+    "muc_do": "trung_binh"
+   },
+   "parse_ok": true,
+   "raw": "<suy_luan>Thông báo đẩy về đơn hàng đến chậm 30 phút là tính năng chạy sai thời gian, khách vẫn nhận được thông báo nhưng muộn. Chức năng không chặn việc chính của người dùng, không liên quan giao diện, hiệu năng hay bảo mật. Mức trung bình vì kết quả sai rõ rệt nhưng tính năng vẫn dùng được.</suy_luan>\n<ket_qua>{\"ly_do\": \"Thông báo đẩy về đơn hàng đến chậm khoảng 30 phút, tính năng vẫn hoạt động nhưng kết quả sai thời gian rõ rệt.\", \"loai\": \"loi_chuc_nang\", \"muc_do\": \"trung_binh\"}</ket_qua>"
+  },
+  "BR-12": {
+   "parsed": {
+    "ly_do": "Trang hiển thị nội dung điều khoản cũ từ 2024, người dùng đọc được nhưng thông tin sai so với phiên bản hiện hành; không chặn thao tác và không lộ dữ liệu.",
+    "loai": "loi_giao_dien",
+    "muc_do": "trung_binh"
+   },
+   "parse_ok": true,
+   "raw": "<suy_luan>Trang điều khoản hiển thị phiên bản cũ năm 2024: nội dung pháp lý lỗi thời có thể làm người dùng đọc sai điều khoản đang áp dụng. Không chặn thao tác nào, không lộ dữ liệu. Đây là lỗi hiển thị nội dung, nhưng ảnh hưởng đến tính đúng đắn pháp lý nên xếp mức trung bình, không phải nhẹ.</suy_luan>\n\n<ket_qua>{\"ly_do\": \"Trang hiển thị nội dung điều khoản cũ từ 2024, người dùng đọc được nhưng thông tin sai so với phiên bản hiện hành; không chặn thao tác và không lộ dữ liệu.\", \"loai\": \"loi_giao_dien\", \"muc_do\": \"trung_binh\"}</ket_qua>"
+  }
+ }
+}
