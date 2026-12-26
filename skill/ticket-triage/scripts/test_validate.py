@@ -30,7 +30,7 @@ TRICH_XUAT = {
     "cau_hoi_con_thieu": ["Nền tảng nào: web, Android hay iOS?", "Bấm Huỷ thì giỏ có giữ nguyên không?"],
 }
 PHAN_LOAI = {"ly_do": "Yêu cầu tính năng mới, không phải lỗi.", "loai": "khac", "muc_do": "nhe"}
-TOM_TAT = "Tóm tắt: yêu cầu tính năng (khac), mức độ nhẹ, 3 tiêu chí, 2 câu hỏi còn thiếu."
+TOM_TAT = "Tóm tắt: khac, nhe, 3 tiêu chí, 2 câu hỏi còn thiếu."
 
 
 def dau_ra(trich=None, phan_loai=PHAN_LOAI, tom_tat=TOM_TAT, them=""):
@@ -101,11 +101,11 @@ class TomTat(unittest.TestCase):
         self.assertTrue(any("sau các khối JSON" in l for l in loi), loi)
 
     def test_so_tieu_chi_trong_tom_tat_sai(self):
-        loi = validate.validate_output(dau_ra(tom_tat="Tóm tắt: yêu cầu tính năng (khac), mức độ nhẹ, 5 tiêu chí, 2 câu hỏi còn thiếu."), TICKET)
+        loi = validate.validate_output(dau_ra(tom_tat="Tóm tắt: khac, nhe, 5 tiêu chí, 2 câu hỏi còn thiếu."), TICKET)
         self.assertTrue(any("tóm tắt ghi 5 tiêu chí" in l for l in loi), loi)
 
     def test_so_cau_hoi_trong_tom_tat_sai(self):
-        loi = validate.validate_output(dau_ra(tom_tat="Tóm tắt: yêu cầu tính năng (khac), mức độ nhẹ, 3 tiêu chí, 9 câu hỏi còn thiếu."), TICKET)
+        loi = validate.validate_output(dau_ra(tom_tat="Tóm tắt: khac, nhe, 3 tiêu chí, 9 câu hỏi còn thiếu."), TICKET)
         self.assertTrue(any("tóm tắt ghi 9 câu hỏi" in l for l in loi), loi)
 
     def test_tom_tat_khong_phan_loai_sai_mau(self):
@@ -152,8 +152,16 @@ class TrichXuat(unittest.TestCase):
 
     def test_khong_du_can_cu_dung(self):
         t = copy_trich(trang_thai="khong_du_can_cu", tieu_chi=[])
-        tom = "Tóm tắt: yêu cầu tính năng (khac), mức độ nhẹ, 0 tiêu chí, 2 câu hỏi còn thiếu."
+        tom = "Tóm tắt: khac, nhe, 0 tiêu chí, 2 câu hỏi còn thiếu."
         self.assertEqual(validate.validate_output(dau_ra(trich=t, tom_tat=tom), TICKET), [])
+
+    def test_ma_ticket_null_bi_loi(self):
+        loi = validate.validate_output(dau_ra(trich=copy_trich(ma_ticket=None)), TICKET)
+        self.assertTrue(any('ma_ticket phải là chuỗi' in l for l in loi), loi)
+
+    def test_ma_ticket_rong_hop_le(self):
+        t = copy_trich(ma_ticket="")
+        self.assertEqual(validate.validate_output(dau_ra(trich=t), TICKET), [])
 
     def test_ma_ticket_bia(self):
         loi = validate.validate_output(dau_ra(trich=copy_trich(ma_ticket="TCK-999")), TICKET)
@@ -208,6 +216,53 @@ class DauRaThucTeS01(unittest.TestCase):
         # Ba can_cu của S01 đều là câu nguyên văn trong ticket: không có lỗi can_cu.
         loi = validate.validate_output(S01_DAU_RA, TICKET)
         self.assertFalse(any("nguyên văn" in l for l in loi), loi)
+
+
+class TomTatKhopPhanLoai(unittest.TestCase):
+    def test_loai_trong_tom_tat_khac_json(self):
+        loi = validate.validate_output(dau_ra(tom_tat="Tóm tắt: bao_mat, nhe, 3 tiêu chí, 2 câu hỏi còn thiếu."), TICKET)
+        self.assertTrue(any("tóm tắt ghi loại 'bao_mat'" in l for l in loi), loi)
+
+    def test_muc_do_trong_tom_tat_khac_json(self):
+        loi = validate.validate_output(dau_ra(tom_tat="Tóm tắt: khac, nghiem_trong, 3 tiêu chí, 2 câu hỏi còn thiếu."), TICKET)
+        self.assertTrue(any("tóm tắt ghi mức độ 'nghiem_trong'" in l for l in loi), loi)
+
+    def test_ca_hai_khac_json_bao_ca_hai_loi(self):
+        # Đúng ví dụ PM: tóm tắt bao_mat, nghiem_trong; JSON khac, nhe.
+        loi = validate.validate_output(dau_ra(tom_tat="Tóm tắt: bao_mat, nghiem_trong, 3 tiêu chí, 2 câu hỏi còn thiếu."), TICKET)
+        self.assertTrue(any("loại 'bao_mat'" in l for l in loi), loi)
+        self.assertTrue(any("mức độ 'nghiem_trong'" in l for l in loi), loi)
+
+    def test_tom_tat_khop_json_khong_loi(self):
+        self.assertEqual(validate.validate_output(dau_ra(), TICKET), [])
+
+
+class LoaiLaMang(unittest.TestCase):
+    """Giá trị không phải chuỗi phải báo lỗi thường, không được làm chương trình dừng."""
+
+    def test_loai_la_mang(self):
+        loi = validate.validate_output(dau_ra(phan_loai={"ly_do": "x", "loai": ["khac"], "muc_do": "nhe"}), TICKET)
+        self.assertTrue(any("loai phải là một chuỗi" in l for l in loi), loi)
+
+    def test_muc_do_la_mang(self):
+        loi = validate.validate_output(dau_ra(phan_loai={"ly_do": "x", "loai": "khac", "muc_do": ["nhe"]}), TICKET)
+        self.assertTrue(any("muc_do phải là một chuỗi" in l for l in loi), loi)
+
+    def test_trang_thai_la_mang(self):
+        loi = validate.validate_output(dau_ra(trich=copy_trich(trang_thai=["day_du"])), TICKET)
+        self.assertTrue(any("trang_thai" in l for l in loi), loi)
+
+    def test_loai_la_object_qua_cli(self):
+        ghi = os.path.join(HERE, "_tmp_list.md")
+        with open(ghi, "w", encoding="utf-8") as f:
+            f.write(dau_ra(phan_loai={"ly_do": "x", "loai": {"a": 1}, "muc_do": "nhe"}))
+        try:
+            r = subprocess.run([sys.executable, "-X", "utf8", os.path.join(HERE, "validate.py"), ghi,
+                                os.path.join(FIX, "TCK-101.txt")], capture_output=True, text=True, encoding="utf-8")
+            self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+            self.assertNotIn("Traceback", r.stderr)
+        finally:
+            os.remove(ghi)
 
 
 class DauRaAnhChupS01(unittest.TestCase):

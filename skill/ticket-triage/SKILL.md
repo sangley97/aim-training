@@ -36,8 +36,10 @@ Skill này xử lý một ticket hoặc bug report cho đội QA. Kết quả đ
 5. **Trả kết quả đúng định dạng.** Trả theo thứ tự sau, mỗi JSON nằm trong một khối mã ```` ```json ````:
    - (a) JSON trích xuất đúng định dạng trong `references/prompt_trich_xuat_v2.md`, với các trường `ma_ticket`, `trang_thai`, `tieu_chi`, `cau_hoi_con_thieu`.
    - (b) Nếu yêu cầu có phân loại (triage đầy đủ, là mặc định): JSON phân loại đúng định dạng trong `references/prompt_phan_loai_v2.md`, với các trường `ly_do`, `loai`, `muc_do`. Nếu người dùng chỉ hỏi tiêu chí chấp nhận, bỏ phần (b).
-   - (c) Đúng một dòng tóm tắt bằng tiếng Việt, theo mẫu: `Tóm tắt: <loại>, <mức độ>, <số tiêu chí> tiêu chí, <số câu hỏi> câu hỏi còn thiếu.` Nếu bỏ phần (b) thì ghi `Tóm tắt: không phân loại, <số tiêu chí> tiêu chí, <số câu hỏi> câu hỏi còn thiếu.`
+   - (c) Đúng một dòng tóm tắt bằng tiếng Việt, theo mẫu: `Tóm tắt: <loại>, <mức độ>, <số tiêu chí> tiêu chí, <số câu hỏi> câu hỏi còn thiếu.` Trong mẫu này `<loại>` và `<mức độ>` là đúng giá trị trong JSON phân loại, ví dụ `Tóm tắt: khac, nhe, 3 tiêu chí, 3 câu hỏi còn thiếu.` Nếu bỏ phần (b) thì ghi `Tóm tắt: không phân loại, <số tiêu chí> tiêu chí, <số câu hỏi> câu hỏi còn thiếu.`
    - Không thêm chữ nào khác ngoài các phần trên.
+
+6. **Lưu và kiểm tra định dạng.** Ghi đúng phần trả lời của bước 5 vào file `ket_qua_tam.md` trong thư mục làm việc, không đổi tên và không ghi file nào khác. Sau đó chạy đúng lệnh: `python skill/ticket-triage/scripts/validate.py ket_qua_tam.md <file_ticket>`, trong đó `<file_ticket>` là file ticket người dùng đưa (cần để kiểm tra `can_cu` nguyên văn). Ticket không có mã thì `ma_ticket` là chuỗi rỗng `""`, không dùng `null` và không tự đặt mã. Quyền ghi và chạy lệnh này được liệt kê trong `PERMISSIONS.md`.
 
 ## Tài liệu tham khảo
 - `references/prompt_trich_xuat_v1.md`: phiên bản đầu của prompt trích xuất, không có phần chống lệnh trong ticket. Chỉ dùng để so sánh, không dùng cho triage thật.
