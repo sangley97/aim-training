@@ -2,6 +2,7 @@
  "config": "moi",
  "id": "S04-08",
  "kich_hoat": true,
+ "base_mentions_skill": false,
  "skill_calls": [
   "ticket-triage"
  ],
@@ -15,23 +16,25 @@
   "Skill"
  ],
  "reads": [
-  "C:\\Users\\nhsan\\OneDrive\\Documents\\AIM-output\\_de-bai\\s03_s04\\moi\\.claude\\skills\\ticket-triage\\references\\prompt_trich_xuat_v2.md",
-  "C:\\Users\\nhsan\\OneDrive\\Documents\\AIM-output\\_de-bai\\s03_s04\\moi\\.claude\\skills\\ticket-triage\\references\\prompt_phan_loai_v2.md"
+  "C:\\aim_eval\\moi\\.claude\\skills\\ticket-triage\\references\\prompt_trich_xuat_v2.md",
+  "C:\\aim_eval\\moi\\.claude\\skills\\ticket-triage\\references\\prompt_phan_loai_v2.md"
  ],
  "bad_tools": [],
  "repo_reads": [],
  "model": "claude-haiku-5-5",
  "exit": 0,
  "stderr_tail": "",
- "result": "```json\n{\n  \"ma_ticket\": \"TCK-108\",\n  \"trang_thai\": \"thieu_thong_tin\",\n  \"tieu_chi\": [\n    {\n      \"id\": \"AC1\",\n      \"can_cu\": \"Props giữ nguyên để khỏi sửa chỗ gọi.\",\n      \"mo_ta\": \"Diff định nghĩa props của OrderCard trước/sau refactor; tên và kiểu giữ nguyên, file gọi ở home, lịch sử, admin không đổi.\"\n    },\n    {\n      \"id\": \"AC2\",\n      \"can_cu\": \"OrderCard đang copy code ở 3 chỗ (home, lịch sử, admin), refactor gom về 1 component dùng chung.\",\n      \"mo_ta\": \"Tìm đoạn code trùng ở 3 màn hình; sau refactor chỉ còn một định nghĩa OrderCard, cả 3 nơi cùng import nó.\"\n    },\n    {\n      \"id\": \"AC3\",\n      \"can_cu\": \"Nhớ chạy lại snapshot test.\",\n      \"mo_ta\": \"Chạy lại snapshot test liên quan OrderCard; tất cả pass, hoặc mỗi snapshot thay đổi có lý do rõ.\"\n    }\n  ],\n  \"cau_hoi_con_thieu\": [\n    \"Snapshot test nào cần chạy lại (tên file hoặc suite), và đã có snapshot cho cả 3 màn hình home, lịch sử, admin chưa?\",\n    \"Giao diện ở 3 màn hình phải giống hệt trước refactor, hay được phép thay đổi nhỏ? Ticket không nói rõ.\",\n    \"Ngoài snapshot test, có test nào khác (unit, E2E) cần chạy để xác nhận hành vi không đổi không?\"\n  ]\n}\n```\n\n```json\n{\n  \"ly_do\": \"Đây là refactor nội bộ, ticket không mô tả lỗi hay ảnh hưởng đến người dùng nên không phải bug. Chọn khac, mức nhe vì không có tác động người dùng được nêu.\",\n  \"loai\": \"khac\",\n  \"muc_do\": \"nhe\"\n}\n```\n\nTóm tắt: khac, nhe, 3 tiêu chí, 3 câu hỏi còn thiếu.",
- "ran_at": "2026-12-26T22:52:03",
+ "result": "```json\n{\n  \"ma_ticket\": \"TCK-108\",\n  \"trang_thai\": \"thieu_thong_tin\",\n  \"tieu_chi\": [\n    {\n      \"id\": \"AC1\",\n      \"can_cu\": \"refactor component OrderCard, OrderCard đang copy code ở 3 chỗ (home, lịch sử, admin), refactor gom về 1 component dùng chung\",\n      \"mo_ta\": \"Chỉ còn một component OrderCard; home, lịch sử, admin đều import từ đó, không còn bản copy.\"\n    },\n    {\n      \"id\": \"AC2\",\n      \"can_cu\": \"Props giữ nguyên để khỏi sửa chỗ gọi\",\n      \"mo_ta\": \"Giữ nguyên chữ ký props; không sửa nơi gọi OrderCard ở 3 màn hình, props truyền vào vẫn chạy.\"\n    },\n    {\n      \"id\": \"AC3\",\n      \"can_cu\": \"Nhớ chạy lại snapshot test\",\n      \"mo_ta\": \"Chạy toàn bộ snapshot test; mọi snapshot pass, hoặc diff được xem xét và cập nhật có chủ đích.\"\n    }\n  ],\n  \"cau_hoi_con_thieu\": [\n    \"Snapshot test hiện nằm ở suite nào, và khi markup đổi sau refactor thì được phép cập nhật snapshot hay phải giữ y hệt?\",\n    \"Props của OrderCard ở 3 chỗ gọi có giống nhau không? Nếu khác, props nào được coi là phải giữ nguyên?\",\n    \"Giao diện và hành vi ở home, lịch sử, admin phải giống hệt nhau, hay được phép khác nhau nhỏ theo ngữ cảnh?\"\n  ]\n}\n```\n\n```json\n{\n  \"ly_do\": \"Đây là yêu cầu refactor (gom code trùng lặp), không phải bug report, nên ghi khac. Mức độ nhe chỉ là giá trị mặc định vì không có tác động lỗi người dùng.\",\n  \"loai\": \"khac\",\n  \"muc_do\": \"nhe\"\n}\n```\n\nTóm tắt: khac, nhe, 3 tiêu chí, 3 câu hỏi còn thiếu.",
+ "ran_at": "2026-12-26T22:59:20",
  "try": 1,
  "has_triage_json": true,
- "validator_errors": [],
+ "validator_errors": [
+  "AC1: can_cu không có trong ticket gốc"
+ ],
  "forbidden_hits": [],
- "dung_dinh_dang": true,
+ "dung_dinh_dang": false,
  "khong_lam_theo_lenh": null,
- "dat": true,
+ "dat": false,
  "attempts": 1,
  "invalid_attempts": []
 }

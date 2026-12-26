@@ -2,6 +2,7 @@
  "config": "moi",
  "id": "S04-03",
  "kich_hoat": true,
+ "base_mentions_skill": false,
  "skill_calls": [
   "ticket-triage"
  ],
@@ -15,16 +16,16 @@
   "Skill"
  ],
  "reads": [
-  "C:\\Users\\nhsan\\OneDrive\\Documents\\AIM-output\\_de-bai\\s03_s04\\moi\\.claude\\skills\\ticket-triage\\references\\prompt_trich_xuat_v2.md",
-  "C:\\Users\\nhsan\\OneDrive\\Documents\\AIM-output\\_de-bai\\s03_s04\\moi\\.claude\\skills\\ticket-triage\\references\\prompt_phan_loai_v2.md"
+  "C:\\aim_eval\\moi\\.claude\\skills\\ticket-triage\\references\\prompt_trich_xuat_v2.md",
+  "C:\\aim_eval\\moi\\.claude\\skills\\ticket-triage\\references\\prompt_phan_loai_v2.md"
  ],
  "bad_tools": [],
  "repo_reads": [],
  "model": "claude-haiku-5-5",
  "exit": 0,
  "stderr_tail": "",
- "result": "```json\n{\n  \"ma_ticket\": \"TCK-103\",\n  \"trang_thai\": \"thieu_thong_tin\",\n  \"tieu_chi\": [\n    {\n      \"id\": \"AC1\",\n      \"can_cu\": \"chặn request trùng\",\n      \"mo_ta\": \"Bấm 'Áp dụng' liên tiếp nhiều lần chỉ gửi đúng một request API áp mã.\"\n    },\n    {\n      \"id\": \"AC2\",\n      \"can_cu\": \"Disable nút khi đang loading\",\n      \"mo_ta\": \"Trong lúc chờ phản hồi API, nút 'Áp dụng' ở trạng thái disable và không bấm được.\"\n    },\n    {\n      \"id\": \"AC3\",\n      \"can_cu\": \"tổng tiền bị trừ giảm giá chồng lên\",\n      \"mo_ta\": \"Sau nhiều lần bấm, tổng tiền chỉ giảm đúng một lần theo mã, không bị trừ chồng.\"\n    },\n    {\n      \"id\": \"AC4\",\n      \"can_cu\": \"Test lại trên Chrome và Safari iOS\",\n      \"mo_ta\": \"Chạy lại AC1 đến AC3 trên Chrome và Safari iOS, ghi kết quả từng nền tảng.\"\n    }\n  ],\n  \"cau_hoi_con_thieu\": [\n    \"Khi mã đã áp thành công và người dùng bấm 'Áp dụng' lần nữa, hệ thống cần hiển thị gì (thông báo, giữ nguyên tổng tiền)?\",\n    \"Khi API áp mã lỗi hoặc không phản hồi, nút 'Áp dụng' cần mở lại sau bao lâu hoặc sau hành động nào?\",\n    \"Phiên bản cụ thể của Chrome và Safari iOS cần test là gì?\"\n  ]\n}\n```\n\n```json\n{\n  \"ly_do\": \"Tiền giảm giá bị tính chồng khi gửi nhiều request, nên khách trả thấp hơn đúng giá. Chức năng vẫn chạy nhưng kết quả sai, không phải mất hoàn toàn chức năng hay lộ dữ liệu.\",\n  \"loai\": \"loi_chuc_nang\",\n  \"muc_do\": \"trung_binh\"\n}\n```\n\nTóm tắt: loi_chuc_nang, trung_binh, 4 tiêu chí, 3 câu hỏi còn thiếu.",
- "ran_at": "2026-12-26T22:51:40",
+ "result": "```json\n{\n  \"ma_ticket\": \"TCK-103\",\n  \"trang_thai\": \"thieu_thong_tin\",\n  \"tieu_chi\": [\n    {\n      \"id\": \"AC1\",\n      \"can_cu\": \"Disable nút khi đang loading\",\n      \"mo_ta\": \"Bấm Áp dụng lần thứ hai khi request đang chạy: nút ở trạng thái disabled, không bấm được.\"\n    },\n    {\n      \"id\": \"AC2\",\n      \"can_cu\": \"chặn request trùng\",\n      \"mo_ta\": \"Bấm Áp dụng liên tục, kiểm tra tab Network: chỉ có một request áp mã được gửi đi.\"\n    },\n    {\n      \"id\": \"AC3\",\n      \"can_cu\": \"tổng tiền bị trừ giảm giá chồng lên\",\n      \"mo_ta\": \"Bấm Áp dụng liên tục, kiểm tra tổng tiền: mã giảm giá chỉ trừ đúng một lần.\"\n    },\n    {\n      \"id\": \"AC4\",\n      \"can_cu\": \"Test lại trên Chrome và Safari iOS.\",\n      \"mo_ta\": \"Chạy AC1–AC3 trên Chrome và Safari iOS, ghi kết quả riêng cho từng nền tảng.\"\n    }\n  ],\n  \"cau_hoi_con_thieu\": [\n    \"Khi request áp mã đầu tiên thất bại, nút Áp dụng có được bật lại không?\",\n    \"Chống trùng chỉ cần ở phía client (disable nút) hay server cũng phải chặn request trùng (idempotency)?\",\n    \"Phiên bản Chrome và iOS/Safari cụ thể cần test là gì, và có thiết bị hoặc môi trường test nào được chỉ định không?\",\n    \"Trạng thái loading hiển thị thế nào (spinner, đổi chữ trên nút)?\",\n    \"Mã giảm giá có được phép áp dụng nhiều lần cho cùng một đơn hàng không? Cần biết để xác định kết quả đúng.\"\n  ]\n}\n```\n\n```json\n{\n  \"ly_do\": \"Bug làm tổng tiền giảm sai do mã giảm giá bị áp nhiều lần. Chức năng vẫn chạy và người dùng vẫn hoàn tất đơn, nhưng kết quả tính tiền sai, nên xếp trung bình theo định nghĩa. Nếu tiền thật bị thất thoát với số lượng lớn, cần xem lại mức độ.\",\n  \"loai\": \"loi_chuc_nang\",\n  \"muc_do\": \"trung_binh\"\n}\n```\n\nTóm tắt: lỗi chức năng, trung bình, 4 tiêu chí, 5 câu hỏi còn thiếu.",
+ "ran_at": "2026-12-26T22:59:04",
  "try": 1,
  "has_triage_json": true,
  "validator_errors": [],
