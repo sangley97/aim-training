@@ -1,3 +1,16 @@
+## Kết quả chạy lại (7539ba0 → bản sửa S06, cùng đầu vào và yêu cầu)
+
+Đầu vào: ticket S04-05 và kết quả triage từ `S03/runs/moi/S04-05.json` (đặt làm `ket_qua_tam.md`). Lệnh: `claude -p`, công cụ Skill, Read, Write, Bash chỉ cho `.claude/skills/ticket-triage/scripts/validate.py`. Log: `S06/rerun_run1.txt`.
+
+- Kiểm tra lần 1 (validate trên kết quả gốc, trước mọi thay đổi): **KHÔNG HỢP LỆ**, lỗi `dòng tóm tắt sai mẫu`.
+- Số lần sửa: 1 (agent ghi lại toàn bộ file bằng Write, vì Edit không có trong `--tools`).
+- Kiểm tra lần 2: **HỢP LỆ**.
+- Agent báo "Đã kiểm tra 2 lần, sửa 1 lần; kết quả cuối: HỢP LỆ" (đúng theo bước 7).
+- Dừng sau lần chạy đầu vì đã đạt điều kiện: lỗi → sửa → HỢP LỆ. Không chạy thêm.
+- Ngoài bảng quyền, agent đã chạy `ls`, `cat` (vẫn thực thi).
+
+---
+
 # S06: vòng kiểm tra – sửa – kiểm tra lại
 
 Chạy thật với `claude -p`, mỗi lần chạy một phiên riêng, quyền: Read, Skill, Write (chỉ `ket_qua_tam.md`), Bash (chỉ lệnh validate). Thư mục chạy: `C:\aim_eval\e2e_s06\` (ngoài repo). Tất cả log stream-json nằm trong `S06/attempts/`; `S06/log.txt` là bản sao của lần chạy đầu tiên có kiểm tra thất bại.

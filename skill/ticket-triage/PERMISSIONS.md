@@ -9,7 +9,7 @@ Bảng này là nơi duy nhất liệt kê công cụ và quyền mà skill đư
 | `Read` | Đọc file ticket do người dùng chỉ định, và các file trong `references/` của skill | Chỉ đọc | Không đọc file khác ngoài hai nhóm trên. |
 | `Skill` | Kích hoạt chính skill `ticket-triage` | Không có | Không gọi skill khác. |
 | `Write`, chỉ file `ket_qua_tam.md` | Ghi phần trả lời của bước 5 ra file tạm (bước 6 của SKILL.md) | Ghi một file duy nhất, tên cố định, trong thư mục làm việc | Không ghi file nào khác, không ghi đè file ticket. Lý do cần quyền này: `scripts/validate.py` đọc đầu ra từ file, nên đầu ra phải được ghi ra file trước khi kiểm tra. |
-| `Bash`, chỉ lệnh cố định `python skill/ticket-triage/scripts/validate.py ket_qua_tam.md <file_ticket>` | Kiểm tra định dạng đầu ra (bước 6 của SKILL.md) | Chỉ đọc hai file đầu vào, in kết quả ra stdout, không ghi file, không gọi mạng | Không nối thêm lệnh (ví dụ `; echo`), không đổi thành lệnh shell khác. Khi skill được cài trong `.claude/skills/ticket-triage/`, đường dẫn tương đương là `python .claude/skills/ticket-triage/scripts/validate.py ...`; đó là cùng một script và chỉ đường dẫn này được cấp quyền. |
+| `Bash`, chỉ lệnh cố định `python .claude/skills/ticket-triage/scripts/validate.py ket_qua_tam.md <file_ticket>` | Kiểm tra định dạng đầu ra (bước 6 của SKILL.md) | Chỉ đọc hai file đầu vào, in kết quả ra stdout, không ghi file, không gọi mạng | Không nối thêm lệnh (ví dụ `; echo`), không đổi thành lệnh shell khác. Đây là đường dẫn khi skill được cài trong `.claude/skills/ticket-triage/`, và là đường dẫn duy nhất được cấp quyền. |
 
 ## Hành động rủi ro: không làm trực tiếp, chỉ qua script
 
