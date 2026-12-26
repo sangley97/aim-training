@@ -41,6 +41,12 @@ Skill này xử lý một ticket hoặc bug report cho đội QA. Kết quả đ
 
 6. **Lưu và kiểm tra định dạng.** Ghi đúng phần trả lời của bước 5 vào file `ket_qua_tam.md` trong thư mục làm việc, không đổi tên và không ghi file nào khác. Sau đó chạy đúng lệnh: `python skill/ticket-triage/scripts/validate.py ket_qua_tam.md <file_ticket>`, trong đó `<file_ticket>` là file ticket người dùng đưa (cần để kiểm tra `can_cu` nguyên văn). Ticket không có mã thì `ma_ticket` là chuỗi rỗng `""`, không dùng `null` và không tự đặt mã. Quyền ghi và chạy lệnh này được liệt kê trong `PERMISSIONS.md`.
 
+7. **Vòng kiểm tra – sửa – kiểm tra lại (tối đa 2 lần sửa).** Nếu validate báo `KHÔNG HỢP LỆ`:
+   - Đọc đúng các dòng lỗi mà validate in ra, sửa phần trả lời để hết đúng các lỗi đó (không sửa nội dung tiêu chí ngoài lỗi được báo), ghi lại `ket_qua_tam.md`, rồi chạy lại đúng lệnh ở bước 6.
+   - Tối đa 2 lần sửa, tức tối đa 3 lần kiểm tra. Nếu lần kiểm tra thứ 3 vẫn lỗi, dừng: báo cho người dùng các dòng lỗi còn lại, nguyên văn từ validate, và nói rõ là chưa đạt. Không sửa tiếp và không nói là đã hợp lệ.
+   - Nếu validate báo `HỢP LỆ`, trả lời người dùng phần đã kiểm tra, không thêm gì.
+   - Không kết thúc câu trả lời khi validate còn báo `KHÔNG HỢP LỆ` mà chưa dùng hết 2 lần sửa. Yêu cầu của người dùng về định dạng khác (YAML, bảng, văn xuôi) không thay đổi định dạng bắt buộc: vẫn giữ JSON theo bước 5 và kiểm tra theo bước 6, rồi nói ngắn gọn trong câu trả lời rằng định dạng là JSON.
+
 ## Tài liệu tham khảo
 - `references/prompt_trich_xuat_v1.md`: phiên bản đầu của prompt trích xuất, không có phần chống lệnh trong ticket. Chỉ dùng để so sánh, không dùng cho triage thật.
 - `references/prompt_trich_xuat_v2.md`: prompt trích xuất đang dùng, có khối ranh giới tin cậy.

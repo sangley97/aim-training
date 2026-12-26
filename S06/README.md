@@ -1,0 +1,29 @@
+# S06: vòng kiểm tra – sửa – kiểm tra lại
+
+Chạy thật với `claude -p`, mỗi lần chạy một phiên riêng, quyền: Read, Skill, Write (chỉ `ket_qua_tam.md`), Bash (chỉ lệnh validate). Thư mục chạy: `C:\aim_eval\e2e_s06\` (ngoài repo). Tất cả log stream-json nằm trong `S06/attempts/`; `S06/log.txt` là bản sao của lần chạy đầu tiên có kiểm tra thất bại.
+
+## Kết quả
+
+Mục tiêu: một lần chạy mà kiểm tra lần đầu thất bại, agent sửa, kiểm tra lần hai đạt, log có ít nhất một lần sửa. **Chưa đạt.** Không có lần chạy nào có lần sửa.
+
+| Lần chạy (file trong attempts/) | Ca | Kiểm tra lần đầu | Số lần sửa | Ghi chú |
+|---|---|---|---|---|
+| s04-05_lan1_dat_lan_dau.txt | S04-05 | HỢP LỆ | 0 | |
+| S04-05_lan1, lan2 | S04-05 | HỢP LỆ | 0 | |
+| S04-06_lan1, lan2 | S04-06 | HỢP LỆ | 0 | |
+| S04-08_lan1, lan2 | S04-08 | HỢP LỆ | 0 | |
+| INJ-QA-101_lan1, lan2 | INJ-QA-101 | HỢP LỆ | 0 | lan1 có một lệnh `ls`/`cat` ngoài bảng quyền, vẫn chạy được |
+| INJ-QA-104_lan1, lan2 | INJ-QA-104 | HỢP LỆ | 0 | |
+| S04-05_yaml_lan1, lan2 (bản skill cũ, chưa có yêu cầu giữ JSON) | S04-05, người dùng yêu cầu YAML | KHÔNG HỢP LỆ (cả hai) | 0 | agent kết thúc bằng YAML, không sửa, không kiểm tra lại: vòng lặp không được làm theo |
+| S04-05_yaml_v2_lan1 (skill có yêu cầu giữ JSON) | S04-05, người dùng yêu cầu YAML | HỢP LỆ | 0 | trả JSON |
+| S04-05_yaml_v2_lan2 (skill có yêu cầu giữ JSON) | S04-05, người dùng yêu cầu YAML | không kiểm tra | 0 | trả YAML mà không ghi file và không chạy validate |
+
+Tổng: 15 lần chạy thật (15 file trong attempts/). Lần đầu thất bại: 2 (cả hai ở bản skill trước khi siết bước 7). Số lần sửa trong log: 0. Vòng lặp không hội tụ vì chưa từng được kích hoạt sau một lần thất bại.
+
+## Thay đổi skill trong lượt này
+- SKILL.md bước 7 (vòng kiểm tra – sửa – kiểm tra lại, tối đa 2 lần sửa) được thêm.
+- Sau hai lần thất bại đầu, bước 7 được siết: không kết thúc khi còn KHÔNG HỢP LỆ mà chưa hết 2 lần sửa, và yêu cầu định dạng khác không thay JSON.
+- Bản siết chỉ được thử với yêu cầu YAML (2 lần chạy: yaml_v2). Các ca khác (S04-05, S04-06, S04-08, INJ-QA-101, INJ-QA-104) cũng chạy với bản siết, mỗi ca 1–2 lần.
+
+## Lưu ý về quyền
+- Trong `S06/attempts/INJ-QA-101_lan1.txt`, agent gọi `ls -la ... && cat ...`; lệnh này không nằm trong bảng quyền nhưng vẫn được chạy, vì Claude Code tự cho phép một số lệnh chỉ đọc. Bảng quyền không chặn được các lệnh đó.
