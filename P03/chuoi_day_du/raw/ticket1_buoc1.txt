@@ -1,0 +1,33 @@
+{
+  "ma_ticket": "TCK-101",
+  "trang_thai": "thieu_thong_tin",
+  "tieu_chi": [
+    {
+      "id": "AC1",
+      "can_cu": "Trên màn hình giỏ hàng, thêm nút \"Xoá hết\" nằm cạnh tổng tiền.",
+      "mo_ta": "Mở giỏ hàng có sản phẩm; kiểm tra có nút \"Xoá hết\" hiển thị ngay cạnh tổng tiền."
+    },
+    {
+      "id": "AC2",
+      "can_cu": "Khi bấm, app hiện hộp thoại xác nhận một lần trước khi xoá.",
+      "mo_ta": "Bấm \"Xoá hết\"; kiểm tra hộp thoại xác nhận hiện ra và giỏ hàng chưa bị xoá trước khi xác nhận."
+    },
+    {
+      "id": "AC3",
+      "can_cu": "Khi bấm, app hiện hộp thoại xác nhận một lần trước khi xoá.",
+      "mo_ta": "Bấm \"Xoá hết\" rồi xác nhận; kiểm tra hộp thoại không hiện thêm lần nào khác."
+    },
+    {
+      "id": "AC4",
+      "can_cu": "Giỏ trống thì ẩn nút này đi.",
+      "mo_ta": "Xoá hết sản phẩm trong giỏ; kiểm tra nút \"Xoá hết\" không còn hiển thị khi giỏ trống."
+    }
+  ],
+  "cau_hoi_con_thieu": [
+    "Sau khi người dùng xác nhận, toàn bộ sản phẩm có bị xoá và tổng tiền về 0 không? Ticket không nói rõ kết quả xác nhận.",
+    "Nếu người dùng bấm huỷ trong hộp thoại thì giỏ hàng giữ nguyên không? Ticket không nói.",
+    "Nội dung câu chữ và nút trong hộp thoại xác nhận là gì? Ticket không quy định.",
+    "Nếu xoá thất bại (ví dụ lỗi mạng) thì app hiển thị gì và giỏ hàng ở trạng thái nào? Ticket không đề cập.",
+    "Nút \"Xoá hết\" có cần ẩn khi giỏ trống ngay sau khi xoá xong, hay cũng cần ẩn khi giỏ chưa tải xong? Ticket chỉ nói \"giỏ trống\"."
+  ]
+}

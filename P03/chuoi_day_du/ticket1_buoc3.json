@@ -1,9 +1,9 @@
 {
   "ma_ticket": "TCK-101",
-  "tom_tat": "TCK-101 là yêu cầu tính năng mới thêm nút \"Xoá hết\" cạnh tổng tiền trên màn hình giỏ hàng, không phải lỗi. Ticket đang ở trạng thái thiếu thông tin, chưa rõ hành vi khi huỷ hộp thoại, định nghĩa \"giỏ trống\" và nền tảng áp dụng.",
+  "tom_tat": "Ticket TCK-101 (xoá hết giỏ hàng) được đánh giá là thiếu thông tin: tiêu chí AC1–AC4 đã rõ, nhưng ticket chưa nói kết quả sau khi xác nhận, hành vi khi huỷ, nội dung hộp thoại và xử lý khi lỗi. Validator không có lỗi.",
   "can_hoi_lai": [
-    "Bấm \"Huỷ\" trong hộp thoại xác nhận thì giỏ hàng có giữ nguyên không?",
-    "\"Giỏ trống\" nghĩa là chỉ sau khi xoá hết, hay cả trường hợp giỏ trống ngay từ đầu?",
-    "Ticket chưa nói rõ nền tảng áp dụng (web, Android, iOS) và vị trí chính xác của nút so với tổng tiền."
+    "Sau khi người dùng xác nhận, toàn bộ sản phẩm có bị xoá và tổng tiền về 0 không? Ticket không nói rõ kết quả xác nhận.",
+    "Nếu người dùng bấm huỷ trong hộp thoại thì giỏ hàng giữ nguyên không? Ticket không nói.",
+    "Nếu xoá thất bại (ví dụ lỗi mạng) thì app hiển thị gì và giỏ hàng ở trạng thái nào? Ticket không đề cập."
   ]
 }
