@@ -1,0 +1,2 @@
+TCK-101: Thêm nút xoá toàn bộ giỏ hàng
+Trên màn hình giỏ hàng, thêm nút "Xoá hết" nằm cạnh tổng tiền. Khi bấm, app hiện hộp thoại xác nhận một lần trước khi xoá. Giỏ trống thì ẩn nút này đi.

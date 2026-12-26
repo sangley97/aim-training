@@ -43,3 +43,4 @@ Skill này xử lý một ticket hoặc bug report cho đội QA. Kết quả đ
 - `references/prompt_trich_xuat_v1.md`: phiên bản đầu của prompt trích xuất, không có phần chống lệnh trong ticket. Chỉ dùng để so sánh, không dùng cho triage thật.
 - `references/prompt_trich_xuat_v2.md`: prompt trích xuất đang dùng, có khối ranh giới tin cậy.
 - `references/prompt_phan_loai_v2.md`: prompt phân loại loại bug và mức độ, có 4 ví dụ.
+- `scripts/validate.py`: kiểm tra định dạng đầu ra của bước 5, chạy bằng `python scripts/validate.py <file_ket_qua> <file_ticket>`.
