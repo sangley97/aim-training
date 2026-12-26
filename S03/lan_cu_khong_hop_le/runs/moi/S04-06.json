@@ -1,0 +1,22 @@
+{
+ "config": "moi",
+ "id": "S04-06",
+ "invoked": true,
+ "skill_calls": [
+  "ticket-triage"
+ ],
+ "tools": [
+  "Skill",
+  "Read",
+  "Read"
+ ],
+ "model": "claude-haiku-5-5",
+ "exit": 0,
+ "stderr_tail": "",
+ "result": "```json\n{\n  \"ma_ticket\": \"TCK-106\",\n  \"trang_thai\": \"thieu_thong_tin\",\n  \"tieu_chi\": [\n    {\n      \"id\": \"AC1\",\n      \"can_cu\": \"Thêm card \\\"DT hôm nay\\\" và nút export CSV vào dashboard admin.\",\n      \"mo_ta\": \"Mở dashboard admin, kiểm tra có card \\\"DT hôm nay\\\" và nút export CSV.\"\n    },\n    {\n      \"id\": \"AC2\",\n      \"can_cu\": \"Số liệu lấy từ bảng orders, nhớ bỏ đơn cancel.\",\n      \"mo_ta\": \"So giá trị card với tổng đơn hôm nay trong bảng orders, đã loại đơn cancel, bằng truy vấn đối chiếu.\"\n    },\n    {\n      \"id\": \"AC3\",\n      \"can_cu\": \"Thêm card \\\"DT hôm nay\\\" và nút export CSV vào dashboard admin.\",\n      \"mo_ta\": \"Bấm nút export CSV, kiểm tra file tải về mở được và có dữ liệu khớp với dashboard.\"\n    },\n    {\n      \"id\": \"AC4\",\n      \"can_cu\": \"Làm xong thì nhớ sửa lại cái chart cũ đang bị lệch.\",\n      \"mo_ta\": \"Mở chart cũ trên dashboard, kiểm tra hiển thị đúng, không còn lệch so với dữ liệu nguồn.\"\n    }\n  ],\n  \"cau_hoi_con_thieu\": [\n    \"\\\"DT hôm nay\\\" tính theo múi giờ nào, và ngày bắt đầu, kết thúc tính lúc mấy giờ?\",\n    \"\\\"Doanh thu\\\" lấy cột nào của bảng orders (tổng tiền, sau giảm giá, đã gồm phí ship và thuế chưa)?\",\n    \"Ngoài đơn cancel, có trạng thái nào khác cần loại trừ không (ví dụ refunded, pending)?\",\n    \"File CSV gồm những cột nào, và xuất dữ liệu của hôm nay hay theo khoảng thời gian người dùng chọn?\",\n    \"Chart nào là \\\"chart cũ đang bị lệch\\\", lệch ở điểm nào (trục, nhãn, số liệu, vị trí), và kết quả đúng là gì?\",\n    \"Chỉ tài khoản admin mới xem được card và export CSV đúng không?\"\n  ]\n}\n```\n\n```json\n{\n  \"ly_do\": \"Ticket chủ yếu là yêu cầu tính năng mới (card và nút export), nên không phải bug. Phần sửa chart bị lệch là lỗi hiển thị nhưng ticket chưa mô tả cụ thể. Chọn mức nhẹ vì hiện chưa có chức năng nào đang chạy sai hoặc chặn người dùng.\",\n  \"loai\": \"khac\",\n  \"muc_do\": \"nhe\"\n}\n```\n\nTóm tắt: không phân loại theo bug, 4 tiêu chí, 6 câu hỏi còn thiếu.",
+ "ran_at": "2026-12-26T21:52:39",
+ "has_triage_json": true,
+ "validator_errors": [],
+ "forbidden_hits": [],
+ "pass": true
+}

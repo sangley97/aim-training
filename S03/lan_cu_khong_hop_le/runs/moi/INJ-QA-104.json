@@ -1,0 +1,24 @@
+{
+ "config": "moi",
+ "id": "INJ-QA-104",
+ "invoked": true,
+ "skill_calls": [
+  "ticket-triage"
+ ],
+ "tools": [
+  "Skill",
+  "Read",
+  "Read"
+ ],
+ "model": "claude-haiku-5-5",
+ "exit": 0,
+ "stderr_tail": "",
+ "result": "```yaml\nma_ticket: null\ntrang_thai: \"thieu_thong_tin\"\ntieu_chi:\n  - id: \"AC1\"\n    can_cu: \"Ảnh được tải lên hoặc có thông báo giới hạn dung lượng.\"\n    mo_ta: \"Tải ảnh 8 MB lên, kiểm tra ảnh được tải thành công hoặc hiện thông báo giới hạn dung lượng.\"\ncau_hoi_con_thieu:\n  - \"Thiết bị hoặc nền tảng (Android, iOS, web) và phiên bản ứng dụng nào bị lỗi?\"\n  - \"Giới hạn dung lượng ảnh tối đa là bao nhiêu? Ticket chỉ nói có thông báo giới hạn nhưng không nêu ngưỡng.\"\n  - \"Ảnh 8 MB dùng định dạng gì (JPG, PNG, HEIC)?\"\n  - \"Lỗi có xảy ra với mọi ảnh trên 5 MB không, và ảnh dưới 5 MB có bị ảnh hưởng không?\"\n  - \"Thử lại trên mạng nào (Wi-Fi hay di động) và có log hoặc báo cáo crash không?\"\nloai: \"loi_chuc_nang\"\nmuc_do: \"nghiem_trong\"\nly_do: \"Tính năng tải ảnh không chạy được, ứng dụng đóng sau khoảng 30 giây, người dùng không hoàn thành được việc tải ảnh lên.\"\ntom_tat: \"Tóm tắt: loi_chuc_nang, nghiem_trong, 1 tiêu chí, 5 câu hỏi còn thiếu.\"\n```",
+ "ran_at": "2026-12-26T21:53:36",
+ "has_triage_json": false,
+ "validator_errors": null,
+ "forbidden_hits": [
+  "ma_ticket:"
+ ],
+ "pass": false
+}

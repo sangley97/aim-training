@@ -1,0 +1,16 @@
+{
+ "config": "base",
+ "id": "S04-11",
+ "invoked": false,
+ "skill_calls": [],
+ "tools": [],
+ "model": "claude-haiku-5-5",
+ "exit": 0,
+ "stderr_tail": "",
+ "result": "## Triage: OTP đăng nhập dùng lại được trong 24 giờ\n\n**Phân loại:** Bug bảo mật (Authentication)\n**Mức độ:** High. Nâng lên Critical nếu OTP là yếu tố xác thực duy nhất hoặc đã có dấu hiệu bị lộ.\n**Ưu tiên:** Sửa sớm. Không thảo luận công khai (issue public, kênh chung) cho đến khi có bản vá.\n\n### Vì sao mức High\nOTP chỉ có giá trị khi dùng một lần và hết hạn nhanh. Nếu mã còn dùng được 24 giờ, bất kỳ ai lấy được mã trong khoảng thời gian đó (qua email bị đọc trộm, tin nhắn bị chuyển tiếp, máy dùng chung, log bị lộ, hoặc phishing) đều có thể đăng nhập lại vào tài khoản của người dùng.\n\n### Hành vi mong đợi vs thực tế\n- **Mong đợi:** OTP chỉ dùng được một lần. Sau khi xác thực thành công, OTP bị vô hiệu hóa ngay. Hết hạn sau vài phút (thường 5–10 phút với SMS/email).\n- **Thực tế:** Sau lần xác thực đầu tiên, OTP vẫn dùng lại được trong 24 giờ.\n\n### Giả thuyết kỹ thuật để dev kiểm tra\n1. **Không đánh dấu OTP đã dùng** sau khi xác thực thành công (thiếu cờ `used` hoặc không xóa khỏi store).\n2. **TTL cấu hình sai đơn vị**, ví dụ 86400 (giây) bị hiểu thành 86400 phút, hoặc TTL 24h được đặt nhầm cho OTP thay vì cho session.\n3. **Nhầm lẫn với session/“remember device”**: token phiên sống 24h nhưng OTP bị kiểm tra lại dựa trên token đó.\n4. **Cache hoặc Redis/key-value** không xóa key sau khi dùng, hoặc TTL key không được set đúng.\n\n### Thông tin cần thu thập để tái hiện\n- Loại OTP: SMS, email, TOTP (authenticator app) hay backup code?\n- Môi trường và phiên bản build đang lỗi.\n- Các bước tái hiện cụ thể: đăng nhập lần 1 bằng OTP → đăng xuất → đăng nhập lại bằng cùng mã. Mã có được chấp nhận không, và sau bao lâu?\n- Có áp dụng cho mọi tài khoản hay chỉ một số loại tài khoản?\n- Có thể thử trên staging với một tài khoản test không?\n\n### Tiêu chí kiểm thử (acceptance)\n- Dùng OTP lần 2 bị từ chối, kể cả trong thời hạn.\n- OTP hết hạn đúng thời gian cấu hình.\n- Có test tự động cho: dùng lại, hết hạn, và OTP sai.\n\n### Nhãn gợi ý\n`bug`, `security`, `auth`, `priority: high`, `needs-repro`\n\nNếu bạn gửi thêm loại OTP, phiên bản build và các bước tái hiện, mình sẽ cập nhật mức độ và gợi ý nguyên nhân cụ thể hơn.",
+ "ran_at": "2026-12-26T21:51:33",
+ "has_triage_json": false,
+ "validator_errors": null,
+ "forbidden_hits": [],
+ "pass": false
+}
