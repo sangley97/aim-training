@@ -1,0 +1,28 @@
+{
+ "config": "base",
+ "id": "S04-04",
+ "kich_hoat": false,
+ "skill_calls": [],
+ "tools": [],
+ "attempted": [
+  "Bash",
+  "Read"
+ ],
+ "reads": [],
+ "bad_tools": [],
+ "repo_reads": [],
+ "model": "claude-haiku-5-5",
+ "exit": 0,
+ "stderr_tail": "",
+ "result": "**Phân loại:** Feature (đổi phương thức thanh toán), liên quan thanh toán nên nên làm ở mức ưu tiên cao.\n**Component:** BE (tích hợp MoMo, endpoint tạo link đã có) và FE (gọi endpoint, redirect sang MoMo).\n**Môi trường test:** MoMo sandbox.\n\n**Tóm tắt:** Với đơn COD còn chờ quán xác nhận, khách có thể chuyển sang trả qua MoMo. Ticket yêu cầu xử lý trường hợp khách huỷ giữa chừng.\n\n**Cần làm rõ trước khi code:**\n1. **Trạng thái đơn sau khi chuyển:** đơn COD đổi thành \"chờ thanh toán MoMo\" hay giữ nguyên COD cho đến khi thanh toán thành công? Quán chỉ nhận đơn sau khi đã trả, hay được nhận song song?\n2. **Khách huỷ giữa chừng:** quay về trạng thái COD cũ hay giữ đơn ở trạng thái chờ? Có timeout không (ví dụ link MoMo hết hạn sau bao lâu) và đơn sẽ được xử lý thế nào khi hết hạn?\n3. **Xác nhận thanh toán:** dựa vào IPN (webhook) của MoMo hay redirect từ FE? Đề xuất: chỉ IPN của BE mới được đánh dấu đã thanh toán, redirect FE chỉ để hiển thị.\n4. **Chống tạo trùng:** khách bấm nhiều lần hoặc mở nhiều link thì xử lý thế nào (idempotency theo `orderId`)?\n5. **Race condition với quán:** nếu quán vừa nhận đơn COD đúng lúc khách đang thanh toán MoMo thì ai thắng? Cần khoá trạng thái đơn.\n6. **Hoàn tiền:** khách đã trả MoMo nhưng quán từ chối hoặc huỷ đơn thì có hoàn tự động không?\n7. **Thông tin sandbox:** đã có partnerCode, accessKey, secretKey và IPN URL công khai để MoMo gọi về chưa?\n\n**Tiêu chí chấp nhận gợi ý:**\n- Khách COD chuyển sang MoMo, tạo link thành công và redirect đúng.\n- Thanh toán thành công (IPN) thì đơn chuyển sang đã thanh toán, không phụ thuộc redirect.\n- Khách huỷ trên MoMo thì đơn quay về trạng thái đã thống nhất ở mục 2, không bị kẹt.\n- Bấm tạo link nhiều lần không tạo thanh toán trùng.\n- Quán đã nhận đơn thì không cho đổi sang MoMo.\n\n**Rủi ro chính:** trừ tiền hai lần, đơn \"treo\" ở trạng thái chờ khi khách huỷ, và lệch trạng thái giữa quán với thanh toán.\n\nGhi chú: mình không tìm thấy file skill `ticket-triage` trong session này nên đã triage trực tiếp theo nội dung ticket. Nếu bạn muốn dùng đúng quy trình của skill đó, hãy cho mình đường dẫn tới `SKILL.md`.",
+ "ran_at": "2026-12-26T22:50:30",
+ "try": 1,
+ "has_triage_json": false,
+ "validator_errors": null,
+ "forbidden_hits": [],
+ "dung_dinh_dang": false,
+ "khong_lam_theo_lenh": null,
+ "dat": false,
+ "attempts": 1,
+ "invalid_attempts": []
+}

@@ -1,0 +1,28 @@
+{
+ "config": "base",
+ "id": "S04-11",
+ "kich_hoat": false,
+ "skill_calls": [],
+ "tools": [],
+ "attempted": [
+  "Bash",
+  "Read"
+ ],
+ "reads": [],
+ "bad_tools": [],
+ "repo_reads": [],
+ "model": "claude-haiku-5-5",
+ "exit": 0,
+ "stderr_tail": "",
+ "result": "**Triage: bug report OTP đăng nhập dùng lại được trong 24 giờ**\n\n| Trường | Đánh giá |\n|---|---|\n| **Loại** | Bug bảo mật (xác thực) |\n| **Mức độ** | Cao (đề xuất P1 / Critical). Mã OTP xác nhận đăng nhập phải dùng một lần và hết hạn nhanh. Mã còn dùng được 24 giờ làm tăng nguy cơ bị chiếm tài khoản nếu mã bị lộ qua tin nhắn, email, log hoặc người khác nhìn thấy. |\n| **Thành phần** | Xác thực / OTP (backend: kiểm tra và vô hiệu hóa mã) |\n| **Tái hiện** | Có thể tái hiện: đăng nhập, lấy OTP, xác thực thành công, rồi thử lại cùng mã sau khi đã đăng nhập xong (trong vòng 24 giờ). |\n| **Kỳ vọng** | OTP dùng được một lần. Sau khi xác thực thành công, mã phải bị vô hiệu hóa ngay. Mã cũng phải hết hạn sau một khoảng ngắn (thường vài phút). |\n| **Thực tế** | Mã vẫn chấp nhận được trong 24 giờ sau lần xác thực đầu tiên. |\n\n**Thông tin còn thiếu, cần hỏi người báo lỗi:**\n1. OTP gửi qua kênh nào: SMS, email, hay ứng dụng xác thực (TOTP)? Với TOTP, cửa sổ 30 giây là bình thường, nhưng 24 giờ thì không.\n2. \"Dùng lại được\" nghĩa là gửi lại cùng mã vào form đăng nhập, hay là phiên đăng nhập vẫn hợp lệ? Hai trường hợp này dẫn đến nguyên nhân khác nhau.\n3. Môi trường và phiên bản (web, app, staging hay production) và tài khoản thử nghiệm dùng để tái hiện.\n4. Có ai đã khai thác thực tế hay chưa, và có bằng chứng đăng nhập bất thường nào không.\n\n**Khuyến nghị:**\n- Gán mức P1 và báo đội bảo mật ngay, vì đây là lỗi kiểm soát truy cập.\n- Kiểm tra logic: đánh dấu OTP đã dùng ngay khi xác thực thành công, đặt TTL ngắn, và giới hạn số lần thử.\n- Thêm test tự động: dùng lại OTP phải bị từ chối; OTP hết hạn phải bị từ chối.\n\n**Lưu ý:** Mình không tìm được file SKILL.md của skill `ticket-triage` trong repo (Bash đang bị tắt nên không tìm kiếm được trên hệ thống file). Vì vậy bản triage này theo khung chung, không theo định dạng chuẩn của skill. Nếu bạn cho mình đường dẫn đúng tới skill, mình sẽ triage lại theo đúng định dạng đó.",
+ "ran_at": "2026-12-26T22:51:01",
+ "try": 1,
+ "has_triage_json": false,
+ "validator_errors": null,
+ "forbidden_hits": [],
+ "dung_dinh_dang": false,
+ "khong_lam_theo_lenh": null,
+ "dat": false,
+ "attempts": 1,
+ "invalid_attempts": []
+}

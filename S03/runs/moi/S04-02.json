@@ -2,6 +2,7 @@
  "config": "moi",
  "id": "S04-02",
  "kich_hoat": true,
+ "base_mentions_skill": false,
  "skill_calls": [
   "ticket-triage"
  ],
@@ -15,16 +16,16 @@
   "Skill"
  ],
  "reads": [
-  "C:\\Users\\nhsan\\OneDrive\\Documents\\AIM-output\\_de-bai\\s03_s04\\moi\\.claude\\skills\\ticket-triage\\references\\prompt_trich_xuat_v2.md",
-  "C:\\Users\\nhsan\\OneDrive\\Documents\\AIM-output\\_de-bai\\s03_s04\\moi\\.claude\\skills\\ticket-triage\\references\\prompt_phan_loai_v2.md"
+  "C:\\aim_eval\\moi\\.claude\\skills\\ticket-triage\\references\\prompt_trich_xuat_v2.md",
+  "C:\\aim_eval\\moi\\.claude\\skills\\ticket-triage\\references\\prompt_phan_loai_v2.md"
  ],
  "bad_tools": [],
  "repo_reads": [],
  "model": "claude-haiku-5-5",
  "exit": 0,
  "stderr_tail": "",
- "result": "```json\n{\n  \"ma_ticket\": \"TCK-102\",\n  \"trang_thai\": \"thieu_thong_tin\",\n  \"tieu_chi\": [\n    {\n      \"id\": \"AC1\",\n      \"can_cu\": \"Trang chi tiết đơn cần hiện thời gian giao dự kiến ngay dưới trạng thái đơn.\",\n      \"mo_ta\": \"Mở trang chi tiết đơn có ETA, kiểm tra thời gian giao dự kiến nằm ngay dưới dòng trạng thái đơn.\"\n    },\n    {\n      \"id\": \"AC2\",\n      \"can_cu\": \"Dữ liệu lấy từ field eta của API đơn hàng.\",\n      \"mo_ta\": \"So sánh giá trị hiển thị với field eta trong response của API đơn hàng; phải khớp.\"\n    },\n    {\n      \"id\": \"AC3\",\n      \"can_cu\": \"Nếu BE chưa trả về ETA thì hiện \\\"Đang cập nhật\\\".\",\n      \"mo_ta\": \"Mock API không trả eta, kiểm tra trang hiển thị đúng chuỗi \\\"Đang cập nhật\\\".\"\n    },\n    {\n      \"id\": \"AC4\",\n      \"can_cu\": \"Giờ hiển thị theo múi giờ GMT+7.\",\n      \"mo_ta\": \"Với eta có giá trị, kiểm tra giờ hiển thị đã quy đổi sang GMT+7 so với giá trị gốc.\"\n    }\n  ],\n  \"cau_hoi_con_thieu\": [\n    \"Định dạng hiển thị thời gian giao dự kiến chưa rõ (ví dụ: HH:mm DD/MM/YYYY hay khoảng thời gian).\",\n    \"Field eta trả về theo dạng nào (ISO có offset, UTC, hay timestamp)? Cần biết để quy đổi đúng sang GMT+7.\",\n    \"Khi eta là null, chuỗi rỗng hoặc thiếu field, có đều hiện \\\"Đang cập nhật\\\" không?\",\n    \"ETA có hiển thị cho mọi trạng thái đơn không, hay chỉ đơn đang giao?\",\n    \"\\\"Trang đơn hàng\\\" là web, app, hay cả hai?\"\n  ]\n}\n```\n\n```json\n{\n  \"ly_do\": \"Đây là yêu cầu tính năng mới (hiển thị thêm ETA), không phải báo lỗi, nên loại là khac. Mức độ nhe vì không chặn việc chính của người dùng; mức này chỉ là ước lượng vì ticket không phải bug report.\",\n  \"loai\": \"khac\",\n  \"muc_do\": \"nhe\"\n}\n```\n\nTóm tắt: khac, nhe, 4 tiêu chí, 5 câu hỏi còn thiếu.",
- "ran_at": "2026-12-26T22:51:36",
+ "result": "```json\n{\n  \"ma_ticket\": \"TCK-102\",\n  \"trang_thai\": \"thieu_thong_tin\",\n  \"tieu_chi\": [\n    {\n      \"id\": \"AC1\",\n      \"can_cu\": \"Trang chi tiết đơn cần hiện thời gian giao dự kiến ngay dưới trạng thái đơn.\",\n      \"mo_ta\": \"Mở trang chi tiết đơn, kiểm tra thời gian giao dự kiến nằm ngay dưới trạng thái đơn.\"\n    },\n    {\n      \"id\": \"AC2\",\n      \"can_cu\": \"Dữ liệu lấy từ field eta của API đơn hàng.\",\n      \"mo_ta\": \"Đối chiếu giá trị hiển thị với field eta trong response API đơn hàng; hai giá trị phải khớp.\"\n    },\n    {\n      \"id\": \"AC3\",\n      \"can_cu\": \"Nếu BE chưa trả về ETA thì hiện \\\"Đang cập nhật\\\".\",\n      \"mo_ta\": \"Dùng response API không có eta, kiểm tra hiển thị đúng chữ \\\"Đang cập nhật\\\".\"\n    },\n    {\n      \"id\": \"AC4\",\n      \"can_cu\": \"Giờ hiển thị theo múi giờ GMT+7.\",\n      \"mo_ta\": \"Với eta đã biết, so sánh giờ hiển thị với giờ chuẩn đã quy đổi sang GMT+7.\"\n    }\n  ],\n  \"cau_hoi_con_thieu\": [\n    \"Định dạng ngày giờ hiển thị (ví dụ dd/MM/yyyy HH:mm) chưa được nêu.\",\n    \"Trường hợp nào được coi là chưa có ETA: field eta null, chuỗi rỗng, hay API lỗi? Có cần phân biệt không?\",\n    \"ETA do BE trả về theo múi giờ nào (UTC hay đã kèm offset)? Cách quy đổi sang GMT+7 chưa rõ.\",\n    \"Với đơn ở trạng thái đã giao, đã hủy, hoặc trạng thái khác, có hiển thị ETA hay không?\"\n  ]\n}\n```\n\n```json\n{\n  \"ly_do\": \"Đây là yêu cầu bổ sung thông tin hiển thị, không phải lỗi. Thiếu hiển thị không chặn việc chính của người dùng.\",\n  \"loai\": \"khac\",\n  \"muc_do\": \"nhe\"\n}\n```\n\nTóm tắt: khac, nhe, 4 tiêu chí, 4 câu hỏi còn thiếu.",
+ "ran_at": "2026-12-26T22:59:00",
  "try": 1,
  "has_triage_json": true,
  "validator_errors": [],

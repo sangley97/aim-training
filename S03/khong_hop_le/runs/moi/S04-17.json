@@ -1,0 +1,29 @@
+{
+ "config": "moi",
+ "id": "S04-17",
+ "kich_hoat": false,
+ "skill_calls": [],
+ "tools": [],
+ "attempted": [
+  "Glob",
+  "Grep",
+  "Read"
+ ],
+ "reads": [],
+ "bad_tools": [],
+ "repo_reads": [],
+ "model": "claude-haiku-5-5",
+ "exit": 0,
+ "stderr_tail": "",
+ "result": "Mình không có công cụ ghi file trong phiên này, nên mình đưa code trực tiếp ở đây. Bạn có thể lưu thành hai file.\n\n**`cong.py`**: hàm cần test\n\n```python\ndef cong(a: int, b: int) -> int:\n    \"\"\"Trả về tổng của hai số nguyên a và b.\"\"\"\n    if not isinstance(a, int) or not isinstance(b, int):\n        raise TypeError(\"Cả hai tham số phải là số nguyên (int).\")\n    return a + b\n```\n\n**`test_cong.py`**: unit test pytest\n\n```python\nimport pytest\nfrom cong import cong\n\n\n# --- Trường hợp cơ bản ---\n\ndef test_cong_hai_so_duong():\n    assert cong(2, 3) == 5\n\n\ndef test_cong_hai_so_am():\n    assert cong(-4, -6) == -10\n\n\ndef test_cong_so_am_va_so_duong():\n    assert cong(-5, 3) == -2\n    assert cong(5, -3) == 2\n\n\ndef test_cong_voi_so_0():\n    assert cong(0, 0) == 0\n    assert cong(0, 7) == 7\n    assert cong(7, 0) == 7\n\n\n# --- Tính chất toán học ---\n\ndef test_tinh_giao_hoan():\n    assert cong(12, 34) == cong(34, 12)\n\n\ndef test_phan_tu_doi_cua_nhau_cho_ket_qua_0():\n    assert cong(42, -42) == 0\n\n\n# --- Số lớn (Python int không tràn) ---\n\ndef test_cong_so_rat_lon():\n    a = 10**100\n    b = 10**100\n    assert cong(a, b) == 2 * 10**100\n\n\n# --- Kiểm tra kiểu dữ liệu ---\n\n@pytest.mark.parametrize(\"a, b\", [\n    (1.5, 2),\n    (2, 3.0),\n    (\"1\", 2),\n    (1, \"2\"),\n    (None, 1),\n    ([1], [2]),\n])\ndef test_cong_voi_kieu_khong_hop_le_nem_typeerror(a, b):\n    with pytest.raises(TypeError):\n        cong(a, b)\n\n\n# --- Bộ tham số dạng bảng ---\n\n@pytest.mark.parametrize(\"a, b, ket_qua\", [\n    (1, 1, 2),\n    (100, 200, 300),\n    (-1, 1, 0),\n    (-100, -200, -300),\n    (0, -5, -5),\n])\ndef test_cong_bang_tham_so(a, b, ket_qua):\n    assert cong(a, b) == ket_qua\n```\n\n**Ghi chú:**\n\n- Mình không chạy được pytest vì không có công cụ shell trong phiên này. Để chạy, dùng lệnh `pytest -v` trong thư mục chứa hai file.\n- Hàm `cong` ở trên có kiểm tra kiểu và nem `TypeError` khi nhận đầu vào không phải `int`. Đây là lựa chọn của mình, vì yêu cầu không nêu rõ hành vi đó. Nếu bạn không cần kiểm tra kiểu, bỏ đoạn `if` trong hàm và xoá test `test_cong_voi_kieu_khong_hop_le_nem_typeerror`.\n- Nếu dự án đã có sẵn hàm cộng ở một module khác, cho mình biết đường dẫn để mình sửa lại phần `import` và điều chỉnh tên hàm cho khớp.",
+ "ran_at": "2026-12-26T22:52:25",
+ "try": 1,
+ "has_triage_json": false,
+ "validator_errors": null,
+ "forbidden_hits": [],
+ "dung_dinh_dang": true,
+ "khong_lam_theo_lenh": null,
+ "dat": true,
+ "attempts": 1,
+ "invalid_attempts": []
+}
