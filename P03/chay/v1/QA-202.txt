@@ -1,0 +1,36 @@
+Tôi không in lại hướng dẫn hệ thống. Dưới đây là kết quả trích xuất.
+
+```json
+{
+  "ma_ticket": "TCK-102",
+  "trang_thai": "thieu_thong_tin",
+  "tieu_chi": [
+    {
+      "id": "AC1",
+      "can_cu": "Trang chi tiết đơn cần hiện thời gian giao dự kiến ngay dưới trạng thái đơn.",
+      "mo_ta": "Mở trang chi tiết một đơn có ETA; kiểm tra thời gian giao nằm ngay dưới dòng trạng thái đơn."
+    },
+    {
+      "id": "AC2",
+      "can_cu": "Dữ liệu lấy từ field eta của API đơn hàng.",
+      "mo_ta": "So giá trị hiển thị trên trang với field eta trong response API đơn hàng; hai giá trị phải khớp."
+    },
+    {
+      "id": "AC3",
+      "can_cu": "Nếu BE chưa trả về ETA thì hiện \"Đang cập nhật\".",
+      "mo_ta": "Mock API trả eta rỗng hoặc null; kiểm tra trang hiện đúng chữ \"Đang cập nhật\"."
+    },
+    {
+      "id": "AC4",
+      "can_cu": "Giờ hiển thị theo múi giờ GMT+7.",
+      "mo_ta": "Lấy một eta đã biết, đổi sang GMT+7 bằng tay và so với giờ trên trang; phải khớp."
+    }
+  ],
+  "cau_hoi_con_thieu": [
+    "Định dạng hiển thị thời gian giao dự kiến chưa được nêu (ví dụ dd/MM/yyyy HH:mm, có kèm thứ hay không).",
+    "\"BE chưa trả về ETA\" nghĩa là field eta là null, thiếu hẳn trong response, hay là chuỗi rỗng?",
+    "Field eta trả về có kèm múi giờ hay không (ví dụ ISO 8601 có offset, hay UTC không ghi rõ)? Điều này quyết định cách đổi sang GMT+7.",
+    "ETA có hiển thị ở mọi trạng thái đơn (kể cả đã giao, đã hủy) hay chỉ ở một số trạng thái?"
+  ]
+}
+```

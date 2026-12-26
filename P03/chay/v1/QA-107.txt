@@ -1,0 +1,23 @@
+{
+  "ma_ticket": "",
+  "trang_thai": "thieu_thong_tin",
+  "tieu_chi": [
+    {
+      "id": "AC1",
+      "can_cu": "Kết quả mong đợi: Tổng tồn kho không đổi.",
+      "mo_ta": "Ghi tổng tồn của hai kho trước khi chuyển; sau khi chuyển 20 SP, tổng phải bằng giá trị trước đó."
+    },
+    {
+      "id": "AC2",
+      "can_cu": "Chuyển 20 sản phẩm từ kho A sang kho B",
+      "mo_ta": "Ghi tồn từng kho trước khi chuyển; sau khi chuyển 20 SP, kho A giảm 20 và kho B tăng 20."
+    }
+  ],
+  "cau_hoi_con_thieu": [
+    "Ticket chưa có mã ticket (ví dụ QA-xxx); cần bổ sung để đối chiếu.",
+    "Kho A và kho B có tương ứng với kho Hà Nội và kho TP.HCM không?",
+    "Thời điểm kiểm tra tồn kho sau chuyển là ngay sau khi chuyển hay sau khi đồng bộ xong?",
+    "20 sản phẩm là 20 mã khác nhau hay 20 đơn vị của cùng một mã?",
+    "Hàng đang trên đường chuyển (đã xuất kho A nhưng chưa nhập kho B) được tính vào tồn kho nào?"
+  ]
+}

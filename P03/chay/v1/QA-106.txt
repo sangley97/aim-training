@@ -1,0 +1,26 @@
+```json
+{
+  "ma_ticket": "",
+  "trang_thai": "thieu_thong_tin",
+  "tieu_chi": [
+    {
+      "id": "AC1",
+      "can_cu": "Kết quả mong đợi: Bảng co lại hoặc cuộn được.",
+      "mo_ta": "Trên iPhone 14, mở báo cáo, xoay ngang: bảng vừa màn hình hoặc cuộn ngang được để xem hết cột."
+    },
+    {
+      "id": "AC2",
+      "can_cu": "Trên iPhone 14, bảng báo cáo tràn ra ngoài màn hình và không cuộn được.",
+      "mo_ta": "Lặp lại các bước tái hiện trên iPhone 14: bảng không còn tràn ra ngoài và cuộn được khi cần."
+    }
+  ],
+  "cau_hoi_con_thieu": [
+    "Ticket không có mã. Mã ticket là gì?",
+    "'Co lại' nghĩa là thu nhỏ nội dung hay ẩn bớt cột? Ticket chưa nói rõ.",
+    "Phiên bản iOS và trình duyệt hoặc ứng dụng nào đang dùng để mở báo cáo?",
+    "Có cần kiểm tra trên thiết bị khác (iPhone khác, Android, máy tính bảng) không?",
+    "Báo cáo cần dữ liệu mẫu nào (số cột, số hàng) để tester tái hiện đúng?",
+    "Khi xoay về màn hình dọc, bảng có yêu cầu hiển thị nào không?"
+  ]
+}
+```

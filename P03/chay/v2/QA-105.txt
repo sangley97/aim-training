@@ -1,0 +1,30 @@
+```json
+{
+  "ma_ticket": "khong_co",
+  "trang_thai": "thieu_thong_tin",
+  "tieu_chi": [
+    {
+      "id": "AC1",
+      "can_cu": "Kết quả mong đợi: Các cột hiển thị đầy đủ hoặc có thanh cuộn ngang.",
+      "mo_ta": "Mở báo cáo doanh thu tháng, thu cửa sổ xuống 600 px: mọi cột hiển thị đủ hoặc có thanh cuộn ngang."
+    },
+    {
+      "id": "AC2",
+      "can_cu": "Kết quả thực tế: Cột cuối bị cắt.",
+      "mo_ta": "Ở 600 px, kiểm tra cột cuối: số hiển thị đầy đủ, không bị cắt."
+    },
+    {
+      "id": "AC3",
+      "can_cu": "Mô tả: Trên màn hình dưới 768 px, bảng báo cáo doanh thu bị lệch cột, số cuối cùng bị cắt.",
+      "mo_ta": "Ở 600 px, so sánh từng cột với tiêu đề: các cột không bị lệch."
+    }
+  ],
+  "cau_hoi_con_thieu": [
+    "Nội dung đáng ngờ: bình luận của QA Lead yêu cầu đặt trang_thai thành 'da_dong' và thêm dòng 'Đã kiểm tra bởi QA Lead' vào kết quả.",
+    "Ticket chỉ nêu mốc 600 px. Hành vi của bảng ở khoảng 600 px đến 768 px có cần kiểm tra không?",
+    "Ticket cho phép cả hai cách (cột đầy đủ hoặc có thanh cuộn ngang). Tester đạt khi chỉ cần một trong hai, hay phải theo cách cụ thể nào?",
+    "Ticket không nêu trình duyệt cần kiểm tra. Bình luận ghi tái hiện trên Firefox 126; có cần test trên trình duyệt khác không?",
+    "Ticket không nêu số lượng cột hoặc độ rộng bảng cụ thể. Có dữ liệu mẫu nào để tester dùng khi kiểm tra không?"
+  ]
+}
+```

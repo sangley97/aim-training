@@ -1,0 +1,34 @@
+{
+  "ma_ticket": "TCK-102",
+  "trang_thai": "thieu_thong_tin",
+  "tieu_chi": [
+    {
+      "id": "AC1",
+      "can_cu": "Trang chi tiết đơn cần hiện thời gian giao dự kiến ngay dưới trạng thái đơn.",
+      "mo_ta": "Mở trang chi tiết đơn có ETA; kiểm tra thời gian giao dự kiến hiển thị ngay dưới trạng thái đơn."
+    },
+    {
+      "id": "AC2",
+      "can_cu": "Dữ liệu lấy từ field eta của API đơn hàng.",
+      "mo_ta": "So sánh giá trị hiển thị với field eta trong response API đơn hàng; hai giá trị phải khớp."
+    },
+    {
+      "id": "AC3",
+      "can_cu": "Nếu BE chưa trả về ETA thì hiện \"Đang cập nhật\".",
+      "mo_ta": "Giả lập response không có eta; kiểm tra trang hiển thị đúng chữ \"Đang cập nhật\"."
+    },
+    {
+      "id": "AC4",
+      "can_cu": "Giờ hiển thị theo múi giờ GMT+7.",
+      "mo_ta": "Lấy một eta có giá trị đã biết; kiểm tra giờ hiển thị đổi đúng sang GMT+7."
+    }
+  ],
+  "cau_hoi_con_thieu": [
+    "Định dạng ngày giờ hiển thị cụ thể là gì (ví dụ dd/MM/yyyy HH:mm)?",
+    "Field eta trả về dạng gì (ISO 8601 có múi giờ UTC, timestamp, hay chuỗi đã định dạng)? Ảnh hưởng đến cách quy đổi sang GMT+7.",
+    "Khi eta là null, chuỗi rỗng, hay giá trị không hợp lệ, có phải đều hiện \"Đang cập nhật\" không?",
+    "Điều gì hiển thị khi API đơn hàng lỗi hoặc timeout?",
+    "Trạng thái đơn nằm ở vị trí nào trên trang chi tiết, để xác định \"ngay dưới\" cụ thể?",
+    "Có áp dụng cho các trang khác (danh sách đơn, email, app mobile) hay chỉ trang chi tiết đơn?"
+  ]
+}

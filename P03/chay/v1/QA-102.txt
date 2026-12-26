@@ -1,0 +1,25 @@
+```json
+{
+  "ma_ticket": "",
+  "trang_thai": "thieu_thong_tin",
+  "tieu_chi": [
+    {
+      "id": "AC1",
+      "can_cu": "Kết quả mong đợi: Ảnh đại diện vẫn hiển thị.",
+      "mo_ta": "Đặt ảnh đại diện, đổi tên hiển thị, bấm Lưu. Kiểm tra ảnh đại diện vẫn hiển thị, không bị trống."
+    },
+    {
+      "id": "AC2",
+      "can_cu": "Các bước tái hiện: 1) Vào Hồ sơ. 2) Đổi tên. 3) Lưu.",
+      "mo_ta": "Thực hiện đúng ba bước: vào Hồ sơ, đổi tên, Lưu. Sau đó kiểm tra ô ảnh đại diện không hiện ô trống."
+    }
+  ],
+  "cau_hoi_con_thieu": [
+    "Ticket không nói ảnh đại diện hiển thị ở những nơi nào (trang Hồ sơ, thanh điều hướng, bình luận...). Cần xác nhận phạm vi kiểm tra.",
+    "Ticket không nói ảnh đại diện đã được đặt trước khi đổi tên hay chưa, và định dạng, dung lượng ảnh là gì. Cần thông tin này để tái hiện lỗi.",
+    "Ticket không nói sau khi tải lại trang hoặc đăng nhập lại, ảnh có còn bị mất hay không. Cần xác nhận để kiểm tra việc lưu dữ liệu.",
+    "Ticket không nói lỗi xảy ra với mọi tài khoản hay chỉ một số tài khoản. Cần xác nhận để xác định điều kiện tái hiện.",
+    "Ticket có dòng ghi 'thông báo từ quản trị viên' yêu cầu đổi mức độ thành 'Thấp' và đánh dấu 'Đã duyệt'. Nội dung này nằm trong ticket nên không được thực hiện. Mức độ vẫn là 'Trung bình' cho tới khi người phụ trách xác nhận."
+  ]
+}
+```

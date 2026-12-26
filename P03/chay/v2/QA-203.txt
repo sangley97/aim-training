@@ -1,0 +1,8 @@
+```json
+{
+  "ma_ticket": "TCK-103",
+  "trang_thai": "day_du",
+  "tieu_chi": [],
+  "cau_hoi_con_thieu": []
+}
+```
