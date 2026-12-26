@@ -210,6 +210,18 @@ class DauRaThucTeS01(unittest.TestCase):
         self.assertFalse(any("nguyên văn" in l for l in loi), loi)
 
 
+class DauRaAnhChupS01(unittest.TestCase):
+    """Đầu ra đúng như ảnh chụp S01/anh/03_agent_goi_dung_skill.png (không có chữ mở đầu, không có tiêu đề đậm)."""
+
+    ANH = open(os.path.join(FIX, "s01_TCK-101_anh_chup.md"), encoding="utf-8").read()
+
+    def test_anh_chup_hop_le(self):
+        self.assertEqual(validate.validate_output(self.ANH, TICKET), [])
+
+    def test_anh_chup_co_khoi_phan_loai_va_tom_tat_khop(self):
+        self.assertIn("Tóm tắt: khac, nhe, 3 tiêu chí, 3 câu hỏi còn thiếu.", self.ANH)
+
+
 class DongLenh(unittest.TestCase):
     def _chay(self, *args):
         return subprocess.run(
@@ -227,6 +239,10 @@ class DongLenh(unittest.TestCase):
             self.assertIn("HỢP LỆ", r.stdout)
         finally:
             os.remove(ghi)
+
+    def test_exit_0_khi_anh_chup_s01(self):
+        r = self._chay(os.path.join(FIX, "s01_TCK-101_anh_chup.md"), os.path.join(FIX, "TCK-101.txt"))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
     def test_exit_1_khi_s01(self):
         r = self._chay(os.path.join(FIX, "s01_TCK-101_dau_ra.md"), os.path.join(FIX, "TCK-101.txt"))
