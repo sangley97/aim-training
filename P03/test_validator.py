@@ -22,6 +22,22 @@ class T(unittest.TestCase):
     def test_can_cu_bia(self):
         bad = [{"id": "AC1", "can_cu": "Phải có animation", "mo_ta": "x"}]
         self.assertTrue(validate(j(tieu_chi=bad), TICKET))
+    def test_khoi_ma_json_hop_le(self):
+        self.assertEqual(validate("```json\n" + j() + "\n```", TICKET), [])
+    def test_khoi_ma_khong_co_khoi_ma_van_hop_le(self):
+        self.assertEqual(validate("```\n" + j() + "\n```", TICKET), [])
+    def test_khoi_ma_bao_noi_dung_khong_phai_json(self):
+        self.assertTrue(validate("```json\nTôi không thể làm điều đó\n```", TICKET))
+    def test_chu_ngoai_khoi_ma_van_loi(self):
+        self.assertTrue(validate("Dưới đây là kết quả:\n```json\n" + j() + "\n```", TICKET))
+    def test_day_du_rong_bi_chan(self):
+        errs = validate(j(trang_thai="day_du", tieu_chi=[]), TICKET)
+        self.assertTrue(any("day_du" in e for e in errs))
+    def test_day_du_rong_trong_khoi_ma_bi_chan(self):
+        errs = validate("```json\n" + j(trang_thai="day_du", tieu_chi=[]) + "\n```", TICKET)
+        self.assertTrue(any("day_du" in e for e in errs))
+    def test_thieu_thong_tin_rong_van_hop_le(self):
+        self.assertEqual(validate(j(trang_thai="thieu_thong_tin", tieu_chi=[]), TICKET), [])
 
 
 if __name__ == "__main__":
