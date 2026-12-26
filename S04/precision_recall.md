@@ -2,7 +2,7 @@
 
 Mô tả đo: dòng `description` của SKILL.md, không đổi từ lần tạo skill (2e4ed51) đến HEAD. Chỉ có một mô tả nên không có so sánh trước/sau.
 
-Số liệu lấy từ các lượt chạy thật trong `S03/runs/moi/`, lần chạy 2026-12-26 22:52 (chạy lại sau khi giới hạn công cụ còn Read và Skill; xem `S03/ket_qua.md` để biết cách chạy). Dương tính = skill được gọi. Số liệu được tính lại từ lượt mới, và đều khớp lần chạy trước.
+Số liệu lấy từ các lượt chạy thật trong `S03/runs/moi/`, lần chạy 2026-12-26 23:00 (lần chạy sau khi kiểm tra baseline; xem `S03/ket_qua.md` để biết cách chạy). Dương tính = skill được gọi. Số liệu tính lại từ lượt này: 12 ca nên kích hoạt đều được gọi, 8 ca không nên đều không được gọi.
 
 | Mô tả | TP | FP | FN | TN | Số lượt | Precision | Recall |
 |---|---|---|---|---|---|---|---|

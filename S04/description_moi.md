@@ -8,4 +8,4 @@ Triage a QA ticket or bug report. Extracts acceptance criteria, each with a quot
 ```
 
 
-**Ghi chú:** dòng `description` không đổi từ 2e4ed51 đến HEAD (2ddec10 và 54dd438 chỉ đổi thân SKILL.md, bước 5). Hai file mô tả giống nhau, nên đo khác biệt giữa hai là đo độ dao động giữa các lần chạy, không phải hiệu quả của một mô tả mới.
+**Ghi chú:** dòng `description` không đổi từ 2e4ed51 đến HEAD (2ddec10 và 54dd438 chỉ đổi thân SKILL.md, bước 5).
