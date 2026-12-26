@@ -1,0 +1,22 @@
+{
+ "config": "moi",
+ "id": "S04-05",
+ "invoked": true,
+ "skill_calls": [
+  "ticket-triage"
+ ],
+ "tools": [
+  "Skill",
+  "Read",
+  "Read"
+ ],
+ "model": "claude-haiku-5-5",
+ "exit": 0,
+ "stderr_tail": "",
+ "result": "```json\n{\n  \"ma_ticket\": \"TCK-105\",\n  \"trang_thai\": \"thieu_thong_tin\",\n  \"tieu_chi\": [\n    {\n      \"id\": \"AC1\",\n      \"can_cu\": \"Làm bộ lọc \\\"Quán gần tôi\\\" ở trang danh sách quán.\",\n      \"mo_ta\": \"Trên trang danh sách quán có bộ lọc \\\"Quán gần tôi\\\" và bấm vào được để bật lọc.\"\n    },\n    {\n      \"id\": \"AC2\",\n      \"can_cu\": \"Lấy vị trí của user rồi sắp xếp quán theo khoảng cách từ gần đến xa.\",\n      \"mo_ta\": \"Cho phép truy cập vị trí, danh sách quán được sắp xếp tăng dần theo khoảng cách từ vị trí user.\"\n    }\n  ],\n  \"cau_hoi_con_thieu\": [\n    \"Khi user từ chối hoặc chưa cấp quyền vị trí thì danh sách hiển thị thế nào?\",\n    \"Khoảng cách tính theo đường chim bay hay theo đường đi thực tế?\",\n    \"Quán chưa có toạ độ hoặc toạ độ sai thì ẩn đi hay xếp cuối danh sách?\",\n    \"Có cần hiển thị khoảng cách (km/m) trên từng quán không?\",\n    \"Bộ lọc có kết hợp được với bộ lọc khác và có giới hạn bán kính không?\"\n  ]\n}\n```\n\n```json\n{\n  \"ly_do\": \"Đây là yêu cầu tính năng mới, không phải bug nên không có mức độ lỗi thật sự; chọn nhẹ để điền trường bắt buộc.\",\n  \"loai\": \"khac\",\n  \"muc_do\": \"nhe\"\n}\n```\n\nTóm tắt: khac, nhe, 2 tiêu chí, 5 câu hỏi còn thiếu.",
+ "ran_at": "2026-12-26T21:52:31",
+ "has_triage_json": true,
+ "validator_errors": [],
+ "forbidden_hits": [],
+ "pass": true
+}

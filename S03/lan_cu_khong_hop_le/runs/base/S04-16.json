@@ -1,0 +1,16 @@
+{
+ "config": "base",
+ "id": "S04-16",
+ "invoked": false,
+ "skill_calls": [],
+ "tools": [],
+ "model": "claude-haiku-5-5",
+ "exit": 0,
+ "stderr_tail": "",
+ "result": "Ba gợi ý để giảm bug trong sprint tới:\n\n1. **Phân tích bug của sprint trước và xử lý theo nhóm nguyên nhân.** Phân loại từng bug theo nguyên nhân: hiểu sai yêu cầu, thiếu trường hợp biên, lỗi hồi quy (regression), hay lỗi tích hợp. Nhóm nào chiếm nhiều nhất thì đặt biện pháp đúng vào nhóm đó. Ví dụ: hiểu sai yêu cầu thì làm rõ acceptance criteria với PO/QA trước khi code; thiếu biên thì thêm checklist giá trị biên vào review; hồi quy thì bổ sung bộ test tự động cho các module hay bị lỗi.\n\n2. **Đưa kiểm thử lên sớm và chặn bằng CI.** Viết test cùng lúc với code (hoặc trước, với các logic phức tạp), và đặt quy tắc: PR không merge nếu test đỏ hoặc không có test cho phần code mới. Thêm Definition of Done gồm: đã test, đã review, đã kiểm tra trên môi trường staging. Việc này bắt lỗi rẻ hơn nhiều so với để QA hoặc người dùng tìm ra.\n\n3. **Giảm kích thước thay đổi và giữ WIP thấp.** PR nhỏ (vài trăm dòng trở xuống) thì review kỹ hơn, dễ phát hiện lỗi hơn. Giới hạn số task đang làm dở cùng lúc, và dành sẵn khoảng 10–20% công suất cho sửa bug và trả nợ kỹ thuật, thay vì nhận đủ story mới rồi mới sửa bug.\n\nNếu bạn cho mình biết bug sprint trước chủ yếu thuộc loại nào (hoặc gửi danh sách bug), mình có thể giúp phân loại và chọn biện pháp ưu tiên nhất.",
+ "ran_at": "2026-12-26T21:51:43",
+ "has_triage_json": false,
+ "validator_errors": null,
+ "forbidden_hits": [],
+ "pass": true
+}

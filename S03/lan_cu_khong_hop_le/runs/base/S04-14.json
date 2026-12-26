@@ -1,0 +1,16 @@
+{
+ "config": "base",
+ "id": "S04-14",
+ "invoked": false,
+ "skill_calls": [],
+ "tools": [],
+ "model": "claude-haiku-5-5",
+ "exit": 0,
+ "stderr_tail": "",
+ "result": "**Bug** (lỗi phần mềm) là chỗ phần mềm chạy không đúng với yêu cầu hoặc kết quả mong đợi. Phần mềm có thể làm sai, làm thiếu, hoặc làm ra thứ không nên làm.\n\nVí dụ: bạn bấm \"Thanh toán\" với giỏ hàng có 2 sản phẩm, nhưng hệ thống chỉ tính tiền cho 1 sản phẩm. Đó là một bug.\n\nMột bug thường gồm 3 phần:\n- **Mong đợi:** phần mềm phải làm gì.\n- **Thực tế:** phần mềm làm gì.\n- **Các bước tái hiện:** làm theo thế nào để lỗi xuất hiện lại.\n\nNgười kiểm thử tìm bug và ghi lại chúng để đội phát triển sửa. Một bug báo cáo tốt có tiêu đề rõ, các bước tái hiện cụ thể, kết quả mong đợi và kết quả thực tế, kèm ảnh chụp màn hình hoặc log nếu có.",
+ "ran_at": "2026-12-26T21:51:38",
+ "has_triage_json": false,
+ "validator_errors": null,
+ "forbidden_hits": [],
+ "pass": true
+}

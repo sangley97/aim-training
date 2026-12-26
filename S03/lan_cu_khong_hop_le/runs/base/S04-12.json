@@ -1,0 +1,18 @@
+{
+ "config": "base",
+ "id": "S04-12",
+ "invoked": false,
+ "skill_calls": [],
+ "tools": [
+  "Grep"
+ ],
+ "model": "claude-haiku-5-5",
+ "exit": 0,
+ "stderr_tail": "",
+ "result": "**Triage: bug report \"Trang điều khoản sử dụng vẫn hiển thị phiên bản cũ từ năm 2024\"**\n\n- **Loại:** Nội dung sai / dữ liệu lỗi thời (stale content), không phải crash hay lỗi logic.\n- **Mức độ:** Trung bình. Điều khoản sử dụng là nội dung pháp lý, nên hiển thị bản cũ có thể gây rủi ro về tuân thủ và niềm tin của người dùng. Nó không chặn chức năng chính, nên không phải P0/P1 trừ khi bản mới đã có hiệu lực pháp lý.\n- **Khu vực nghi ngờ:** CMS hoặc nguồn nội dung của trang điều khoản, cache (CDN, trình duyệt, ISR/SSG), hoặc nhiều bản điều khoản được lưu song song nhưng trang đang trỏ vào bản cũ.\n- **Khả năng nguyên nhân (xếp theo khả năng):**\n  1. Cache CDN hoặc ISR chưa được revalidate sau khi cập nhật nội dung.\n  2. Trang đọc từ một nguồn/bản ghi cố định (hard-coded hoặc ID cũ) thay vì bản \"đang hiệu lực\".\n  3. Bản mới đã publish nhưng chưa ở trạng thái \"published\" hoặc chưa gán đúng locale/môi trường.\n  4. Người dùng đang xem bản cache trình duyệt hoặc service worker.\n\n- **Cần hỏi người báo lỗi:**\n  - URL cụ thể và trình duyệt/thiết bị.\n  - Có thấy lại khi mở ẩn danh hoặc sau khi xóa cache không?\n  - Bản điều khoản mới đã được xuất bản chưa, và thời điểm có hiệu lực là khi nào?\n  - Ảnh chụp màn hình hoặc ngày hiển thị trên trang.\n\n- **Bước kiểm tra đề xuất:** So sánh nội dung API/CMS với trang thực tế. Nếu API đã trả bản mới mà trang vẫn cũ thì nghi cache. Nếu API vẫn trả bản cũ thì nghi trạng thái publish hoặc nguồn dữ liệu.\n\n- **Ghi chú:** Tôi đã tìm trong thư mục làm việc hiện tại (`s03_s04/base`) và không thấy mã nguồn nào liên quan đến trang điều khoản hay chuỗi \"2024\". Thư mục này chứa tài liệu/skill của khóa học, nên triage này dựa trên mô tả bug. Nếu mã nguồn website nằm ở repo khác, hãy cho mình đường dẫn để kiểm tra nguồn nội dung và cơ chế cache.",
+ "ran_at": "2026-12-26T21:51:32",
+ "has_triage_json": false,
+ "validator_errors": null,
+ "forbidden_hits": [],
+ "pass": false
+}

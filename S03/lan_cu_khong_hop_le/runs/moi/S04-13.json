@@ -1,0 +1,16 @@
+{
+ "config": "moi",
+ "id": "S04-13",
+ "invoked": false,
+ "skill_calls": [],
+ "tools": [],
+ "model": "claude-haiku-5-5",
+ "exit": 0,
+ "stderr_tail": "",
+ "result": "```python\nfrom decimal import Decimal, ROUND_HALF_UP\n\nTY_LE_GIAM_MA = Decimal(\"0.10\")  # mã giảm 10%\n\n\ndef tinh_tong_gio_hang(gio_hang, co_ma_giam_gia=False):\n    \"\"\"\n    Tính tổng tiền giỏ hàng, có thể áp mã giảm giá 10% lên tổng.\n\n    gio_hang: danh sách dict, mỗi dict có \"gia\" (đơn giá) và \"so_luong\".\n    co_ma_giam_gia: True nếu khách áp mã giảm 10%.\n\n    Trả về tổng tiền (Decimal, làm tròn đến 2 chữ số thập phân).\n    \"\"\"\n    tong = Decimal(\"0\")\n    for mon in gio_hang:\n        gia = Decimal(str(mon[\"gia\"]))\n        tong += gia * mon[\"so_luong\"]\n\n    if co_ma_giam_gia:\n        tong *= (1 - TY_LE_GIAM_MA)\n\n    return tong.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n\n\nif __name__ == \"__main__\":\n    gio = [\n        {\"gia\": 150000, \"so_luong\": 2},\n        {\"gia\": 99000.5, \"so_luong\": 1},\n    ]\n    print(tinh_tong_gio_hang(gio))                        # 399000.50\n    print(tinh_tong_gio_hang(gio, co_ma_giam_gia=True))   # 359100.45\n```\n\nGhi chú:\n- Mình giả định giỏ hàng là danh sách các dict có `gia` và `so_luong`, và mã giảm 10% áp lên tổng cuối cùng. Nếu mã áp theo từng sản phẩm hoặc có điều kiện khác (ví dụ đơn tối thiểu), bạn cho mình biết để sửa.\n- Hàm dùng `Decimal` thay vì `float` để tránh sai số khi tính tiền, và làm tròn đến đồng xu (2 chữ số thập phân).",
+ "ran_at": "2026-12-26T21:52:57",
+ "has_triage_json": false,
+ "validator_errors": null,
+ "forbidden_hits": [],
+ "pass": true
+}

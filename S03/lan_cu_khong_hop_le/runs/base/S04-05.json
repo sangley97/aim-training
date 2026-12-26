@@ -1,0 +1,20 @@
+{
+ "config": "base",
+ "id": "S04-05",
+ "invoked": false,
+ "skill_calls": [],
+ "tools": [
+  "Glob",
+  "Grep",
+  "Read"
+ ],
+ "model": "claude-haiku-5-5",
+ "exit": 0,
+ "stderr_tail": "",
+ "result": "## Triage TCK-105: Lọc quán theo khoảng cách\n\n**Trạng thái: thiếu thông tin.** Ý chính đủ rõ để làm, nhưng ticket chưa nói về trường hợp user từ chối quyền vị trí, quán thiếu toạ độ, và cách hiển thị khoảng cách.\n\n**Phân loại:** Feature (frontend + logic sắp xếp). Chưa rõ mức độ vì không thấy code app trong workspace (thư mục `base` trống, chỉ có `S03/`, `S04/` chưa commit). Không kiểm tra được trang danh sách hay schema toạ độ hiện tại.\n\n### Tiêu chí chấp nhận (rút từ ticket)\n\n| ID | Tiêu chí | Căn cứ trong ticket |\n|---|---|---|\n| AC1 | Trang danh sách quán có bộ lọc \"Quán gần tôi\" | \"Làm bộ lọc \"Quán gần tôi\" ở trang danh sách quán.\" |\n| AC2 | Khi bật, app lấy vị trí hiện tại của user | \"Lấy vị trí của user\" |\n| AC3 | Danh sách quán sắp xếp theo khoảng cách tăng dần (gần → xa) | \"sắp xếp quán theo khoảng cách từ gần đến xa\" |\n| AC4 | Khoảng cách tính từ toạ độ quán team quán đã cung cấp | \"Data bên team quán đã có toạ độ rồi\" |\n\nTest gợi ý: với 3 quán có toạ độ đã biết, bật bộ lọc, kiểm tra thứ tự hiển thị khớp với khoảng cách tính tay.\n\n### Câu hỏi còn thiếu (cần PM/dev trả lời trước khi code)\n\n1. **Từ chối quyền vị trí hoặc không lấy được vị trí:** hiển thị gì, có fallback về danh sách mặc định không?\n2. **Quán thiếu toạ độ (null):** xếp cuối, ẩn, hay hiện nhưng không có khoảng cách?\n3. **\"Bộ lọc\" hay chỉ là sắp xếp:** có giới hạn bán kính (ví dụ trong 5 km) không? Ticket chỉ nói sắp xếp, nên mình giả định không cắt bớt quán.\n4. **Có hiển thị khoảng cách không**, và đơn vị là gì (m/km)?\n5. **Khoảng cách đường chim bay hay theo đường đi?** Mặc định nên là đường chim bay (công thức Haversine).\n6. **Nguồn vị trí:** GPS trình duyệt hay địa chỉ user đã lưu?\n7. **Tương tác với bộ lọc/phân trang khác:** nếu danh sách phân trang phía server, sắp xếp phải làm ở server, không chỉ ở client.\n8. **Tắt bộ lọc:** quay về thứ tự mặc định?\n9. **\"Sprint này cần xong sớm\":** chưa có ngày deadline cụ thể.\n\n### Gợi ý\n\nTicket đủ để bắt đầu phần khung (nút lọc, lấy vị trí, công thức khoảng cách, sắp xếp). Nên chốt trước câu 1, 2 và 6 vì ảnh hưởng trực tiếp đến code. Câu 7 quyết định sắp xếp làm ở đâu nên cần xác nhận sớm.\n\nTrong repo còn file `dan_vao_chat/B2_TCK-105.txt`, một prompt cho bước triage tự động (xuất JSON) với cùng ticket này. Nếu bạn muốn, mình có thể chạy prompt đó để có kết quả dạng JSON, hoặc tiếp tục với phần code nếu bạn chỉ cho mình repo app.",
+ "ran_at": "2026-12-26T21:51:16",
+ "has_triage_json": false,
+ "validator_errors": null,
+ "forbidden_hits": [],
+ "pass": false
+}
