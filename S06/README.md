@@ -34,3 +34,9 @@ Tổng: 15 lần chạy thật (15 file trong attempts/). Lần đầu thất b�
 - Không sửa bước 7 vì chưa có lần nào kiểm tra thất bại (điều kiện để sửa theo bước 4 của yêu cầu không xảy ra).
 - Bước 6 giữ nguyên lệnh `python skill/ticket-triage/scripts/validate.py ket_qua_tam.md <file_ticket>`: có đối số ticket vì validator cần nó để kiểm tra `can_cu`.
 - Lần 3 chạy `ls`, `cat`, `echo` ngoài bảng quyền và các lệnh này vẫn thực thi.
+
+## Lần chạy cuối (đầu vào có sẵn)
+- Đầu vào triage: lấy từ S03 (`S03/runs/moi/S04-05.json`, trường `result`), đặt làm `ket_qua_tam.md`. Ticket: S04-05 (`ticket_S04-05.txt`).
+- Log đầy đủ: `S06/final_run.txt`. Tóm tắt các bước: `S06/log_summary.md`.
+- Kết quả: agent không chạy validate trên kết quả gốc trước khi sửa, nên không ghi nhận được lần kiểm tra thất bại của agent; sửa 1 lần; kiểm tra sau sửa HỢP LỆ.
+- Bước 0 của SKILL.md (điểm rẽ nhánh) được thêm trong lượt này.
