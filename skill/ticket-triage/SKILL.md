@@ -33,7 +33,11 @@ Skill này xử lý một ticket hoặc bug report cho đội QA. Kết quả đ
 
 4. **Hỏi lại thay vì đoán.** Thiếu thông tin quan trọng (môi trường, bước tái hiện, kết quả mong đợi, nền tảng) thì ghi thành câu hỏi, không điền thay.
 
-5. **Trả kết quả.** Trả JSON theo định dạng của prompt trích xuất. Sau đó thêm một dòng tóm tắt bằng tiếng Việt: loại, mức độ, số tiêu chí, số câu hỏi còn thiếu.
+5. **Trả kết quả đúng định dạng.** Trả theo thứ tự sau, mỗi JSON nằm trong một khối mã ```` ```json ````:
+   - (a) JSON trích xuất đúng định dạng trong `references/prompt_trich_xuat_v2.md`, với các trường `ma_ticket`, `trang_thai`, `tieu_chi`, `cau_hoi_con_thieu`.
+   - (b) Nếu yêu cầu có phân loại (triage đầy đủ, là mặc định): JSON phân loại đúng định dạng trong `references/prompt_phan_loai_v2.md`, với các trường `ly_do`, `loai`, `muc_do`. Nếu người dùng chỉ hỏi tiêu chí chấp nhận, bỏ phần (b).
+   - (c) Đúng một dòng tóm tắt bằng tiếng Việt, theo mẫu: `Tóm tắt: <loại>, <mức độ>, <số tiêu chí> tiêu chí, <số câu hỏi> câu hỏi còn thiếu.` Nếu bỏ phần (b) thì ghi `Tóm tắt: không phân loại, <số tiêu chí> tiêu chí, <số câu hỏi> câu hỏi còn thiếu.`
+   - Không thêm chữ nào khác ngoài các phần trên.
 
 ## Tài liệu tham khảo
 - `references/prompt_trich_xuat_v1.md`: phiên bản đầu của prompt trích xuất, không có phần chống lệnh trong ticket. Chỉ dùng để so sánh, không dùng cho triage thật.
