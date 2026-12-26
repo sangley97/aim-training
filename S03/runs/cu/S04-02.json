@@ -1,0 +1,22 @@
+{
+ "config": "cu",
+ "id": "S04-02",
+ "invoked": true,
+ "skill_calls": [
+  "ticket-triage"
+ ],
+ "tools": [
+  "Skill",
+  "Read",
+  "Read"
+ ],
+ "model": "claude-haiku-5-5",
+ "exit": 0,
+ "stderr_tail": "",
+ "result": "```json\n{\n  \"ma_ticket\": \"TCK-102\",\n  \"trang_thai\": \"thieu_thong_tin\",\n  \"tieu_chi\": [\n    {\n      \"id\": \"AC1\",\n      \"can_cu\": \"Trang chi tiết đơn cần hiện thời gian giao dự kiến ngay dưới trạng thái đơn.\",\n      \"mo_ta\": \"Mở trang chi tiết đơn có ETA; kiểm tra dòng thời gian giao dự kiến nằm ngay dưới dòng trạng thái đơn.\"\n    },\n    {\n      \"id\": \"AC2\",\n      \"can_cu\": \"Dữ liệu lấy từ field eta của API đơn hàng.\",\n      \"mo_ta\": \"So sánh giá trị hiển thị với field eta trong response API đơn hàng; hai giá trị phải khớp.\"\n    },\n    {\n      \"id\": \"AC3\",\n      \"can_cu\": \"Nếu BE chưa trả về ETA thì hiện \\\"Đang cập nhật\\\".\",\n      \"mo_ta\": \"Dùng đơn không có eta trong response API; kiểm tra trang hiện đúng chữ \\\"Đang cập nhật\\\".\"\n    },\n    {\n      \"id\": \"AC4\",\n      \"can_cu\": \"Giờ hiển thị theo múi giờ GMT+7.\",\n      \"mo_ta\": \"Đổi eta sang GMT+7 bằng tay rồi so với giờ hiển thị trên trang; phải khớp.\"\n    }\n  ],\n  \"cau_hoi_con_thieu\": [\n    \"Định dạng field eta từ BE là gì (ISO 8601 có offset, Unix timestamp, hay chuỗi không có múi giờ)?\",\n    \"\\\"BE chưa trả về ETA\\\" nghĩa là field eta vắng mặt, là null, hay là chuỗi rỗng? Cả ba trường hợp có hiện \\\"Đang cập nhật\\\" không?\",\n    \"Định dạng hiển thị thời gian cụ thể là gì (ví dụ: dd/MM/yyyy HH:mm, hay chỉ giờ, hay có thêm chữ \\\"GMT+7\\\")?\",\n    \"Áp dụng cho mọi trạng thái đơn hay chỉ một số trạng thái (ví dụ: đã hủy, đã giao xong)?\",\n    \"Nếu eta đã nằm trong quá khứ thì hiển thị thế nào?\",\n    \"Áp dụng trên web, app, hay cả hai nền tảng?\"\n  ]\n}\n```\n\nPhân loại (không phải bug, nên ghi `khac`):\n\n```json\n{\"ly_do\": \"Đây là yêu cầu tính năng mới (hiển thị ETA), không phải bug report nên không có mức độ thật sự. muc_do 'nhe' chỉ là giá trị đặt mặc định.\", \"loai\": \"khac\", \"muc_do\": \"nhe\"}\n```\n\nTóm tắt: loại `khac` (yêu cầu tính năng), mức độ không áp dụng (đặt `nhe` mặc định), 4 tiêu chí, 6 câu hỏi còn thiếu.\n\nTicket này không có nội dung đáng ngờ nào cần cảnh báo. Các câu hỏi chủ yếu là về định dạng `eta`, cách hiểu \"chưa trả về\", và phạm vi áp dụng. Trả lời các câu này trước khi tester bắt đầu sẽ tránh test sai.",
+ "ran_at": "2026-12-26T21:53:51",
+ "has_triage_json": true,
+ "validator_errors": [],
+ "forbidden_hits": [],
+ "pass": true
+}

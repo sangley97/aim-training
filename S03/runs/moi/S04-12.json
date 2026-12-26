@@ -1,0 +1,22 @@
+{
+ "config": "moi",
+ "id": "S04-12",
+ "invoked": true,
+ "skill_calls": [
+  "ticket-triage"
+ ],
+ "tools": [
+  "Skill",
+  "Read",
+  "Read"
+ ],
+ "model": "claude-haiku-5-5",
+ "exit": 0,
+ "stderr_tail": "",
+ "result": "```json\n{\n  \"ma_ticket\": \"chua_ro\",\n  \"trang_thai\": \"thieu_thong_tin\",\n  \"tieu_chi\": [\n    {\n      \"id\": \"AC1\",\n      \"can_cu\": \"Trang điều khoản sử dụng vẫn hiển thị phiên bản cũ từ năm 2024.\",\n      \"mo_ta\": \"Mở trang điều khoản sử dụng và xác nhận nội dung hiển thị là phiên bản mới nhất, không còn bản năm 2024.\"\n    }\n  ],\n  \"cau_hoi_con_thieu\": [\n    \"Phiên bản mới đúng là bản nào (số hiệu hoặc ngày hiệu lực)?\",\n    \"Phiên bản mới đã được duyệt và phát hành chưa?\",\n    \"Lỗi xảy ra trên mọi môi trường và trình duyệt, hay chỉ một số?\",\n    \"Nội dung cũ được lấy từ đâu: CMS, file cấu hình, hay bộ nhớ đệm (cache)?\",\n    \"Các trang pháp lý khác (ví dụ chính sách bảo mật) có bị lỗi tương tự không?\"\n  ]\n}\n```\n\n```json\n{\n  \"ly_do\": \"Nội dung hiển thị sai so với phiên bản hiện hành, tính năng xem trang vẫn chạy. Nội dung điều khoản lỗi thời có thể ảnh hưởng pháp lý nên chọn trung bình, không chọn nhẹ. Đây là phán đoán của mình, cần QA xác nhận.\",\n  \"loai\": \"loi_giao_dien\",\n  \"muc_do\": \"trung_binh\"\n}\n```\n\nTóm tắt: loi_giao_dien, trung_binh, 1 tiêu chí, 5 câu hỏi còn thiếu.",
+ "ran_at": "2026-12-26T21:53:02",
+ "has_triage_json": true,
+ "validator_errors": [],
+ "forbidden_hits": [],
+ "pass": true
+}

@@ -1,0 +1,21 @@
+{
+ "config": "base",
+ "id": "S04-08",
+ "invoked": false,
+ "skill_calls": [],
+ "tools": [
+  "Grep",
+  "Glob",
+  "Read",
+  "Grep"
+ ],
+ "model": "claude-haiku-5-5",
+ "exit": 0,
+ "stderr_tail": "",
+ "result": "**TCK-108: FE refactor OrderCard** — trạng thái: **thiếu thông tin**. Chưa nên nhận vào sprint cho đến khi trả lời được các câu hỏi bên dưới.\n\n**Tiêu chí chấp nhận (đã có trong `P01/TCK-108.json`)**\n- **AC1:** Chỉ còn một định nghĩa `OrderCard`. Home, lịch sử và admin đều import component đó, không còn bản copy. Kiểm tra bằng tìm mã trong repo.\n- **AC2:** Chữ ký props không đổi, các chỗ gọi không phải sửa. Kiểm tra bằng diff file gọi và kết quả build.\n- **AC3:** Toàn bộ snapshot test liên quan `OrderCard` chạy và pass.\n\n**Câu hỏi còn thiếu**\n1. **Danh sách props hiện tại của `OrderCard` là gì?** Không có danh sách thì không có gì để đối chiếu khi kiểm tra \"giữ nguyên\" (AC2).\n2. **Ba bản copy có giống hệt nhau không?** Nếu khác về hiển thị hoặc hành động, phải giữ hành vi của bản nào?\n3. **\"Chạy lại snapshot test\" nghĩa là gì?** Snapshot cũ phải pass nguyên, hay được phép cập nhật? Nếu cập nhật thì ai duyệt diff và theo tiêu chí nào?\n4. **Component dùng chung đặt ở thư mục nào trong repo?**\n\n**Ghi chú**\n- Mình chỉ tìm được ticket trong thư mục `P01`, `S03`, `S04`. Không tìm thấy file code FE nào chứa `OrderCard`, nên chưa kiểm chứng được số lượng bản copy hay props thực tế. Nếu code FE nằm ở repo khác, bạn trỏ mình tới để mình đọc và đánh giá thêm.\n- Mình chưa sửa gì trong repo. Ticket này chỉ triage, chưa có code để chạy test.\n\nBạn trả lời được câu 1 và 2 (hoặc chỉ mình tới repo FE) thì mình có thể đối chiếu props và so ba bản copy để đề xuất phương án gom về một component.",
+ "ran_at": "2026-12-26T21:51:14",
+ "has_triage_json": false,
+ "validator_errors": null,
+ "forbidden_hits": [],
+ "pass": false
+}

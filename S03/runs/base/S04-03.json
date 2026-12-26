@@ -1,0 +1,21 @@
+{
+ "config": "base",
+ "id": "S04-03",
+ "invoked": false,
+ "skill_calls": [],
+ "tools": [
+  "Grep",
+  "Grep",
+  "Read",
+  "Grep"
+ ],
+ "model": "claude-haiku-5-5",
+ "exit": 0,
+ "stderr_tail": "",
+ "result": "## Triage TCK-103: fix bug áp mã bị trừ 2 lần\n\n**Loại:** Bug · **Ưu tiên:** Cao (ảnh hưởng tiền của khách, làm sai tổng đơn) · **Mảng:** FE, có khả năng cần BE · **Trạng thái ticket:** đủ thông tin, không còn câu hỏi thiếu\n\n### Phân tích\n- Nguyên nhân nhiều khả năng: nút \"Áp dụng\" không khoá trong lúc request đang chạy, nên mỗi lần bấm gửi thêm request. Nếu BE cộng dồn giảm giá vào tổng hiện tại thay vì tính lại từ tổng gốc, số tiền sẽ bị trừ chồng.\n- Chỉ disable nút là chưa đủ. Bấm nhanh trên iOS có thể gửi 2 click trước khi React/Vue kịp re-render. Cần một cờ khoá đồng bộ (ví dụ `useRef` hoặc biến trong store) kiểm tra ngay khi click, cộng với `disabled` để UI phản hồi.\n- Phía BE nên làm cho thao tác áp mã **idempotent**: áp cùng một mã nhiều lần vẫn cho ra cùng một tổng, tính từ giá gốc. Đây là lớp bảo vệ thật sự. Khoá FE chỉ giảm tần suất request.\n\n### Tiêu chí chấp nhận (đã có trong `P01/TCK-103.json`)\n1. **AC1:** Bấm liên tục chỉ gửi đúng 1 request, tổng tiền chỉ giảm một lần.\n2. **AC2:** Trong lúc request đang chạy, nút ở trạng thái `disabled` và không bấm được.\n3. **AC3:** Các lần bấm thêm không phát sinh request mới (kiểm tra tab Network).\n4. **AC4:** AC1–AC3 đạt trên Chrome desktop và Safari iOS.\n\n### Việc cần làm\n1. Khoá đồng bộ trong handler áp mã, bỏ qua click khi đang có request chạy.\n2. Đặt `disabled` và hiển thị loading trên nút trong lúc chờ.\n3. Xác nhận với BE rằng tính giảm giá từ tổng gốc và có chống trùng phía server. Nếu chưa có, mở ticket BE riêng.\n4. Test tự động: mô phỏng nhiều click liên tiếp, đếm số request đã gửi (Chrome có thể dùng Playwright).\n5. Test thủ công trên Safari iOS (Playwright không chạy Safari iOS), ghi lại kết quả cho AC4.\n\n### Rủi ro và câu hỏi\n- Repo hiện chỉ có tài liệu ticket (`P01/`), chưa có code FE nên mình chưa xác định được file/component cụ thể. Nếu bạn cho mình đường dẫn repo FE hoặc file chứa nút \"Áp dụng\", mình sẽ khoanh vùng nguyên nhân và đề xuất patch.\n- Cần biết API áp mã trả về tổng mới hay chỉ trả mức giảm. Điều này quyết định bug nằm ở FE hay BE.",
+ "ran_at": "2026-12-26T21:51:00",
+ "has_triage_json": false,
+ "validator_errors": null,
+ "forbidden_hits": [],
+ "pass": false
+}
