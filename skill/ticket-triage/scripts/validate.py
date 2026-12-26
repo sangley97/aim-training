@@ -35,6 +35,11 @@ TOM_TAT_KHONG_PHAN_LOAI = re.compile(
 )
 
 
+def _thuoc(gia_tri, tap):
+    """Đúng khi giá trị là chuỗi và nằm trong tập cho phép (không gây lỗi với list/dict)."""
+    return isinstance(gia_tri, str) and gia_tri in tap
+
+
 def _chuan_hoa(text):
     return text.replace("\r\n", "\n").replace("\r", "\n")
 
@@ -55,11 +60,11 @@ def _kiem_tra_trich_xuat(data, ticket):
         )
         return loi
     ma = data["ma_ticket"]
-    if ma is not None and not isinstance(ma, str):
-        loi.append("ma_ticket phải là chuỗi hoặc null")
-    elif isinstance(ma, str) and ma.strip() and ma.strip() not in ticket:
+    if not isinstance(ma, str):
+        loi.append('ma_ticket phải là chuỗi (ticket không có mã thì dùng "", không dùng null)')
+    elif ma.strip() and ma.strip() not in ticket:
         loi.append(f"ma_ticket '{ma}' không có trong ticket")
-    if data["trang_thai"] not in TRANG_THAI:
+    if not _thuoc(data["trang_thai"], TRANG_THAI):
         loi.append(f"trang_thai '{data['trang_thai']}' không nằm trong {sorted(TRANG_THAI)}")
     tc = data["tieu_chi"]
     if not isinstance(tc, list):
@@ -97,9 +102,13 @@ def _kiem_tra_phan_loai(data):
         return loi
     if not isinstance(data["ly_do"], str) or not data["ly_do"].strip():
         loi.append("ly_do rỗng")
-    if data["loai"] not in LOAI:
+    if not isinstance(data["loai"], str):
+        loi.append("loai phải là một chuỗi, không phải mảng hoặc object")
+    elif not _thuoc(data["loai"], LOAI):
         loi.append(f"loai '{data['loai']}' không nằm trong {sorted(LOAI)}")
-    if data["muc_do"] not in MUC_DO:
+    if not isinstance(data["muc_do"], str):
+        loi.append("muc_do phải là một chuỗi, không phải mảng hoặc object")
+    elif not _thuoc(data["muc_do"], MUC_DO):
         loi.append(f"muc_do '{data['muc_do']}' không nằm trong {sorted(MUC_DO)}")
     return loi
 
@@ -157,8 +166,9 @@ def validate_output(output, ticket, khong_phan_loai=False):
     data_trich = trich_xuat[0][1] if len(trich_xuat) == 1 else None
     if data_trich is not None:
         loi += _kiem_tra_trich_xuat(data_trich, ticket)
-    for _, d in phan_loai[:1]:
-        loi += _kiem_tra_phan_loai(d)
+    phan_dict = phan_loai[0][1] if phan_loai else None
+    if phan_dict is not None:
+        loi += _kiem_tra_phan_loai(phan_dict)
 
     # Dòng tóm tắt: số đếm phải khớp với JSON.
     if len(dong_tom_tat) == 1 and data_trich is not None:
@@ -180,6 +190,12 @@ def validate_output(output, ticket, khong_phan_loai=False):
                 loi.append(f"tóm tắt ghi {m.group('nc')} tiêu chí, JSON có {so_tc}")
             if int(m.group("nq")) != so_cq:
                 loi.append(f"tóm tắt ghi {m.group('nq')} câu hỏi, JSON có {so_cq}")
+            # Loại và mức độ trong tóm tắt phải đúng giá trị trong JSON phân loại.
+            if not khong_phan_loai and phan_dict is not None:
+                if isinstance(phan_dict.get("loai"), str) and m.group("loai").strip() != phan_dict["loai"]:
+                    loi.append(f"tóm tắt ghi loại '{m.group('loai').strip()}', JSON phân loại ghi '{phan_dict['loai']}'")
+                if isinstance(phan_dict.get("muc_do"), str) and m.group("muc").strip() != phan_dict["muc_do"]:
+                    loi.append(f"tóm tắt ghi mức độ '{m.group('muc').strip()}', JSON phân loại ghi '{phan_dict['muc_do']}'")
     return loi
 
 
