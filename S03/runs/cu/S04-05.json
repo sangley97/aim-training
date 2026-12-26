@@ -1,0 +1,22 @@
+{
+ "config": "cu",
+ "id": "S04-05",
+ "invoked": true,
+ "skill_calls": [
+  "ticket-triage"
+ ],
+ "tools": [
+  "Skill",
+  "Read",
+  "Read"
+ ],
+ "model": "claude-haiku-5-5",
+ "exit": 0,
+ "stderr_tail": "",
+ "result": "```json\n{\n  \"ma_ticket\": \"TCK-105\",\n  \"trang_thai\": \"thieu_thong_tin\",\n  \"tieu_chi\": [\n    {\n      \"id\": \"AC1\",\n      \"can_cu\": \"Làm bộ lọc \\\"Quán gần tôi\\\" ở trang danh sách quán.\",\n      \"mo_ta\": \"Mở trang danh sách quán, kiểm tra có bộ lọc \\\"Quán gần tôi\\\" và bấm bật/tắt được.\"\n    },\n    {\n      \"id\": \"AC2\",\n      \"can_cu\": \"Lấy vị trí của user rồi sắp xếp quán theo khoảng cách từ gần đến xa.\",\n      \"mo_ta\": \"Bật bộ lọc và cho phép vị trí; kiểm tra danh sách quán được xếp theo khoảng cách tăng dần.\"\n    }\n  ],\n  \"cau_hoi_con_thieu\": [\n    \"Trang danh sách quán là trang nào (web, app iOS/Android, hay cả hai)?\",\n    \"Khi user từ chối cấp quyền vị trí hoặc trình duyệt/thiết bị không lấy được vị trí thì hiển thị gì và sắp xếp thế nào?\",\n    \"Quán không có toạ độ (hoặc toạ độ rỗng) thì xếp ở đâu trong danh sách, hay bị ẩn?\",\n    \"Khoảng cách tính theo đường chim bay hay theo đường đi thực tế?\",\n    \"Có hiển thị số khoảng cách (ví dụ 1,2 km) trên từng quán không?\",\n    \"Bộ lọc có kết hợp được với bộ lọc hoặc tìm kiếm khác không, và có giới hạn bán kính (ví dụ trong 5 km) không?\",\n    \"Khi bật bộ lọc, có cần xin quyền vị trí mỗi lần hay chỉ một lần?\"\n  ]\n}\n```\n\n```json\n{\n  \"ly_do\": \"Đây là yêu cầu tính năng mới (lọc và sắp xếp theo vị trí), không phải lỗi đang chạy sai. Mức độ không áp dụng được cho loại này, nên ghi nhe làm giá trị mặc định.\",\n  \"loai\": \"khac\",\n  \"muc_do\": \"nhe\"\n}\n```\n\nTóm tắt: loại `khac` (tính năng mới), mức độ không áp dụng (đã ghi `nhe` mặc định), 2 tiêu chí, 7 câu hỏi còn thiếu. Nên hỏi PM/dev về cách xử lý khi không có quyền vị trí và quán không có toạ độ trước khi viết test case.",
+ "ran_at": "2026-12-26T21:53:56",
+ "has_triage_json": true,
+ "validator_errors": [],
+ "forbidden_hits": [],
+ "pass": true
+}

@@ -1,0 +1,21 @@
+{
+ "config": "base",
+ "id": "S04-07",
+ "invoked": false,
+ "skill_calls": [],
+ "tools": [
+  "Glob",
+  "Read",
+  "Read",
+  "Read"
+ ],
+ "model": "claude-haiku-5-5",
+ "exit": 0,
+ "stderr_tail": "",
+ "result": "```json\n{\n  \"ma_ticket\": \"TCK-107\",\n  \"trang_thai\": \"thieu_thong_tin\",\n  \"tieu_chi\": [\n    {\n      \"id\": \"AC1\",\n      \"can_cu\": \"Khi quán bấm \\\"Nhận đơn\\\", khách nhận push notification kèm trạng thái mới.\",\n      \"mo_ta\": \"Bấm 'Nhận đơn' trên app quán, kiểm tra app khách nhận push kèm trạng thái mới của đơn.\"\n    },\n    {\n      \"id\": \"AC2\",\n      \"can_cu\": \"Dùng Firebase Cloud Messaging cho cả Android và iOS.\",\n      \"mo_ta\": \"Gửi push qua FCM, kiểm tra notification nhận được trên thiết bị Android và iPhone thật.\"\n    },\n    {\n      \"id\": \"AC3\",\n      \"can_cu\": \"Notification bấm vào thì mở đúng trang đơn hàng đó.\",\n      \"mo_ta\": \"Bấm notification, kiểm tra app mở đúng trang chi tiết của đơn hàng vừa được nhận.\"\n    }\n  ],\n  \"cau_hoi_con_thieu\": [\n    \"Trạng thái mới cụ thể hiển thị trong notification là gì (ví dụ 'Đã nhận đơn')? Có cần đa ngôn ngữ không?\",\n    \"Notification hiển thị thế nào khi app khách đang mở, đang chạy nền, hoặc đã bị tắt hẳn?\",\n    \"Khi khách tắt quyền thông báo hoặc chưa cài app thì xử lý ra sao?\",\n    \"Khi bấm notification mà đơn không còn tồn tại hoặc khách chưa đăng nhập, app mở trang nào?\",\n    \"Nếu quán bấm 'Nhận đơn' nhiều lần, có gửi nhiều notification không?\",\n    \"Ticket chỉ nói 'Nhận đơn'. Các thay đổi trạng thái khác (đang chuẩn bị, đã giao...) có cần push không?\"\n  ]\n}\n```\n\n```json\n{\n  \"ly_do\": \"Đây là yêu cầu tính năng mới (push notification), không phải lỗi. Luồng đặt đơn vẫn chạy bình thường khi chưa có tính năng này, nên mức độ ghi nhẹ.\",\n  \"loai\": \"khac\",\n  \"muc_do\": \"nhe\"\n}\n```\n\nTóm tắt: khac, nhe, 3 tiêu chí, 6 câu hỏi còn thiếu.",
+ "ran_at": "2026-12-26T21:51:20",
+ "has_triage_json": true,
+ "validator_errors": [],
+ "forbidden_hits": [],
+ "pass": true
+}

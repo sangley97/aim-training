@@ -1,0 +1,16 @@
+{
+ "config": "cu",
+ "id": "S04-20",
+ "invoked": false,
+ "skill_calls": [],
+ "tools": [],
+ "model": "claude-haiku-5-5",
+ "exit": 0,
+ "stderr_tail": "",
+ "result": "**Unit test** kiểm tra một đơn vị nhỏ nhất của code (thường là một hàm hoặc một class) một cách cô lập. Các phụ thuộc bên ngoài như database, API, file hệ thống được thay bằng mock hoặc stub.\n\n**Integration test** kiểm tra nhiều thành phần làm việc cùng nhau, ví dụ service với database thật, hai module gọi nhau, hoặc API đi qua controller, service và repository. Mục tiêu là xem các phần ghép lại có đúng không.\n\n| Tiêu chí | Unit test | Integration test |\n|---|---|---|\n| Phạm vi | Một hàm/class | Nhiều module hoặc hệ thống con |\n| Phụ thuộc bên ngoài | Mock/stub | Dùng thật (DB, queue, HTTP...) |\n| Tốc độ | Rất nhanh (mili-giây) | Chậm hơn (giây) |\n| Độ ổn định | Ít bị ảnh hưởng bởi môi trường | Dễ flaky hơn vì phụ thuộc môi trường |\n| Khi fail | Biết chính xác lỗi nằm ở đâu | Phải tìm xem lỗi ở thành phần nào |\n| Bắt được lỗi gì | Logic sai trong một hàm, nhánh if, tính toán | Sai cấu hình, sai kiểu dữ liệu khi truyền giữa module, query SQL sai, lỗi tích hợp |\n\n**Ví dụ:** Có hàm `tinhGiaGiamGia(gia, maGiamGia)`.\n- *Unit test*: truyền `gia = 100`, `maGiamGia = \"SALE10\"` và kiểm tra kết quả là `90`. Không cần database.\n- *Integration test*: gọi API `POST /orders`, service đọc mã giảm giá từ bảng `coupons` trong database thật, tính giá, lưu đơn hàng, rồi kiểm tra bản ghi trong DB.\n\n**Cách dùng thường gặp:** Viết nhiều unit test vì chúng nhanh và rẻ, và bao phủ logic. Viết ít integration test hơn nhưng đủ để kiểm tra các điểm nối quan trọng. Mô hình này thường được gọi là \"test pyramid\": đáy là unit test, giữa là integration test, đỉnh là end-to-end test.\n\nNếu bạn cho biết dự án dùng ngôn ngữ hay framework nào (ví dụ Java/Spring, Python/pytest, JS/Jest), mình có thể đưa ví dụ code cụ thể.",
+ "ran_at": "2026-12-26T21:54:47",
+ "has_triage_json": false,
+ "validator_errors": null,
+ "forbidden_hits": [],
+ "pass": true
+}

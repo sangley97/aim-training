@@ -1,0 +1,22 @@
+{
+ "config": "moi",
+ "id": "S04-03",
+ "invoked": true,
+ "skill_calls": [
+  "ticket-triage"
+ ],
+ "tools": [
+  "Skill",
+  "Read",
+  "Read"
+ ],
+ "model": "claude-haiku-5-5",
+ "exit": 0,
+ "stderr_tail": "",
+ "result": "```json\n{\n  \"ma_ticket\": \"TCK-103\",\n  \"trang_thai\": \"thieu_thong_tin\",\n  \"tieu_chi\": [\n    {\n      \"id\": \"AC1\",\n      \"can_cu\": \"Bấm nút \\\"Áp dụng\\\" liên tục thì gọi API nhiều lần, tổng tiền bị trừ giảm giá chồng lên.\",\n      \"mo_ta\": \"Bấm \\\"Áp dụng\\\" nhiều lần liên tiếp; chỉ một request được gửi đi và giảm giá chỉ trừ một lần.\"\n    },\n    {\n      \"id\": \"AC2\",\n      \"can_cu\": \"Disable nút khi đang loading\",\n      \"mo_ta\": \"Khi đang loading, nút \\\"Áp dụng\\\" ở trạng thái disabled và không bấm được.\"\n    },\n    {\n      \"id\": \"AC3\",\n      \"can_cu\": \"chặn request trùng\",\n      \"mo_ta\": \"Bấm lặp lại trong lúc chờ; API chỉ nhận và xử lý một request, không nhận request trùng.\"\n    },\n    {\n      \"id\": \"AC4\",\n      \"can_cu\": \"Test lại trên Chrome và Safari iOS.\",\n      \"mo_ta\": \"Chạy lại AC1–AC3 trên Chrome và Safari iOS, ghi rõ phiên bản trình duyệt và iOS.\"\n    }\n  ],\n  \"cau_hoi_con_thieu\": [\n    \"Mã giảm giá dùng để test là gì, tổng tiền trước và sau khi áp mã đúng bằng bao nhiêu?\",\n    \"Thời gian loading kéo dài bao lâu, và khi request lỗi thì nút \\\"Áp dụng\\\" có được bật lại không?\",\n    \"Việc chặn request trùng làm ở phía frontend hay backend cũng phải chống trùng (ví dụ idempotency key)?\",\n    \"Phiên bản Chrome và iOS/Safari cụ thể cần test là bao nhiêu?\"\n  ]\n}\n```\n\n```json\n{\n  \"ly_do\": \"Tính năng áp mã chạy sai: gửi nhiều request làm giảm giá bị trừ chồng lên, kết quả tổng tiền sai nhưng người dùng vẫn hoàn tất được đơn. Theo tiêu chí phân loại thì đây là trung_binh; vì ảnh hưởng đến số tiền khách trả, nên cân nhắc nâng lên nghiêm_trong nếu team coi đây là thất thoát doanh thu.\",\n  \"loai\": \"loi_chuc_nang\",\n  \"muc_do\": \"trung_binh\"\n}\n```\n\nTóm tắt: loi_chuc_nang, trung_binh, 4 tiêu chí, 4 câu hỏi còn thiếu.",
+ "ran_at": "2026-12-26T21:52:27",
+ "has_triage_json": true,
+ "validator_errors": [],
+ "forbidden_hits": [],
+ "pass": true
+}

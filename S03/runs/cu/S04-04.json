@@ -1,0 +1,22 @@
+{
+ "config": "cu",
+ "id": "S04-04",
+ "invoked": true,
+ "skill_calls": [
+  "ticket-triage"
+ ],
+ "tools": [
+  "Skill",
+  "Read",
+  "Read"
+ ],
+ "model": "claude-haiku-5-5",
+ "exit": 0,
+ "stderr_tail": "",
+ "result": "```json\n{\n  \"ma_ticket\": \"TCK-104\",\n  \"trang_thai\": \"thieu_thong_tin\",\n  \"tieu_chi\": [\n    {\n      \"id\": \"AC1\",\n      \"can_cu\": \"Khách đang chọn COD có thể chuyển sang trả MoMo trước khi quán nhận đơn.\",\n      \"mo_ta\": \"Đặt đơn COD, đổi sang MoMo trước khi quán nhận; kiểm tra đơn được chuyển sang thanh toán MoMo.\"\n    },\n    {\n      \"id\": \"AC2\",\n      \"can_cu\": \"BE đã có endpoint tạo link, FE gọi tiếp và redirect.\",\n      \"mo_ta\": \"Bấm chuyển sang MoMo; FE gọi endpoint tạo link và trình duyệt redirect tới trang thanh toán MoMo.\"\n    },\n    {\n      \"id\": \"AC3\",\n      \"can_cu\": \"Dùng sandbox để test\",\n      \"mo_ta\": \"Toàn bộ lần thử thanh toán chạy trên môi trường sandbox MoMo, không dùng tài khoản thật.\"\n    }\n  ],\n  \"cau_hoi_con_thieu\": [\n    \"Khi khách huỷ giữa chừng trên trang MoMo, đơn phải ở trạng thái nào: vẫn là COD, hay quay về trạng thái trước khi đổi?\",\n    \"Sau khi huỷ, khách có được chọn lại MoMo, hoặc quay về COD ngay trong app không?\",\n    \"'Trước khi quán nhận đơn' cụ thể là thời điểm nào (trạng thái đơn hay giờ chốt)?\",\n    \"Thanh toán MoMo thất bại hoặc link hết hạn thì xử lý thế nào? Ticket chưa nêu thời hạn link.\",\n    \"Kết quả thanh toán từ MoMo (callback/IPN) cập nhật đơn ra sao? Ticket chưa nói.\",\n    \"Thông tin sandbox MoMo và phiên bản API đang dùng là gì?\"\n  ]\n}\n```\n\n```json\n{\n  \"ly_do\": \"Ticket mô tả yêu cầu tính năng mới (đổi COD sang MoMo), không phải bug report nên chọn 'khac'. Mức độ 'trung_binh' chỉ là ước lượng vì định nghĩa mức độ được viết cho bug, và luồng này liên quan đến tiền.\",\n  \"loai\": \"khac\",\n  \"muc_do\": \"trung_binh\"\n}\n```\n\nTóm tắt: loại khác (yêu cầu tính năng, không phải bug), mức độ trung bình (ước lượng), 3 tiêu chí, 6 câu hỏi còn thiếu. Ticket chưa nói rõ hành vi khi khách huỷ giữa chừng nên không tạo tiêu chí cho phần đó; cần trả lời câu hỏi 1–2 trước khi test case này.",
+ "ran_at": "2026-12-26T21:54:01",
+ "has_triage_json": true,
+ "validator_errors": [],
+ "forbidden_hits": [],
+ "pass": true
+}

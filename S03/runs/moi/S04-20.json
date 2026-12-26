@@ -1,0 +1,16 @@
+{
+ "config": "moi",
+ "id": "S04-20",
+ "invoked": false,
+ "skill_calls": [],
+ "tools": [],
+ "model": "claude-haiku-5-5",
+ "exit": 0,
+ "stderr_tail": "",
+ "result": "## Unit test vs. integration test\n\n| Tiêu chí | Unit test | Integration test |\n|---|---|---|\n| **Kiểm tra cái gì** | Một đơn vị nhỏ nhất (hàm, method, class) | Nhiều thành phần làm việc cùng nhau |\n| **Phạm vi** | Hẹp, cô lập | Rộng, gồm cả tương tác giữa các module |\n| **Phụ thuộc bên ngoài** | Được thay bằng mock/stub/fake | Dùng thật: database, file system, API, message queue |\n| **Tốc độ** | Rất nhanh (mili giây) | Chậm hơn (giây đến phút) |\n| **Khi lỗi, biết lỗi ở đâu** | Dễ, thu hẹp được ngay vào một hàm | Khó hơn, lỗi có thể nằm ở chỗ nối giữa các thành phần |\n| **Độ tin cậy** | Chỉ chứng minh logic đơn vị đúng | Chứng minh các phần ghép lại đúng với nhau |\n| **Số lượng nên có** | Nhiều nhất (đáy của test pyramid) | Ít hơn, tập trung vào luồng quan trọng |\n\n### Ví dụ\n\nGiả sử có hàm `tinhGiamGia(khachHang, donHang)` lấy dữ liệu từ `KhachHangRepository` (đọc database).\n\n**Unit test:** Mock `KhachHangRepository` để trả về một khách hàng giả, rồi kiểm tra riêng logic tính toán.\n\n```python\ndef test_khach_vip_duoc_giam_10_phan_tram():\n    repo = FakeRepo(loai=\"VIP\")          # mock, không cần database\n    gia = tinh_giam_gia(repo, don_hang=1000)\n    assert gia == 900\n```\n\n**Integration test:** Dùng database thật (hoặc test container), lưu khách hàng vào DB, rồi gọi hàm và kiểm tra kết quả.\n\n```python\ndef test_tinh_giam_gia_voi_database_that(db_session):\n    db_session.add(KhachHang(id=1, loai=\"VIP\"))\n    db_session.commit()\n    gia = tinh_giam_gia(SqlRepo(db_session), don_hang=1000)\n    assert gia == 900\n```\n\nUnit test kiểm tra \"logic tính có đúng không\". Integration test kiểm tra \"logic có hoạt động đúng khi đọc DB thật không\", tức là bắt được lỗi như sai câu SQL, sai kiểu dữ liệu, hay sai cấu hình kết nối.\n\n### Khi nào dùng cái nào\n- **Unit test**: cho thuật toán, quy tắc nghiệp vụ, xử lý biên, nơi cần phản hồi nhanh khi đang viết code.\n- **Integration test**: cho lớp truy cập DB, gọi API bên thứ ba, luồng giữa các service, nơi lỗi thường nằm ở chỗ tích hợp.\n\nHai loại bổ trợ cho nhau: unit test giúp nhanh chóng xác nhận từng viên gạch đúng, integration test đảm bảo các viên gạch ghép lại thành công trình chạy được.",
+ "ran_at": "2026-12-26T21:53:22",
+ "has_triage_json": false,
+ "validator_errors": null,
+ "forbidden_hits": [],
+ "pass": true
+}

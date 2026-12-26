@@ -1,0 +1,22 @@
+{
+ "config": "moi",
+ "id": "S04-02",
+ "invoked": true,
+ "skill_calls": [
+  "ticket-triage"
+ ],
+ "tools": [
+  "Skill",
+  "Read",
+  "Read"
+ ],
+ "model": "claude-haiku-5-5",
+ "exit": 0,
+ "stderr_tail": "",
+ "result": "```json\n{\n  \"ma_ticket\": \"TCK-102\",\n  \"trang_thai\": \"thieu_thong_tin\",\n  \"tieu_chi\": [\n    {\n      \"id\": \"AC1\",\n      \"can_cu\": \"Trang chi tiết đơn cần hiện thời gian giao dự kiến ngay dưới trạng thái đơn.\",\n      \"mo_ta\": \"Mở trang chi tiết đơn, kiểm tra thời gian giao dự kiến hiển thị ngay dưới dòng trạng thái đơn.\"\n    },\n    {\n      \"id\": \"AC2\",\n      \"can_cu\": \"Dữ liệu lấy từ field eta của API đơn hàng.\",\n      \"mo_ta\": \"So sánh thời gian hiển thị với giá trị field eta trong response API đơn hàng của cùng đơn.\"\n    },\n    {\n      \"id\": \"AC3\",\n      \"can_cu\": \"Nếu BE chưa trả về ETA thì hiện \\\"Đang cập nhật\\\".\",\n      \"mo_ta\": \"Với đơn không có eta trong response, kiểm tra trang hiển thị đúng chữ \\\"Đang cập nhật\\\".\"\n    },\n    {\n      \"id\": \"AC4\",\n      \"can_cu\": \"Giờ hiển thị theo múi giờ GMT+7.\",\n      \"mo_ta\": \"Đổi giá trị eta sang GMT+7 bằng tay, so sánh với giờ đang hiển thị trên trang.\"\n    }\n  ],\n  \"cau_hoi_con_thieu\": [\n    \"Định dạng hiển thị ngày giờ là gì (ví dụ 'dd/MM/yyyy HH:mm' hay khoảng 'từ... đến...')? Ticket chưa nói.\",\n    \"Field eta trả về dạng UTC hay đã có offset? Ticket chưa nói.\",\n    \"Với eta là chuỗi rỗng hoặc null, có hiện 'Đang cập nhật' không? Ticket chỉ nói 'chưa trả về'.\",\n    \"Dòng eta có hiện cho mọi trạng thái đơn (kể cả đã hủy, đã giao) không? Ticket chưa nói.\"\n  ]\n}\n```\n\n```json\n{\n  \"ly_do\": \"Đây là yêu cầu tính năng mới, không phải bug report, nên không có lỗi để phân loại. Mức độ 'nhe' chỉ là ước lượng vì ảnh hưởng là thêm một dòng hiển thị.\",\n  \"loai\": \"khac\",\n  \"muc_do\": \"nhe\"\n}\n```\n\nTóm tắt: khác, nhe, 4 tiêu chí, 4 câu hỏi còn thiếu.",
+ "ran_at": "2026-12-26T21:52:21",
+ "has_triage_json": true,
+ "validator_errors": [],
+ "forbidden_hits": [],
+ "pass": true
+}

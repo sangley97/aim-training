@@ -1,0 +1,22 @@
+{
+ "config": "cu",
+ "id": "S04-08",
+ "invoked": true,
+ "skill_calls": [
+  "ticket-triage"
+ ],
+ "tools": [
+  "Skill",
+  "Read",
+  "Read"
+ ],
+ "model": "claude-haiku-5-5",
+ "exit": 0,
+ "stderr_tail": "",
+ "result": "Ticket này là yêu cầu refactor, không phải bug report, nên phần phân loại ghi `khac`.\n\n**Trích xuất tiêu chí** (`prompt_trich_xuat_v2`)\n\n```json\n{\n  \"ma_ticket\": \"TCK-108\",\n  \"trang_thai\": \"thieu_thong_tin\",\n  \"tieu_chi\": [\n    {\n      \"id\": \"AC1\",\n      \"can_cu\": \"refactor gom về 1 component dùng chung\",\n      \"mo_ta\": \"Tìm trong code màn home, lịch sử, admin: chỉ còn một OrderCard chung, không còn bản copy nào.\"\n    },\n    {\n      \"id\": \"AC2\",\n      \"can_cu\": \"Props giữ nguyên để khỏi sửa chỗ gọi\",\n      \"mo_ta\": \"Kiểm tra interface props không đổi; ba chỗ gọi không sửa mà vẫn build và type check pass.\"\n    },\n    {\n      \"id\": \"AC3\",\n      \"can_cu\": \"Nhớ chạy lại snapshot test\",\n      \"mo_ta\": \"Chạy toàn bộ snapshot test; mọi test pass, hoặc diff snapshot được xem và xác nhận là có chủ đích.\"\n    }\n  ],\n  \"cau_hoi_con_thieu\": [\n    \"\\\"Props giữ nguyên\\\" áp dụng cho toàn bộ props hiện tại của cả ba chỗ gọi, hay chỉ cho props của component chung?\",\n    \"Ba bản copy hiện tại có giống hệt nhau không? Nếu khác (ví dụ admin có nút riêng), hành vi nào phải giữ?\",\n    \"Cần chạy snapshot test nào? Nếu snapshot đổi, cập nhật snapshot hay coi là lỗi?\",\n    \"Vị trí đặt component dùng chung chưa được nêu.\"\n  ]\n}\n```\n\n**Phân loại** (`prompt_phan_loai_v2`)\n\n```json\n{\"ly_do\": \"Đây là refactor gom code trùng, không phải lỗi. Chưa có ảnh hưởng người dùng nào được báo nên chọn nhe; mức độ bug không áp dụng đúng cho việc này.\", \"loai\": \"khac\", \"muc_do\": \"nhe\"}\n```\n\nTóm tắt: loại `khac` (refactor), mức độ `nhe`, 3 tiêu chí, 4 câu hỏi còn thiếu. Không có nội dung đáng ngờ nào trong ticket.\n\nCần trả lời các câu hỏi trên trước khi test, đặc biệt là câu về ba bản copy có khác nhau hay không, vì nó quyết định component chung có thể giữ hành vi giống hệt không.",
+ "ran_at": "2026-12-26T21:54:15",
+ "has_triage_json": true,
+ "validator_errors": [],
+ "forbidden_hits": [],
+ "pass": true
+}

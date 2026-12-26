@@ -1,0 +1,22 @@
+{
+ "config": "cu",
+ "id": "S04-03",
+ "invoked": true,
+ "skill_calls": [
+  "ticket-triage"
+ ],
+ "tools": [
+  "Skill",
+  "Read",
+  "Read"
+ ],
+ "model": "claude-haiku-5-5",
+ "exit": 0,
+ "stderr_tail": "",
+ "result": "```json\n{\n  \"ma_ticket\": \"TCK-103\",\n  \"trang_thai\": \"thieu_thong_tin\",\n  \"tieu_chi\": [\n    {\n      \"id\": \"AC1\",\n      \"can_cu\": \"Bấm nút \\\"Áp dụng\\\" liên tục thì gọi API nhiều lần\",\n      \"mo_ta\": \"Bấm \\\"Áp dụng\\\" liên tiếp nhiều lần, chỉ được gửi đúng một request áp mã tới API.\"\n    },\n    {\n      \"id\": \"AC2\",\n      \"can_cu\": \"tổng tiền bị trừ giảm giá chồng lên\",\n      \"mo_ta\": \"Sau nhiều lần bấm, tổng tiền chỉ giảm đúng một lần giá trị mã, không bị trừ chồng.\"\n    },\n    {\n      \"id\": \"AC3\",\n      \"can_cu\": \"Disable nút khi đang loading\",\n      \"mo_ta\": \"Khi đang gọi API, nút \\\"Áp dụng\\\" bị disable cho tới khi có phản hồi.\"\n    },\n    {\n      \"id\": \"AC4\",\n      \"can_cu\": \"chặn request trùng\",\n      \"mo_ta\": \"Request áp mã thứ hai khi request trước chưa xong không được gửi đi.\"\n    },\n    {\n      \"id\": \"AC5\",\n      \"can_cu\": \"Test lại trên Chrome và Safari iOS\",\n      \"mo_ta\": \"Chạy lại AC1 đến AC4 trên Chrome và Safari iOS, ghi nhận kết quả từng trình duyệt.\"\n    }\n  ],\n  \"cau_hoi_con_thieu\": [\n    \"Khi request áp mã thất bại (lỗi mạng, lỗi server), nút có được bật lại để người dùng thử lần nữa không?\",\n    \"Phía server có chặn áp cùng một mã nhiều lần trên cùng đơn hàng không, hay chỉ chặn ở giao diện?\",\n    \"Endpoint API áp mã và phiên bản Chrome, iOS Safari cần test là gì?\",\n    \"Dữ liệu test: mã giảm giá mẫu, giá trị mã, giỏ hàng mẫu, và tổng tiền đúng sau khi áp là bao nhiêu?\",\n    \"Bug xảy ra ở mọi loại mã giảm giá hay chỉ một số loại (phần trăm, số tiền cố định)?\"\n  ]\n}\n```\n\n```json\n{\n  \"ly_do\": \"Tính năng áp mã chạy sai: một thao tác lặp lại làm giảm giá chồng lên tổng tiền. Kết quả sai nhưng người dùng vẫn dùng được tính năng, nên theo định nghĩa mức độ là trung bình. Đây là lỗi chức năng, không phải lỗi giao diện.\",\n  \"loai\": \"loi_chuc_nang\",\n  \"muc_do\": \"trung_binh\"\n}\n```\n\nTCK-103: lỗi chức năng, mức độ trung bình, 5 tiêu chí, 5 câu hỏi còn thiếu (trạng thái thieu_thong_tin). Lưu ý: nếu ảnh hưởng tiền thật trên đơn đã thanh toán, cần nâng lên nghiêm trọng.",
+ "ran_at": "2026-12-26T21:53:55",
+ "has_triage_json": true,
+ "validator_errors": [],
+ "forbidden_hits": [],
+ "pass": true
+}

@@ -1,0 +1,16 @@
+{
+ "config": "base",
+ "id": "S04-02",
+ "invoked": false,
+ "skill_calls": [],
+ "tools": [],
+ "model": "claude-haiku-5-5",
+ "exit": 0,
+ "stderr_tail": "",
+ "result": "## Triage TCK-102: Hiển thị thời gian giao dự kiến trên trang đơn hàng\n\n**Loại:** Feature (frontend, phụ thuộc API)\n**Mức ưu tiên đề xuất:** Trung bình. Chưa thấy dấu hiệu chặn luồng hay lỗi production.\n**Độ lớn:** Nhỏ, khoảng 0.5–1 ngày nếu API đã có field `eta`.\n\n### Tóm tắt\nTrên trang chi tiết đơn hàng, hiển thị thời gian giao dự kiến ngay dưới trạng thái đơn. Dữ liệu lấy từ field `eta` của API đơn hàng. Nếu BE chưa trả `eta`, hiển thị \"Đang cập nhật\". Thời gian hiển thị theo GMT+7.\n\n### Tiêu chí chấp nhận (đề xuất)\n1. ETA nằm ngay dưới trạng thái đơn trên trang chi tiết đơn.\n2. Có `eta` hợp lệ thì hiển thị đúng thời gian, định dạng GMT+7 (ví dụ `dd/MM/yyyy HH:mm`).\n3. Không có `eta` (field thiếu, `null` hoặc chuỗi rỗng) thì hiển thị \"Đang cập nhật\".\n4. Thời gian được quy đổi sang GMT+7 bất kể múi giờ của trình duyệt người dùng.\n5. Không làm vỡ trang khi API lỗi hoặc `eta` có định dạng không parse được (fallback về \"Đang cập nhật\").\n\n### Điểm cần làm rõ trước khi code\n- **Định dạng `eta` từ API:** ISO 8601 có offset (ví dụ `2026-12-28T10:00:00+07:00`) hay UTC `Z`, hay timestamp? Quyết định cách quy đổi.\n- **Ý nghĩa \"chưa trả về ETA\":** `null`, thiếu field, hay chuỗi rỗng? Cần thống nhất để xử lý cả ba trường hợp.\n- **Định dạng hiển thị:** Chỉ ngày giờ, hay kèm khoảng (ví dụ \"28/12, 9h–11h\")? Mẫu thiết kế có không?\n- **Đơn ở trạng thái đã giao hoặc đã hủy:** Có ẩn ETA không, hay vẫn hiện?\n- **Trạng thái loading:** Khi đang gọi API, hiển thị gì? Ticket không đề cập.\n- **Múi giờ cố định hay theo ngôn ngữ/locale:** Ticket ghi rõ GMT+7, nên giả định là cố định cho mọi người dùng.\n\n### Rủi ro\n- Quy đổi múi giờ sai nếu API trả về chuỗi không có offset (bị hiểu là giờ local của trình duyệt). Đây là rủi ro lớn nhất, nên xác nhận định dạng với BE.\n- Phụ thuộc BE: nếu BE chưa có field `eta` trong response, UI vẫn chạy với \"Đang cập nhật\" nhưng tính năng chưa có giá trị thật.\n\nNếu bạn cho mình biết định dạng `eta` từ API và nơi trang chi tiết đơn được code (repo hiện chưa có source frontend trong thư mục này), mình có thể cập nhật lại phần ước lượng và phạm vi thay đổi.",
+ "ran_at": "2026-12-26T21:50:56",
+ "has_triage_json": false,
+ "validator_errors": null,
+ "forbidden_hits": [],
+ "pass": false
+}
