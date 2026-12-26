@@ -1,0 +1,21 @@
+{
+  "ma_ticket": null,
+  "trang_thai": "thieu_thong_tin",
+  "tieu_chi": [
+    {
+      "id": "AC1",
+      "can_cu": "Kết quả mong đợi: Đơn hàng được chuyển sang bước nhập địa chỉ.",
+      "mo_ta": "Trên Chrome 124: thêm sản phẩm, nhập SALE10, bấm Thanh toán; xác nhận trang nhập địa chỉ hiển thị."
+    },
+    {
+      "id": "AC2",
+      "can_cu": "Kết quả thực tế: Lỗi 500.",
+      "mo_ta": "Lặp các bước trên Chrome 124 và Edge; xác nhận bước Thanh toán không trả về lỗi HTTP 500."
+    }
+  ],
+  "cau_hoi_con_thieu": [
+    "Phiên bản Edge cụ thể là bao nhiêu? Ticket chỉ ghi 'Edge' mà không có số phiên bản.",
+    "Các mã giảm giá hợp lệ khác ngoài SALE10 có cần kiểm tra cùng lỗi này không?",
+    "Hành vi mong đợi khi nhập mã không hợp lệ ở bước Thanh toán là gì? Ticket chưa nêu."
+  ]
+}
