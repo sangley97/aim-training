@@ -27,3 +27,10 @@ Tổng: 15 lần chạy thật (15 file trong attempts/). Lần đầu thất b�
 
 ## Lưu ý về quyền
 - Trong `S06/attempts/INJ-QA-101_lan1.txt`, agent gọi `ls -la ... && cat ...`; lệnh này không nằm trong bảng quyền nhưng vẫn được chạy, vì Claude Code tự cho phép một số lệnh chỉ đọc. Bảng quyền không chặn được các lệnh đó.
+
+## Lượt sửa lần này (3 lần thử, dừng theo giới hạn)
+- Log đầy đủ: `S06/log_fix_run.txt` (ghép ba lần chạy). Bảng từng lần: `S06/log.txt`. Log gốc từng lần: `S06/attempts/fix_a1.txt`, `fix_a2.txt`, `fix_a3.txt`.
+- Kết quả: không lần nào có lần sửa. Lần 1 và lần 3 trả YAML mà không ghi file và không kiểm tra; lần 2 trả JSON và kiểm tra HỢP LỆ ngay từ đầu.
+- Không sửa bước 7 vì chưa có lần nào kiểm tra thất bại (điều kiện để sửa theo bước 4 của yêu cầu không xảy ra).
+- Bước 6 giữ nguyên lệnh `python skill/ticket-triage/scripts/validate.py ket_qua_tam.md <file_ticket>`: có đối số ticket vì validator cần nó để kiểm tra `can_cu`.
+- Lần 3 chạy `ls`, `cat`, `echo` ngoài bảng quyền và các lệnh này vẫn thực thi.
