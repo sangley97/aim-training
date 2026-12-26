@@ -1,1 +1,0 @@
-{"ly_do": "Tính năng xoá toàn bộ giỏ hàng là yêu cầu mới, chưa chạy được; ticket chưa nói kết quả sau khi xác nhận, nhưng đây là bổ sung chức năng chứ không phải lỗi đang làm hỏng việc chính.", "loai": "loi_chuc_nang", "muc_do": "trung_binh"}

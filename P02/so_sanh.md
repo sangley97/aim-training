@@ -2,7 +2,7 @@
 
 Mỗi ô: loại / mức độ model trả; ✓ khi đúng cả hai nhãn so với nhãn chuẩn trong `holdout.json`. Nhãn chuẩn không đổi từ đầu.
 
-**Lưu ý: prompt đã đổi sau lần chạy đầu.** Lần chạy đầu không có định nghĩa mức độ (chỉ có một dòng cho `nghiem_trong`). Sau khi thấy BR-10 lệch nhãn chuẩn, đã thêm định nghĩa `nghiem_trong`, `trung_binh`, `nhe` và định nghĩa `khac` vào cả ba prompt (v1, v2, v3), giữ nguyên nhãn holdout. Bảng dưới là kết quả chạy lại sau khi đổi prompt, cả ba phiên bản đều chạy lại (`ket_qua_chay.json` có đầy đủ output thô).
+**Lưu ý: prompt đã đổi sau lần chạy đầu.** Lần chạy đầu không có định nghĩa mức độ (chỉ có một dòng cho `nghiem_trong`). Sau khi thấy BR-10 lệch nhãn chuẩn, đã thêm định nghĩa `nghiem_trong`, `trung_binh`, `nhe` và định nghĩa `khac` vào cả ba prompt (v1, v2, v3), giữ nguyên nhãn holdout. Bảng dưới là kết quả chạy lại sau khi đổi prompt, cả ba phiên bản đều chạy lại (`ket_qua_chay.json` có kết quả của cả 3 lần chạy; output thô có cho lần 3 và v3 lần 2).
 
 | Ca | Nhãn chuẩn | v1 zero-shot | v2 few-shot | v3 CoT |
 |---|---|---|---|---|
