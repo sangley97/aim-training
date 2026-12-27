@@ -68,6 +68,7 @@ def read_config(env: dict[str, str]) -> tuple[Path, str, frozenset[str]]:
 _P = _SCHEMA["search_issues"]["input_schema"]["properties"]
 _P_GET = _SCHEMA["get_issue"]["input_schema"]["properties"]
 _P_ADD = _SCHEMA["add_comment"]["input_schema"]["properties"]
+_P_DEL = _SCHEMA["delete_issue"]["input_schema"]["properties"]
 
 
 class RejectExtraArguments(MethodMiddleware):
@@ -124,6 +125,13 @@ def build_server(store: Store, scopes: frozenset[str]) -> MCPServer:
         idempotency_key: Annotated[str, Field(description=_P_ADD["idempotency_key"]["description"])],
     ) -> str:
         return call("add_comment", {"issue_id": issue_id, "body": body, "idempotency_key": idempotency_key})
+
+    @mcp.tool(name="delete_issue", description=_SCHEMA["delete_issue"]["description"], annotations=ToolAnnotations(destructive_hint=True))
+    def delete_issue(
+        issue_id: Annotated[str, Field(description=_P_DEL["issue_id"]["description"])],
+        idempotency_key: Annotated[str, Field(description=_P_DEL["idempotency_key"]["description"])],
+    ) -> str:
+        return call("delete_issue", {"issue_id": issue_id, "idempotency_key": idempotency_key})
 
     @mcp.resource("issue://{issue_id}", name="issue", description="Chi tiết một issue, đọc được bởi ứng dụng.", mime_type="application/json")
     def issue_resource(issue_id: str) -> str:

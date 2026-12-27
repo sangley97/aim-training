@@ -272,7 +272,7 @@ def test_stdio_server_starts_and_lists_tools_with_real_process():
             return sorted(t.name for t in tools.tools)
 
     names = run(scenario())
-    assert names == ["add_comment", "get_issue", "search_issues"]
+    assert names == ["add_comment", "delete_issue", "get_issue", "search_issues"]
 
 
 def test_startup_without_token_exits_2():

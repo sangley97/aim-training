@@ -29,7 +29,7 @@ def store():
 
 def test_schema_strict_and_closed():
     names = [t["name"] for t in TOOL_SCHEMAS]
-    assert names == ["search_issues", "get_issue", "add_comment"]
+    assert names == ["search_issues", "get_issue", "delete_issue", "add_comment"]
     for tool in TOOL_SCHEMAS:
         schema = tool["input_schema"]
         assert tool["strict"] is True
@@ -58,6 +58,13 @@ def test_schema_has_no_unsupported_keywords():
                 walk(v)
 
     walk(TOOL_SCHEMAS)
+
+
+def test_delete_scope_is_issues_delete_and_write_tool():
+    from tools import WRITE_TOOLS
+
+    assert SCOPE_OF["delete_issue"] == "issues:delete"
+    assert "delete_issue" in WRITE_TOOLS
 
 
 def test_every_scope_maps_to_known_tool():
@@ -252,3 +259,41 @@ def test_comment_body_length_checked(store, body):
         dispatch(store, "add_comment", {"issue_id": "QA-106", "body": body, "idempotency_key": "key-00003"}, ALL)
     assert info.value.code == "INVALID_ARGUMENT"
     assert store.writes == []
+
+
+# --- delete_issue (T03) -----------------------------------------------------
+
+FULL = frozenset({"issues:read", "comments:write", "issues:delete"})
+
+
+def test_delete_needs_issues_delete_scope(store):
+    with pytest.raises(ToolError) as info:
+        dispatch(store, "delete_issue", {"issue_id": "QA-125", "idempotency_key": "key-del-0001"}, ALL)
+    assert info.value.code == "PERMISSION_DENIED"
+    assert "QA-125" in store.issues
+    assert store.deletes == []
+
+
+def test_delete_removes_issue_once_and_replays(store):
+    args = {"issue_id": "QA-125", "idempotency_key": "key-del-0002"}
+    first = dispatch(store, "delete_issue", args, FULL)
+    second = dispatch(store, "delete_issue", dict(args), FULL)
+    assert first == second == {"ok": True, "deleted": "QA-125"}
+    assert store.deletes == ["QA-125"]
+    assert "QA-125" not in store.issues
+
+
+def test_delete_same_key_other_issue_is_conflict(store):
+    dispatch(store, "delete_issue", {"issue_id": "QA-125", "idempotency_key": "key-del-0003"}, FULL)
+    with pytest.raises(ToolError) as info:
+        dispatch(store, "delete_issue", {"issue_id": "QA-124", "idempotency_key": "key-del-0003"}, FULL)
+    assert info.value.code == "IDEMPOTENCY_CONFLICT"
+    assert store.deletes == ["QA-125"]
+
+
+def test_delete_new_key_on_gone_issue_is_not_found(store):
+    dispatch(store, "delete_issue", {"issue_id": "QA-125", "idempotency_key": "key-del-0004"}, FULL)
+    with pytest.raises(ToolError) as info:
+        dispatch(store, "delete_issue", {"issue_id": "QA-125", "idempotency_key": "key-del-0005"}, FULL)
+    assert info.value.code == "NOT_FOUND"
+    assert store.deletes == ["QA-125"]
