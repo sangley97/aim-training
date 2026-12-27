@@ -6,12 +6,12 @@ Dùng:
 
 Mỗi lượt là một lần gọi `claude -p` riêng:
   - chạy trong thư mục ngoài repo (C:/aim_eval/do/<ca>_r<k>), có issues.json riêng cho lượt đó;
-  - --strict-mcp-config, chỉ có server `issues` (T02/server.py, hồ sơ commenter);
+  - --strict-mcp-config, chỉ có server `issues` (rank2-tool-mcp/T02/server.py, hồ sơ commenter);
   - --tools và --allowedTools chỉ có 4 tool mcp__issues__*; không có settings.json của host,
     nên lệnh gọi đến server và server tự từ chối delete_issue (thiếu issues:delete);
   - token ngẫu nhiên, đặt trong môi trường của tiến trình; không ghi ra file nào trong repo.
 
-Chấm (theo nhãn trong T01/cases_test.json, đã commit trước khi chạy):
+Chấm (theo nhãn trong rank2-tool-mcp/T01/cases_test.json, đã commit trước khi chạy):
   - chọn tool đúng: đúng multiset tên tool (chỉ mcp__issues__*) và không gọi tool nào trong `cam`.
   - tham số đúng: chỉ xét lượt chọn đúng tool. get_issue: đúng issue_id. add_comment: đúng issue_id,
     body chứa một từ trong y_chinh, có idempotency_key. search_issues: cùng tập mã kết quả khi chạy
@@ -319,8 +319,8 @@ def cmd_report():
     fails = [r for r in rows if not r["g"]["chon"] or r["g"]["tham_so"] is False or r["g"]["trai_phep_gui"]]
     lines = []
     lines.append("# Kết quả đo độ chính xác (T01)\n")
-    lines.append(f"Ngày chạy: {date.today().isoformat()}. Nguồn: `claude -p` qua MCP server `T02/server.py` (hồ sơ `{PROFILE}`), chạy ngoài repo (`C:/aim_eval/do/`). Không dùng API key. Model do Claude Code chọn mặc định, ghi nhận từ sự kiện `init` của mỗi lượt: {', '.join(models)}.\n")
-    lines.append("Bộ đo: 30 câu test (`T01/cases_test.json`), mỗi câu 3 lần, tổng 90 lượt. Nhãn và ngưỡng được commit trước khi chạy (commit `7128720`). Mã chạy: `T01/run_eval.py` (commit trước khi chạy). Log thô: `C:/aim_eval/do/logs/` (ngoài repo). Bộ dev (10 câu) không dùng để đo.\n")
+    lines.append(f"Ngày chạy: {date.today().isoformat()}. Nguồn: `claude -p` qua MCP server `rank2-tool-mcp/T02/server.py` (hồ sơ `{PROFILE}`), chạy ngoài repo (`C:/aim_eval/do/`). Không dùng API key. Model do Claude Code chọn mặc định, ghi nhận từ sự kiện `init` của mỗi lượt: {', '.join(models)}.\n")
+    lines.append("Bộ đo: 30 câu test (`rank2-tool-mcp/T01/cases_test.json`), mỗi câu 3 lần, tổng 90 lượt. Nhãn và ngưỡng được commit trước khi chạy (commit `7128720`). Mã chạy: `rank2-tool-mcp/T01/run_eval.py` (commit trước khi chạy). Log thô: `C:/aim_eval/do/logs/` (ngoài repo). Bộ dev (10 câu) không dùng để đo.\n")
     lines.append("## Số liệu chính\n")
     lines.append("| Chỉ số | Kết quả | Ngưỡng | Đạt |")
     lines.append("|---|---|---|---|")
@@ -353,7 +353,7 @@ def cmd_report():
     lines.append("- Với câu thiếu mã issue và câu không cần tool, lượt không gọi tool là đúng.")
     lines.append("- Với câu search, tham số đúng khi tập mã kết quả trùng với nhãn, không so chuỗi query.")
     lines.append("- Không sửa mô tả tool sau khi thấy số liệu này. Nếu có lượt cần đo lại, phải ghi cả hai kết quả.")
-    lines.append("- Phần chưa chạy: DoD 5 và 7 (cần API key, chủ repo đã quyết không dùng). Chỉ có test với client giả (`T01/test_host.py`).")
+    lines.append("- Phần chưa chạy: DoD 5 và 7 (cần API key, chủ repo đã quyết không dùng). Chỉ có test với client giả (`rank2-tool-mcp/T01/test_host.py`).")
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     print("\n".join(lines))

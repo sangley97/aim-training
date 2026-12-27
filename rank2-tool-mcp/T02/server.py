@@ -1,6 +1,6 @@
 """MCP server mỏng cho issue tracker giả lập (T02).
 
-Không có logic nghiệp vụ ở đây: mọi tool gọi lại `dispatch` trong T01/tools.py,
+Không có logic nghiệp vụ ở đây: mọi tool gọi lại `dispatch` trong rank2-tool-mcp/T01/tools.py,
 nên quyền và lỗi giống hệt khi chạy từ host.
 
 Biến môi trường:
