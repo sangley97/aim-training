@@ -6,12 +6,12 @@ nên quyền và lỗi giống hệt khi chạy từ host.
 Biến môi trường:
   ISSUE_TOKEN     bắt buộc, khoá của phiên (không in ra, không ghi vào file).
   ISSUE_PROFILE   tên hồ sơ trong policy.json, mặc định readonly.
-  ISSUES_FILE     đường dẫn issues.json, mặc định T01/issues.json.
-  ISSUE_POLICY    đường dẫn policy.json, mặc định T03/policy.json.
+  ISSUES_FILE     đường dẫn issues.json, mặc định rank2-tool-mcp/T01/issues.json.
+  ISSUE_POLICY    đường dẫn policy.json, mặc định rank2-tool-mcp/T03/policy.json.
   AUDIT_FILE      tuỳ chọn, file audit ngoài repo. Không đặt thì audit ghi ra stderr.
                   Audit không bao giờ ghi ra stdout (stdout là kênh MCP).
 
-Chạy: python T02/server.py   (transport stdio, một client)
+Chạy: python rank2-tool-mcp/T02/server.py   (transport stdio, một client)
 """
 
 import json
@@ -25,8 +25,15 @@ from typing import Annotated, Any, Callable, Literal
 from pydantic import Field
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parent
-sys.path.insert(0, str(REPO / "T01"))
+TOOL_DIR = HERE.parent  # rank2-tool-mcp/
+def _git_root(start):
+    """Gốc git của repo (lớp chặn ghi file tính theo repo, không theo thư mục rank2-tool-mcp)."""
+    for p in start.parents:
+        if (p / ".git").exists():
+            return p
+    return start.parents[1]
+REPO = _git_root(HERE)  # gốc repo: file audit phải nằm ngoài toàn bộ repo
+sys.path.insert(0, str(TOOL_DIR / "T01"))
 
 from mcp.server import MCPServer  # noqa: E402
 from mcp.server.mcpserver.exceptions import (  # noqa: E402
@@ -40,7 +47,7 @@ from mcp.types import CallToolResult, TextContent, ToolAnnotations  # noqa: E402
 from tools import DATA_PATH, TOOL_SCHEMAS, WRITE_TOOLS, Store, ToolError, dispatch  # noqa: E402
 
 MIN_TOKEN_LEN = 16
-DEFAULT_POLICY = REPO / "T03" / "policy.json"
+DEFAULT_POLICY = TOOL_DIR / "T03" / "policy.json"
 _SCHEMA = {t["name"]: t for t in TOOL_SCHEMAS}
 
 

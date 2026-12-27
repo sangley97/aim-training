@@ -3,7 +3,7 @@
     "issues": {
       "type": "stdio",
       "command": "C:/aim_eval/venv/Scripts/python.exe",
-      "args": ["<DUONG_DAN_REPO>/T02/server.py"],
+      "args": ["<DUONG_DAN_REPO>/rank2-tool-mcp/T02/server.py"],
       "env": {
         "ISSUE_TOKEN": "${ISSUE_TOKEN}",
         "ISSUE_PROFILE": "commenter"

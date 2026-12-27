@@ -1,6 +1,6 @@
 # T02: MCP server cho issue tracker
 
-Server mỏng (`server.py`) đưa bộ tool trong `T01/tools.py` ra ngoài qua MCP. Không có logic nghiệp vụ trong server: mọi tool gọi lại `dispatch`, nên quyền và lỗi giống hệt khi chạy từ host.
+Server mỏng (`server.py`) đưa bộ tool trong `rank2-tool-mcp/T01/tools.py` ra ngoài qua MCP. Không có logic nghiệp vụ trong server: mọi tool gọi lại `dispatch`, nên quyền và lỗi giống hệt khi chạy từ host.
 
 ## Host, client, server trong bài này
 
@@ -8,14 +8,14 @@ Server mỏng (`server.py`) đưa bộ tool trong `T01/tools.py` ra ngoài qua M
 |---|---|
 | Host | Claude Code (`claude -p`). Host chạy model, quyết định quyền, và giữ vòng lặp tool_use. |
 | Client | Thành phần MCP nằm trong host. Nó mở kết nối tới server, gửi `tools/list`, `tools/call`, `resources/read`, `prompts/get`. |
-| Server | `T02/server.py`, một tiến trình Python, dùng SDK `mcp` 2.4.1. |
+| Server | `rank2-tool-mcp/T02/server.py`, một tiến trình Python, dùng SDK `mcp` 2.4.1. |
 
 Server không gọi ngược lại model. Vì vậy không có vòng lặp chéo giữa server và model.
 
 ## Stdio hay Streamable HTTP
 
 - Stdio: host khởi chạy server như một tiến trình con và nói chuyện qua stdin/stdout. Dùng khi server chạy trên cùng máy với host và chỉ có một client. Bài này dùng stdio.
-- Streamable HTTP: server là dịch vụ mạng, nhiều client có thể kết nối, và phải có xác thực (OAuth hoặc token). Dùng khi server chạy từ xa hoặc dùng chung. Bài này không cài đặt phần này; phân tích rủi ro nằm trong `T03/threat_model.md`, mục "Chạy từ xa".
+- Streamable HTTP: server là dịch vụ mạng, nhiều client có thể kết nối, và phải có xác thực (OAuth hoặc token). Dùng khi server chạy từ xa hoặc dùng chung. Bài này không cài đặt phần này; phân tích rủi ro nằm trong `rank2-tool-mcp/T03/threat_model.md`, mục "Chạy từ xa".
 
 ## JSON-RPC 2.0 và bước khởi tạo
 
@@ -54,18 +54,18 @@ Client có thể cung cấp ba khả năng cho server. Bài này không dùng c�
 | Resource | `issue://{issue_id}` | Ứng dụng nạp |
 | Prompt | `triage_issue(issue_id)` | Người dùng chọn |
 
-`tools/list` công bố đúng tên, mô tả, trường bắt buộc và enum với `T01/tools.py` (có test). Tham số thừa bị chặn trước khi tool chạy bằng `RejectExtraArguments`, vì SDK mặc định bỏ qua chúng.
+`tools/list` công bố đúng tên, mô tả, trường bắt buộc và enum với `rank2-tool-mcp/T01/tools.py` (có test). Tham số thừa bị chặn trước khi tool chạy bằng `RejectExtraArguments`, vì SDK mặc định bỏ qua chúng.
 
 ## Cài đặt
 
 Gói `mcp` cài trong venv riêng, ngoài repo, phiên bản ghim trong `requirements.txt`:
 
     python -m venv C:/aim_eval/venv
-    C:/aim_eval/venv/Scripts/python.exe -m pip install -r T02/requirements.txt
+    C:/aim_eval/venv/Scripts/python.exe -m pip install -r rank2-tool-mcp/T02/requirements.txt
 
 ## Chạy test
 
-    C:/aim_eval/venv/Scripts/python.exe -m pytest T02 -q
+    C:/aim_eval/venv/Scripts/python.exe -m pytest rank2-tool-mcp/T02 -q
 
 Test dùng `Client(mcp)` trong bộ nhớ, và một lần chạy thật qua stdio với tiến trình con. Không cần API key, không gọi mạng. Token là chuỗi ngẫu nhiên tạo lúc chạy.
 
@@ -87,9 +87,9 @@ Test dùng `Client(mcp)` trong bộ nhớ, và một lần chạy thật qua std
 | Biến | Bắt buộc | Ý nghĩa |
 |---|---|---|
 | `ISSUE_TOKEN` | Có | Khoá của phiên. Tối thiểu 16 ký tự. Không được in ra hay ghi vào file. |
-| `ISSUE_PROFILE` | Không | Hồ sơ quyền trong `T03/policy.json`. Mặc định `readonly`. |
-| `ISSUES_FILE` | Không | Đường dẫn `issues.json`. Mặc định `T01/issues.json`. |
-| `ISSUE_POLICY` | Không | Đường dẫn `policy.json`. Mặc định `T03/policy.json`. |
+| `ISSUE_PROFILE` | Không | Hồ sơ quyền trong `rank2-tool-mcp/T03/policy.json`. Mặc định `readonly`. |
+| `ISSUES_FILE` | Không | Đường dẫn `issues.json`. Mặc định `rank2-tool-mcp/T01/issues.json`. |
+| `ISSUE_POLICY` | Không | Đường dẫn `policy.json`. Mặc định `rank2-tool-mcp/T03/policy.json`. |
 | `AUDIT_FILE` | Không | File audit JSON, phải nằm ngoài repo. Không đặt thì audit ghi ra stderr. Không bao giờ ghi ra stdout. |
 
 Hồ sơ: `readonly` có `issues:read`; `commenter` có thêm `comments:write`. Không hồ sơ nào có `issues:delete`.

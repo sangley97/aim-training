@@ -1,4 +1,4 @@
-"""Test MCP server bằng Client trong bộ nhớ, và một lần chạy thật qua stdio. Chạy: python -m pytest T02 -q
+"""Test MCP server bằng Client trong bộ nhớ, và một lần chạy thật qua stdio. Chạy: python -m pytest rank2-tool-mcp/T02 -q
 
 Không cần API key. Không gọi mạng. Token ngẫu nhiên được tạo lúc chạy và không được xuất hiện trong bất kỳ output nào.
 """

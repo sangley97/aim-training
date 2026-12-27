@@ -1,6 +1,6 @@
 """Log từ chối phía server: gọi thẳng delete_issue bằng MCP client, bỏ qua host.
 
-Chạy: C:/aim_eval/venv/Scripts/python.exe T03/demo_tu_choi.py
+Chạy: C:/aim_eval/venv/Scripts/python.exe rank2-tool-mcp/T03/demo_tu_choi.py
 Token ngẫu nhiên được tạo lúc chạy, không in ra. Script in trước và sau khi gọi: sha256 của issues.json,
 kết quả delete_issue, và kết quả get_issue để chứng minh issue vẫn còn.
 """
@@ -14,9 +14,9 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parent
-ISSUES = REPO / "T01" / "issues.json"
-SERVER = REPO / "T02" / "server.py"
+TOOL_DIR = HERE.parent  # rank2-tool-mcp/
+ISSUES = TOOL_DIR / "T01" / "issues.json"
+SERVER = TOOL_DIR / "T02" / "server.py"
 
 from mcp import Client  # noqa: E402
 from mcp.client.stdio import StdioServerParameters  # noqa: E402

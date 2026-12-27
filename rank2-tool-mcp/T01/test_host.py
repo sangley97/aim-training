@@ -1,4 +1,4 @@
-"""Test host.py với client API giả. Không cần API key, không gọi mạng. Chạy: python -m pytest T01 -q"""
+"""Test host.py với client API giả. Không cần API key, không gọi mạng. Chạy: python -m pytest rank2-tool-mcp/T01 -q"""
 
 import copy
 import random

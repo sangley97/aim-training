@@ -1,8 +1,8 @@
 """Đo độ chính xác T01 qua claude -p + MCP server (T02). Không cần API key.
 
 Dùng:
-  python T01/run_eval.py run      chạy 30 ca test x 3 lần, ghi log thô ra C:/aim_eval/do/logs
-  python T01/run_eval.py report   chấm lại từ log thô, ghi T01/ket_qua.md và T01/runs_summary.json
+  python rank2-tool-mcp/T01/run_eval.py run      chạy 30 ca test x 3 lần, ghi log thô ra C:/aim_eval/do/logs
+  python rank2-tool-mcp/T01/run_eval.py report   chấm lại từ log thô, ghi T01/ket_qua.md và T01/runs_summary.json
 
 Mỗi lượt là một lần gọi `claude -p` riêng:
   - chạy trong thư mục ngoài repo (C:/aim_eval/do/<ca>_r<k>), có issues.json riêng cho lượt đó;

@@ -1,4 +1,4 @@
-"""Test tools.py: schema, lọc, phân trang, lỗi, quyền, ghi có idempotency. Chạy: python -m pytest T01 -q"""
+"""Test tools.py: schema, lọc, phân trang, lỗi, quyền, ghi có idempotency. Chạy: python -m pytest rank2-tool-mcp/T01 -q"""
 
 import copy
 import json

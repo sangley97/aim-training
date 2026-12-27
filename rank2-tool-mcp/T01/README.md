@@ -23,7 +23,7 @@
 
 - `log_goi.md`: một lần gọi đúng, một lần lỗi rồi model đổi cách gọi, một lượt gọi song song. Lấy từ `claude -p` qua MCP server, nguyên văn, có ghi nguồn.
 - `ket_qua.md`: đo 30 câu test, mỗi câu 3 lần, qua `claude -p`. Mã đo: `run_eval.py`.
-- `test_tools.py`, `test_host.py`: chạy bằng `python -m pytest T01 -q`, không cần API key.
+- `test_tools.py`, `test_host.py`: chạy bằng `python -m pytest rank2-tool-mcp/T01 -q`, không cần API key.
 
 ## Chưa làm
 

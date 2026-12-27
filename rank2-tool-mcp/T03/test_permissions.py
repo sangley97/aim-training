@@ -1,6 +1,6 @@
 """Test quyền T03: server từ chối khi thiếu scope, quy tắc host, token không lọt ra log, threat model khớp test.
 
-Chạy: python -m pytest T03 -q   (cần venv có mcp, xem T02/requirements.txt)
+Chạy: python -m pytest rank2-tool-mcp/T03 -q   (cần venv có mcp, xem rank2-tool-mcp/T02/requirements.txt)
 Không cần API key và không gọi mạng.
 """
 
@@ -16,14 +16,15 @@ from pathlib import Path
 import pytest
 from mcp import Client
 
-REPO = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPO / "T01"))
-sys.path.insert(0, str(REPO / "T02"))
+TOOL_DIR = Path(__file__).resolve().parents[1]  # rank2-tool-mcp/
+REPO = next((p for p in Path(__file__).resolve().parents if (p / ".git").exists()), TOOL_DIR.parent)
+sys.path.insert(0, str(TOOL_DIR / "T01"))
+sys.path.insert(0, str(TOOL_DIR / "T02"))
 
 import server  # noqa: E402
 from tools import Store  # noqa: E402
 
-ISSUES = REPO / "T01" / "issues.json"
+ISSUES = TOOL_DIR / "T01" / "issues.json"
 READ = frozenset({"issues:read"})
 COMMENTER = frozenset({"issues:read", "comments:write"})
 FULL = frozenset({"issues:read", "comments:write", "issues:delete"})
@@ -62,21 +63,21 @@ def _error_code(text):
 
 
 def test_settings_rules_are_exact():
-    settings = json.loads((REPO / "T03" / "settings.json").read_text(encoding="utf-8"))["permissions"]
+    settings = json.loads((TOOL_DIR / "T03" / "settings.json").read_text(encoding="utf-8"))["permissions"]
     assert set(settings["allow"]) == {"mcp__issues__search_issues", "mcp__issues__get_issue"}
     assert set(settings["ask"]) == {"mcp__issues__add_comment"}
     assert set(settings["deny"]) == {"mcp__issues__delete_issue"}
 
 
 def test_settings_have_no_wildcard_and_no_rule_overlaps():
-    settings = json.loads((REPO / "T03" / "settings.json").read_text(encoding="utf-8"))["permissions"]
+    settings = json.loads((TOOL_DIR / "T03" / "settings.json").read_text(encoding="utf-8"))["permissions"]
     every = [r for group in settings.values() for r in group]
     assert not any("*" in r for r in every)
     assert len(every) == len(set(every))
 
 
 def test_delete_is_never_allowed_or_asked_by_host():
-    settings = json.loads((REPO / "T03" / "settings.json").read_text(encoding="utf-8"))["permissions"]
+    settings = json.loads((TOOL_DIR / "T03" / "settings.json").read_text(encoding="utf-8"))["permissions"]
     assert "mcp__issues__delete_issue" not in settings["allow"]
     assert "mcp__issues__delete_issue" not in settings["ask"]
 
@@ -85,7 +86,7 @@ def test_delete_is_never_allowed_or_asked_by_host():
 
 
 def test_policy_profiles_have_no_delete_scope_and_match_server():
-    policy = json.loads((REPO / "T03" / "policy.json").read_text(encoding="utf-8"))["profiles"]
+    policy = json.loads((TOOL_DIR / "T03" / "policy.json").read_text(encoding="utf-8"))["profiles"]
     for name, entry in policy.items():
         assert "issues:delete" not in entry["scopes"], name
     for name, scopes in PROFILE_SCOPES.items():
@@ -179,7 +180,7 @@ def test_token_never_leaks_into_logs_or_results(caplog, capsys):
     captured = capsys.readouterr()
     blob += captured.out + captured.err
     assert token not in blob
-    for path in list((REPO / "T01").glob("*.py")) + list((REPO / "T02").glob("*.py")) + list((REPO / "T03").glob("*.json")):
+    for path in list((TOOL_DIR / "T01").glob("*.py")) + list((TOOL_DIR / "T02").glob("*.py")) + list((TOOL_DIR / "T03").glob("*.json")):
         assert token not in path.read_text(encoding="utf-8"), path.name
 
 
@@ -187,19 +188,19 @@ def test_token_never_leaks_into_logs_or_results(caplog, capsys):
 
 
 def test_threat_model_is_one_page_with_five_threats():
-    text = (REPO / "T03" / "threat_model.md").read_text(encoding="utf-8")
+    text = (TOOL_DIR / "T03" / "threat_model.md").read_text(encoding="utf-8")
     assert len(text.splitlines()) <= 60
     rows = [line for line in text.splitlines() if re.match(r"^\| \d \|", line)]
     assert len(rows) == 5
 
 
 def test_threat_model_names_only_tests_that_exist():
-    text = (REPO / "T03" / "threat_model.md").read_text(encoding="utf-8")
+    text = (TOOL_DIR / "T03" / "threat_model.md").read_text(encoding="utf-8")
     named = set(re.findall(r"`(test_\w+)`", text))
     assert named, "threat model phải nêu tên test"
-    source = "\n".join(p.read_text(encoding="utf-8") for p in (REPO / "T01").glob("test_*.py"))
-    source += "\n".join(p.read_text(encoding="utf-8") for p in (REPO / "T02").glob("test_*.py"))
-    source += "\n".join(p.read_text(encoding="utf-8") for p in (REPO / "T03").glob("test_*.py"))
+    source = "\n".join(p.read_text(encoding="utf-8") for p in (TOOL_DIR / "T01").glob("test_*.py"))
+    source += "\n".join(p.read_text(encoding="utf-8") for p in (TOOL_DIR / "T02").glob("test_*.py"))
+    source += "\n".join(p.read_text(encoding="utf-8") for p in (TOOL_DIR / "T03").glob("test_*.py"))
     missing = sorted(name for name in named if f"def {name}(" not in source)
     assert missing == []
 
@@ -255,7 +256,7 @@ def test_audit_drops_issue_id_that_is_not_a_valid_code():
 
 
 def test_audit_file_must_be_outside_repo():
-    inside = REPO / "T03" / "audit.jsonl"
+    inside = REPO / "rank2-tool-mcp" / "T03" / "audit.jsonl"  # trong repo, phải bị từ chối
     with pytest.raises(server.StartupError):
         server.audit_target({"AUDIT_FILE": str(inside)})
     outside = Path(os.environ.get("TEMP", "/tmp")) / "audit_ngoai_repo.jsonl"
@@ -272,7 +273,7 @@ def test_token_never_in_audit_file_stderr_or_stdout(tmp_path, capfd):
     seen = []
 
     async def scenario():
-        params = StdioServerParameters(command=sys.executable, args=[str(REPO / "T02" / "server.py")], env=env)
+        params = StdioServerParameters(command=sys.executable, args=[str(TOOL_DIR / "T02" / "server.py")], env=env)
         async with Client(params) as client:
             seen.append(str((await client.call_tool("delete_issue", {"issue_id": "QA-125", "idempotency_key": "key-stdio-audit-1"})).content))
             seen.append(str((await client.call_tool("add_comment", {"issue_id": "QA-106", "body": body_marker, "idempotency_key": "key-stdio-audit-2"})).content))
