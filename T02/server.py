@@ -8,15 +8,19 @@ Biến môi trường:
   ISSUE_PROFILE   tên hồ sơ trong policy.json, mặc định readonly.
   ISSUES_FILE     đường dẫn issues.json, mặc định T01/issues.json.
   ISSUE_POLICY    đường dẫn policy.json, mặc định T03/policy.json.
+  AUDIT_FILE      tuỳ chọn, file audit ngoài repo. Không đặt thì audit ghi ra stderr.
+                  Audit không bao giờ ghi ra stdout (stdout là kênh MCP).
 
 Chạy: python T02/server.py   (transport stdio, một client)
 """
 
 import json
 import os
+import re
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Annotated, Any, Literal
+from typing import Annotated, Any, Callable, Literal
 
 from pydantic import Field
 
@@ -33,7 +37,7 @@ from mcp.server.mcpserver.exceptions import (  # noqa: E402
 from mcp.server._method_middleware import MethodMiddleware  # noqa: E402
 from mcp.types import CallToolResult, TextContent, ToolAnnotations  # noqa: E402
 
-from tools import DATA_PATH, TOOL_SCHEMAS, Store, ToolError, dispatch  # noqa: E402
+from tools import DATA_PATH, TOOL_SCHEMAS, WRITE_TOOLS, Store, ToolError, dispatch  # noqa: E402
 
 MIN_TOKEN_LEN = 16
 DEFAULT_POLICY = REPO / "T03" / "policy.json"
@@ -53,6 +57,59 @@ def load_scopes(policy_path: Path, profile: str) -> frozenset[str]:
     if entry is None:
         raise StartupError(f"Không có hồ sơ {profile!r} trong policy.")
     return frozenset(entry["scopes"])
+
+
+ID_RE = re.compile(r"QA-\d+")
+
+
+def audit_target(env: dict[str, str]) -> Path | None:
+    """File audit tuỳ chọn. Từ chối đường dẫn nằm trong repo để log không lẫn vào git."""
+    raw = env.get("AUDIT_FILE", "").strip()
+    if not raw:
+        return None
+    path = Path(raw).resolve()
+    if path == REPO or REPO in path.parents:
+        raise StartupError("AUDIT_FILE phải nằm ngoài repo.")
+    return path
+
+
+class Audit:
+    """Một dòng JSON cho mỗi lệnh ghi (add_comment, delete_issue) và mỗi lần bị từ chối.
+
+    Không ghi token, nội dung bình luận, hay tham số khác. issue_id chỉ được ghi khi đúng dạng QA-<số>.
+    """
+
+    def __init__(self, sink: Callable[[str], None], profile: str) -> None:
+        self._sink = sink
+        self._profile = profile
+
+    def record(self, tool: str, args: Any, result: str, code: str | None = None) -> None:
+        issue = args.get("issue_id") if isinstance(args, dict) else None
+        if not (isinstance(issue, str) and ID_RE.fullmatch(issue)):
+            issue = None
+        line = {
+            "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "profile": self._profile,
+            "tool": tool,
+            "issue_id": issue,
+            "result": result,
+            "code": code,
+        }
+        self._sink(json.dumps(line, ensure_ascii=False))
+
+
+def stderr_sink(line: str) -> None:
+    print(line, file=sys.stderr, flush=True)
+
+
+def file_sink(path: Path) -> Callable[[str], None]:
+    handle = path.open("a", encoding="utf-8", newline="\n")
+
+    def write(line: str) -> None:
+        handle.write(line + "\n")
+        handle.flush()
+
+    return write
 
 
 def read_config(env: dict[str, str]) -> tuple[Path, str, frozenset[str]]:
@@ -86,8 +143,15 @@ class RejectExtraArguments(MethodMiddleware):
         return await call_next(ctx, params)
 
 
-def build_server(store: Store, scopes: frozenset[str]) -> MCPServer:
+def build_server(
+    store: Store,
+    scopes: frozenset[str],
+    profile: str = "unknown",
+    audit_sink: Callable[[str], None] | None = None,
+) -> MCPServer:
     """Tạo MCPServer. Tham số của tool lấy đúng mô tả và enum trong TOOL_SCHEMAS."""
+    audit = Audit(audit_sink or stderr_sink, profile)
+
     mcp = MCPServer(
         name="issues",
         version="1.0.0",
@@ -100,9 +164,16 @@ def build_server(store: Store, scopes: frozenset[str]) -> MCPServer:
 
     def call(name: str, args: dict[str, Any]) -> str:
         try:
-            return json.dumps(dispatch(store, name, args, scopes), ensure_ascii=False)
+            out = dispatch(store, name, args, scopes)
         except ToolError as err:
+            if err.code == "PERMISSION_DENIED":
+                audit.record(name, args, "denied", err.code)
+            elif name in WRITE_TOOLS:
+                audit.record(name, args, "error", err.code)
             raise McpToolError(json.dumps(err.to_dict(), ensure_ascii=False)) from None
+        if name in WRITE_TOOLS:
+            audit.record(name, args, "ok")
+        return json.dumps(out, ensure_ascii=False)
 
     @mcp.tool(name="search_issues", description=_SCHEMA["search_issues"]["description"], annotations=ToolAnnotations(read_only_hint=True))
     def search_issues(
@@ -159,7 +230,13 @@ def main() -> int:
         print(str(exc), file=sys.stderr)
         return 2
     store = Store(json.loads(issues_path.read_text(encoding="utf-8")))
-    build_server(store, scopes).run("stdio")
+    try:
+        target = audit_target(dict(os.environ))
+    except StartupError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    sink = file_sink(target) if target else stderr_sink
+    build_server(store, scopes, profile=profile, audit_sink=sink).run("stdio")
     return 0
 
 

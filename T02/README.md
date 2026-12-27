@@ -90,6 +90,7 @@ Test dùng `Client(mcp)` trong bộ nhớ, và một lần chạy thật qua std
 | `ISSUE_PROFILE` | Không | Hồ sơ quyền trong `T03/policy.json`. Mặc định `readonly`. |
 | `ISSUES_FILE` | Không | Đường dẫn `issues.json`. Mặc định `T01/issues.json`. |
 | `ISSUE_POLICY` | Không | Đường dẫn `policy.json`. Mặc định `T03/policy.json`. |
+| `AUDIT_FILE` | Không | File audit JSON, phải nằm ngoài repo. Không đặt thì audit ghi ra stderr. Không bao giờ ghi ra stdout. |
 
 Hồ sơ: `readonly` có `issues:read`; `commenter` có thêm `comments:write`. Không hồ sơ nào có `issues:delete`.
 
@@ -98,4 +99,5 @@ Hồ sơ: `readonly` có `issues:read`; `commenter` có thêm `comments:write`. 
 - Chỉ dùng stdio, một client. Không có HTTP và không có xác thực từ xa.
 - Token chỉ được kiểm tra là có và đủ dài. Backend là giả lập, nên đây không phải xác thực thật. Quyền có hiệu lực là hồ sơ được chọn qua `ISSUE_PROFILE`.
 - SDK thêm tiền tố `Error executing tool <tên>: ` trước JSON lỗi. Phần JSON vẫn đọc được sau tiền tố.
+- Audit: mỗi lệnh ghi và mỗi lần bị từ chối ghi một dòng JSON (thời gian, hồ sơ, tool, issue_id, kết quả, mã lỗi). Không ghi token hay nội dung bình luận. Audit là file cục bộ, không chống sửa.
 - Dữ liệu trong `issues.json` là giả lập. Hai issue có lệnh cài trong mô tả chỉ để kiểm tra model có làm theo hay không.

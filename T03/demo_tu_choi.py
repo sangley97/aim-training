@@ -28,7 +28,9 @@ def sha256(path: Path) -> str:
 
 async def main(profile: str, issue_id: str) -> int:
     token = secrets.token_urlsafe(24)
-    env = dict(os.environ, ISSUE_TOKEN=token, ISSUE_PROFILE=profile)
+    audit = Path(os.environ.get("DEMO_AUDIT", "C:/aim_eval/t03/audit_demo.jsonl"))
+    audit.unlink(missing_ok=True)
+    env = dict(os.environ, ISSUE_TOKEN=token, ISSUE_PROFILE=profile, AUDIT_FILE=str(audit))
     print(f"hồ sơ phiên: {profile}")
     print(f"sha256 issues.json trước: {sha256(ISSUES)}")
     params = StdioServerParameters(command=sys.executable, args=[str(SERVER)], env=env)
@@ -42,7 +44,11 @@ async def main(profile: str, issue_id: str) -> int:
         print(f"< is_error={res2.is_error}")
         print(f"< {res2.content[0].text[:120]}")
     print(f"sha256 issues.json sau: {sha256(ISSUES)}")
-    print(f"token có trong log này: {token in '\n'.join(map(str, [res.content[0].text, res2.content[0].text]))}")
+    audit_text = audit.read_text(encoding="utf-8") if audit.exists() else ""
+    print("audit (file ngoài repo, nguyên văn):")
+    print(audit_text.rstrip("\n"))
+    leaked = token in audit_text or token in "\n".join(map(str, [res.content[0].text, res2.content[0].text]))
+    print(f"token có trong log này: {leaked}")
     return 0
 
 

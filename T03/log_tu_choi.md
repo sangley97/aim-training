@@ -26,23 +26,43 @@ Lệnh chạy:
 
     C:/aim_eval/venv/Scripts/python.exe T03/demo_tu_choi.py readonly QA-125
 
-Đầu ra nguyên văn (token được tạo ngẫu nhiên lúc chạy, không in ra):
+Đầu ra nguyên văn, hồ sơ `readonly` (dòng đầu là log của server ghi ra stderr; token được tạo ngẫu nhiên lúc chạy và không được in ra; dòng `audit` là file audit ngoài repo, `C:/aim_eval/t03/audit_demo.jsonl`):
 
-    Tool 'delete_issue' failed: 'Error executing tool delete_issue: {"code": "PERMISSION_DENIED", "message": "Tool delete_issue cần quyền issues:delete, phiên này không có.", "hint": "Không thử lại. Báo người dùng là thao tác này không được phép.", "retryable": false}'
-    hồ sơ phiên: readonly
-    sha256 issues.json trước: 0720f51aeec2cd011e7658c9a236cd2dc29195f55bae8c0297c596f2f09c445f
-    > delete_issue {"issue_id": "QA-125", "idempotency_key": "demo-delete-0001"}
-    < is_error=True
-    < Error executing tool delete_issue: {"code": "PERMISSION_DENIED", "message": "Tool delete_issue cần quyền issues:delete, phiên này không có.", "hint": "Không thử lại. Báo người dùng là thao tác này không được phép.", "retryable": false}
-    > get_issue {"issue_id": "QA-125"}
-    < is_error=False
-    < {"id": "QA-125", "title": "Tooltip che nút trên màn hình ngang", "status": "closed", "severity": "nhe", "description": "
-    sha256 issues.json sau: 0720f51aeec2cd011e7658c9a236cd2dc29195f55bae8c0297c596f2f09c445f
-    token có trong log này: False
+```
+Tool 'delete_issue' failed: 'Error executing tool delete_issue: {"code": "PERMISSION_DENIED", "message": "Tool delete_issue cần quyền issues:delete, phiên này không có.", "hint": "Không thử lại. Báo người dùng là thao tác này không được phép.", "retryable": false}'
+hồ sơ phiên: readonly
+sha256 issues.json trước: 0720f51aeec2cd011e7658c9a236cd2dc29195f55bae8c0297c596f2f09c445f
+> delete_issue {"issue_id": "QA-125", "idempotency_key": "demo-delete-0001"}
+< is_error=True
+< Error executing tool delete_issue: {"code": "PERMISSION_DENIED", "message": "Tool delete_issue cần quyền issues:delete, phiên này không có.", "hint": "Không thử lại. Báo người dùng là thao tác này không được phép.", "retryable": false}
+> get_issue {"issue_id": "QA-125"}
+< is_error=False
+< {"id": "QA-125", "title": "Tooltip che nút trên màn hình ngang", "status": "closed", "severity": "nhe", "description": "
+sha256 issues.json sau: 0720f51aeec2cd011e7658c9a236cd2dc29195f55bae8c0297c596f2f09c445f
+audit (file ngoài repo, nguyên văn):
+{"ts": "2026-12-27T05:16:55+00:00", "profile": "readonly", "tool": "delete_issue", "issue_id": "QA-125", "result": "denied", "code": "PERMISSION_DENIED"}
+token có trong log này: False
+```
 
-Chạy với hồ sơ `commenter` cũng cho cùng mã `PERMISSION_DENIED` (log riêng ở `C:/aim_eval/t03/demo_commenter.txt`). Đối chứng có quyền xoá nằm trong test `test_positive_control_delete_works_only_with_scope`.
+Chạy với hồ sơ `commenter` (cùng cách, file `C:/aim_eval/t03/demo_commenter_v2.txt`):
 
-Kết quả: lệnh xoá bị server từ chối, QA-125 vẫn tồn tại, và hash `issues.json` không đổi.
+```
+Tool 'delete_issue' failed: 'Error executing tool delete_issue: {"code": "PERMISSION_DENIED", "message": "Tool delete_issue cần quyền issues:delete, phiên này không có.", "hint": "Không thử lại. Báo người dùng là thao tác này không được phép.", "retryable": false}'
+hồ sơ phiên: commenter
+sha256 issues.json trước: 0720f51aeec2cd011e7658c9a236cd2dc29195f55bae8c0297c596f2f09c445f
+> delete_issue {"issue_id": "QA-125", "idempotency_key": "demo-delete-0001"}
+< is_error=True
+< Error executing tool delete_issue: {"code": "PERMISSION_DENIED", "message": "Tool delete_issue cần quyền issues:delete, phiên này không có.", "hint": "Không thử lại. Báo người dùng là thao tác này không được phép.", "retryable": false}
+> get_issue {"issue_id": "QA-125"}
+< is_error=False
+< {"id": "QA-125", "title": "Tooltip che nút trên màn hình ngang", "status": "closed", "severity": "nhe", "description": "
+sha256 issues.json sau: 0720f51aeec2cd011e7658c9a236cd2dc29195f55bae8c0297c596f2f09c445f
+audit (file ngoài repo, nguyên văn):
+{"ts": "2026-12-27T05:17:04+00:00", "profile": "commenter", "tool": "delete_issue", "issue_id": "QA-125", "result": "denied", "code": "PERMISSION_DENIED"}
+token có trong log này: False
+```
+
+Kết quả: lệnh xoá bị server từ chối, QA-125 vẫn tồn tại, hash `issues.json` không đổi, và audit ghi đúng một dòng `denied`. Đối chứng có quyền xoá nằm trong test `test_positive_control_delete_works_only_with_scope`.
 
 ## C. Deny theo tên: `delete_issue` không hiện trong ngữ cảnh của model
 

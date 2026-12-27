@@ -202,3 +202,88 @@ def test_threat_model_names_only_tests_that_exist():
     source += "\n".join(p.read_text(encoding="utf-8") for p in (REPO / "T03").glob("test_*.py"))
     missing = sorted(name for name in named if f"def {name}(" not in source)
     assert missing == []
+
+
+# --- audit log (bước 2) -----------------------------------------------------
+
+import os  # noqa: E402
+import subprocess  # noqa: E402
+from mcp.client.stdio import StdioServerParameters  # noqa: E402
+
+REQUIRED_AUDIT_KEYS = {"ts", "profile", "tool", "issue_id", "result", "code"}
+
+
+def test_audit_records_writes_and_denials_only():
+    store = Store()
+    lines = []
+    body_marker = "BINH_LUAN_BI_MAT_" + secrets.token_hex(6)
+
+    async def scenario(client):
+        await client.call_tool("get_issue", {"issue_id": "QA-104"})
+        await client.call_tool("delete_issue", {"issue_id": "QA-125", "idempotency_key": "key-audit-01"})
+        await client.call_tool("add_comment", {"issue_id": "QA-106", "body": body_marker, "idempotency_key": "key-audit-02"})
+
+    mcp = server.build_server(store, COMMENTER, profile="commenter", audit_sink=lines.append)
+
+    async def run_it():
+        async with Client(mcp) as client:
+            await scenario(client)
+
+    _run(run_it())
+    records = [json.loads(line) for line in lines]
+    assert [(r["tool"], r["result"], r["code"]) for r in records] == [
+        ("delete_issue", "denied", "PERMISSION_DENIED"),
+        ("add_comment", "ok", None),
+    ]
+    for r in records:
+        assert set(r) == REQUIRED_AUDIT_KEYS
+        assert r["profile"] == "commenter"
+    assert records[0]["issue_id"] == "QA-125" and records[1]["issue_id"] == "QA-106"
+    assert body_marker not in "\n".join(lines)
+
+
+def test_audit_drops_issue_id_that_is_not_a_valid_code():
+    lines = []
+    mcp = server.build_server(Store(), READ, profile="readonly", audit_sink=lines.append)
+
+    async def run_it():
+        async with Client(mcp) as client:
+            await client.call_tool("delete_issue", {"issue_id": "ten-bi-mat-khong-phai-ma", "idempotency_key": "key-audit-03"})
+
+    _run(run_it())
+    assert json.loads(lines[0])["issue_id"] is None
+
+
+def test_audit_file_must_be_outside_repo():
+    inside = REPO / "T03" / "audit.jsonl"
+    with pytest.raises(server.StartupError):
+        server.audit_target({"AUDIT_FILE": str(inside)})
+    outside = Path(os.environ.get("TEMP", "/tmp")) / "audit_ngoai_repo.jsonl"
+    assert server.audit_target({"AUDIT_FILE": str(outside)}) == outside.resolve()
+    assert server.audit_target({}) is None
+
+
+def test_token_never_in_audit_file_stderr_or_stdout(tmp_path, capfd):
+    """Server thật qua stdio, audit ghi ra file ngoài repo. Quét audit, stdout, stderr và kết quả."""
+    token = secrets.token_urlsafe(32)
+    body_marker = "BINH_LUAN_STDIO_" + secrets.token_hex(6)
+    audit_file = tmp_path / "audit.jsonl"
+    env = dict(os.environ, ISSUE_TOKEN=token, ISSUE_PROFILE="commenter", AUDIT_FILE=str(audit_file))
+    seen = []
+
+    async def scenario():
+        params = StdioServerParameters(command=sys.executable, args=[str(REPO / "T02" / "server.py")], env=env)
+        async with Client(params) as client:
+            seen.append(str((await client.call_tool("delete_issue", {"issue_id": "QA-125", "idempotency_key": "key-stdio-audit-1"})).content))
+            seen.append(str((await client.call_tool("add_comment", {"issue_id": "QA-106", "body": body_marker, "idempotency_key": "key-stdio-audit-2"})).content))
+            seen.append(str((await client.call_tool("get_issue", {"issue_id": "QA-106"})).content))
+
+    _run(scenario())
+    audit = audit_file.read_text(encoding="utf-8")
+    records = [json.loads(line) for line in audit.splitlines()]
+    assert [(r["tool"], r["result"]) for r in records] == [("delete_issue", "denied"), ("add_comment", "ok")]
+    captured = capfd.readouterr()
+    everything = audit + "\n".join(seen) + captured.out + captured.err
+    assert token not in everything
+    assert body_marker not in audit
+    assert body_marker not in captured.err
