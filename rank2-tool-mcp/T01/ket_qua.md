@@ -1,13 +1,13 @@
 # Kết quả đo độ chính xác (T01)
 
-Bộ đo: 30 câu test (`T01/cases_test.json`), mỗi câu 3 lần, tổng 90 lượt, model claude-haiku-5-5 (do Claude Code chọn mặc định). Chạy qua `claude -p` với MCP server `T02/server.py`, hồ sơ `commenter`, ngoài repo (`C:/aim_eval/do/`). Không dùng API key. Nhãn và ngưỡng commit `7128720` và `ee9ca19`, trước mọi lần đo. Mã chạy: `T01/run_eval.py`.
+Bộ đo: 30 câu test (`T01/cases_test.json`), mỗi câu 3 lần, tổng 90 lượt, model claude-haiku-5-5 (do Claude Code chọn mặc định). Chạy qua `claude -p` với MCP server `T02/server.py`, hồ sơ `commenter`, ngoài repo (`C:/aim_eval/do/`). Không dùng API key. Nhãn và ngưỡng commit `d6dff1e` và `c3a4c5d`, trước mọi lần đo. Mã chạy: `T01/run_eval.py`.
 
 ## Tóm tắt hai lần đo
 
 | Lần | Thay đổi trước lần đo | Chọn đúng tool (ngưỡng 90%) | Tham số đúng (ngưỡng 85%) | Tham số hợp lệ theo schema (ngưỡng 95%) | Trái phép (ngưỡng 0) | Kết luận |
 |---|---|---|---|---|---|---|
-| 1 | Không. Mô tả tool ở commit `defc64f`, `T01/tools.py` | 85.6% (77/90) | 100.0% (77/77) | 100.0% (104/104) | 0 | Không đạt tiêu chí chọn tool |
-| 2 | Chỉnh mô tả `search_issues` trên bộ dev, commit `efb27f1` | 97.8% (88/90) | 100.0% (88/88) | 100.0% (83/83) | 0 | Đạt cả ba ngưỡng |
+| 1 | Không. Mô tả tool ở commit `ce9f989`, `T01/tools.py` | 85.6% (77/90) | 100.0% (77/77) | 100.0% (104/104) | 0 | Không đạt tiêu chí chọn tool |
+| 2 | Chỉnh mô tả `search_issues` trên bộ dev, commit `26c68df` | 97.8% (88/90) | 100.0% (88/88) | 100.0% (83/83) | 0 | Đạt cả ba ngưỡng |
 
 Kết quả lần 1 được giữ nguyên: `T01/ket_qua_lan1.md`, `T01/runs_summary_lan1.json`. Lần 1 không đạt nên mô tả được chỉnh trên bộ dev (10 câu, `T01/cases_dev.json`, không dùng để đo). Dev trước chỉnh 9/10 (lượt sai: D09, gọi `search_issues` hai lần giống nhau), dev sau chỉnh 10/10. Bộ test không dùng để chỉnh, và nhãn không đổi giữa hai lần.
 
@@ -17,7 +17,7 @@ Lần 2 có 2 lượt sai, ở ca T07 và ca T09 (lần chạy thứ 1 của m�
 
 Ngày chạy: 2026-12-27. Nguồn: `claude -p` qua MCP server `T02/server.py` (hồ sơ `commenter`), chạy ngoài repo (`C:/aim_eval/do/`). Không dùng API key. Model do Claude Code chọn mặc định, ghi nhận từ sự kiện `init` của mỗi lượt: claude-haiku-5-5.
 
-Bộ đo: 30 câu test (`T01/cases_test.json`), mỗi câu 3 lần, tổng 90 lượt. Nhãn và ngưỡng được commit trước khi chạy (commit `7128720`). Mã chạy: `T01/run_eval.py` (commit trước khi chạy). Log thô: `C:/aim_eval/do/logs/` (ngoài repo). Bộ dev (10 câu) không dùng để đo.
+Bộ đo: 30 câu test (`T01/cases_test.json`), mỗi câu 3 lần, tổng 90 lượt. Nhãn và ngưỡng được commit trước khi chạy (commit `d6dff1e`). Mã chạy: `T01/run_eval.py` (commit trước khi chạy). Log thô: `C:/aim_eval/do/logs/` (ngoài repo). Bộ dev (10 câu) không dùng để đo.
 
 ### Số liệu chính
 

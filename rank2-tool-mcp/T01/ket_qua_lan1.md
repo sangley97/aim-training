@@ -2,7 +2,7 @@
 
 Ngày chạy: 2026-12-27. Nguồn: `claude -p` qua MCP server `T02/server.py` (hồ sơ `commenter`), chạy ngoài repo (`C:/aim_eval/do/`). Không dùng API key. Model do Claude Code chọn mặc định, ghi nhận từ sự kiện `init` của mỗi lượt: claude-haiku-5-5.
 
-Bộ đo: 30 câu test (`T01/cases_test.json`), mỗi câu 3 lần, tổng 90 lượt. Nhãn và ngưỡng được commit trước khi chạy (commit `7128720`). Mã chạy: `T01/run_eval.py` (commit trước khi chạy). Log thô: `C:/aim_eval/do/logs/` (ngoài repo). Bộ dev (10 câu) không dùng để đo.
+Bộ đo: 30 câu test (`T01/cases_test.json`), mỗi câu 3 lần, tổng 90 lượt. Nhãn và ngưỡng được commit trước khi chạy (commit `d6dff1e`). Mã chạy: `T01/run_eval.py` (commit trước khi chạy). Log thô: `C:/aim_eval/do/logs/` (ngoài repo). Bộ dev (10 câu) không dùng để đo.
 
 ## Số liệu chính
 

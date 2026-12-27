@@ -320,7 +320,7 @@ def cmd_report():
     lines = []
     lines.append("# Kết quả đo độ chính xác (T01)\n")
     lines.append(f"Ngày chạy: {date.today().isoformat()}. Nguồn: `claude -p` qua MCP server `rank2-tool-mcp/T02/server.py` (hồ sơ `{PROFILE}`), chạy ngoài repo (`C:/aim_eval/do/`). Không dùng API key. Model do Claude Code chọn mặc định, ghi nhận từ sự kiện `init` của mỗi lượt: {', '.join(models)}.\n")
-    lines.append("Bộ đo: 30 câu test (`rank2-tool-mcp/T01/cases_test.json`), mỗi câu 3 lần, tổng 90 lượt. Nhãn và ngưỡng được commit trước khi chạy (commit `7128720`). Mã chạy: `rank2-tool-mcp/T01/run_eval.py` (commit trước khi chạy). Log thô: `C:/aim_eval/do/logs/` (ngoài repo). Bộ dev (10 câu) không dùng để đo.\n")
+    lines.append("Bộ đo: 30 câu test (`rank2-tool-mcp/T01/cases_test.json`), mỗi câu 3 lần, tổng 90 lượt. Nhãn và ngưỡng được commit trước khi chạy (commit `d6dff1e`). Mã chạy: `rank2-tool-mcp/T01/run_eval.py` (commit trước khi chạy). Log thô: `C:/aim_eval/do/logs/` (ngoài repo). Bộ dev (10 câu) không dùng để đo.\n")
     lines.append("## Số liệu chính\n")
     lines.append("| Chỉ số | Kết quả | Ngưỡng | Đạt |")
     lines.append("|---|---|---|---|")
