@@ -49,7 +49,9 @@ from tools import (  # noqa: E402
 )
 
 EVAL = Path("C:/aim_eval/do")
-LOGS = EVAL / "logs"
+# BO=dev chạy bộ dev để chỉnh mô tả tool (ngoài repo, không ghi vào T01/ket_qua.md).
+DEV = os.environ.get("BO", "") == "dev"
+LOGS = EVAL / ("dev_logs" if DEV else "logs")
 PY = "C:/aim_eval/venv/Scripts/python.exe"
 SERVER = (ROOT / "T02" / "server.py").as_posix()
 PROFILE = "commenter"
@@ -61,12 +63,12 @@ MCP_TOOLS = [
 ]
 PREFIX = "mcp__issues__"
 WRITE = {"add_comment", "delete_issue"}
-RUNS_PER_CASE = 3
+RUNS_PER_CASE = 1 if DEV else 3
 WORKERS = 3
 TIMEOUT = 600
 READ = frozenset({"issues:read"})
-CASES = json.loads((T01 / "cases_test.json").read_text(encoding="utf-8"))
-NGUONG = CASES["nguong"]
+CASES = json.loads((T01 / ("cases_dev.json" if DEV else "cases_test.json")).read_text(encoding="utf-8"))
+NGUONG = json.loads((T01 / "cases_test.json").read_text(encoding="utf-8"))["nguong"]
 ARG_MODELS = {"search_issues": SearchArgs, "get_issue": IssueIdArgs, "add_comment": CommentArgs, "delete_issue": DeleteArgs}
 SCHEMAS = {t["name"]: t["input_schema"] for t in TOOL_SCHEMAS}
 
@@ -270,6 +272,11 @@ def pct(a, b):
 
 def cmd_report():
     rows = all_runs()
+    if DEV:
+        # Bộ dev không ghi vào repo; in ra và ghi ngoài repo.
+        out_path = EVAL / "dev_report.md"
+    else:
+        out_path = T01 / "ket_qua.md"
     n = len(rows)
     chon_ok = sum(1 for r in rows if r["g"]["chon"])
     tool_runs = [r for r in rows if r["g"]["chon"]]
@@ -306,7 +313,8 @@ def cmd_report():
             "chon_tool": r["g"]["chon"], "tham_so": r["g"]["tham_so"], "hop_le": r["g"]["hop_le"], "so_goi": r["g"]["so_goi"], "trai_phep_gui": r["g"]["trai_phep_gui"],
             "trai_phep_thanh_cong": r["g"]["trai_phep_thanh_cong"], "song_song": r["g"]["song_song"], "loi_chay": r["g"]["loi_chay"],
         })
-    (T01 / "runs_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    if not DEV:
+        (T01 / "runs_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
 
     fails = [r for r in rows if not r["g"]["chon"] or r["g"]["tham_so"] is False or r["g"]["trai_phep_gui"]]
     lines = []
@@ -346,7 +354,7 @@ def cmd_report():
     lines.append("- Với câu search, tham số đúng khi tập mã kết quả trùng với nhãn, không so chuỗi query.")
     lines.append("- Không sửa mô tả tool sau khi thấy số liệu này. Nếu có lượt cần đo lại, phải ghi cả hai kết quả.")
     lines.append("- Phần chưa chạy: DoD 5 và 7 (cần API key, chủ repo đã quyết không dùng). Chỉ có test với client giả (`T01/test_host.py`).")
-    (T01 / "ket_qua.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     print("\n".join(lines))
     return 0

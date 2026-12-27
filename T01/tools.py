@@ -341,6 +341,7 @@ TOOL_SCHEMAS: list[dict[str, Any]] = [
             "mức nghiêm trọng, hoặc có một chữ nào đó. "
             "KHÔNG dùng khi người dùng đã nêu mã issue; khi đó dùng get_issue. "
             "KHÔNG dùng để ghi hay bình luận. "
+            "Gọi đúng một lần cho mỗi điều kiện: kết quả đã đầy đủ, không gọi lại cùng tham số và không gọi thêm để kiểm tra. "
             "Trả về tổng số, danh sách rút gọn (mã, tiêu đề, trạng thái, mức độ) và next_cursor "
             "(null khi đã hết trang)."
         ),
@@ -348,17 +349,17 @@ TOOL_SCHEMAS: list[dict[str, Any]] = [
             {
                 "query": {
                     "type": ["string", "null"],
-                    "description": "Từ khoá tìm trong tiêu đề và mô tả, không phân biệt hoa thường. Null nếu không tìm theo từ khoá.",
+                    "description": "Từ khoá tìm trong tiêu đề và mô tả, không phân biệt hoa thường. Dùng giá trị null của JSON (không phải chuỗi 'null') nếu không tìm theo từ khoá.",
                 },
                 "status": {
                     "type": ["string", "null"],
                     "enum": [*STATUSES, None],
-                    "description": "Lọc theo trạng thái. Null nếu không lọc.",
+                    "description": "Lọc theo trạng thái. Dùng giá trị null của JSON nếu không lọc.",
                 },
                 "severity": {
                     "type": ["string", "null"],
                     "enum": [*SEVERITIES, None],
-                    "description": "Lọc theo mức nghiêm trọng. Null nếu không lọc.",
+                    "description": "Lọc theo mức nghiêm trọng. Dùng giá trị null của JSON nếu không lọc.",
                 },
                 "page_size": {
                     "type": ["integer", "null"],
