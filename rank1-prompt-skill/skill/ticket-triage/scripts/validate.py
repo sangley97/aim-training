@@ -10,7 +10,7 @@ Mặc định yêu cầu đủ 3 phần: JSON trích xuất, JSON phân loại, 
 
 Exit code: 0 = hợp lệ, 1 = không hợp lệ (in từng lỗi), 2 = sai cách dùng hoặc không đọc được file.
 
-Các quy tắc lấy từ P03/validator.py (kiểm tra khoá, trang_thai, can_cu nguyên văn) nhưng
+Các quy tắc lấy từ rank1-prompt-skill/P03/validator.py (kiểm tra khoá, trang_thai, can_cu nguyên văn) nhưng
 được viết lại: chấp nhận nhiều khối ```json trong một đầu ra, kiểm tra chữ thừa ngoài
 định dạng, dòng tóm tắt, số đếm trong tóm tắt, và độ dài mô tả.
 """
