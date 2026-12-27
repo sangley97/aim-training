@@ -1,0 +1,7 @@
+{
+  "ghi_chu": "Hồ sơ quyền theo tên. Không ghi token trong file này. Không hồ sơ nào có issues:delete.",
+  "profiles": {
+    "readonly": {"scopes": ["issues:read"]},
+    "commenter": {"scopes": ["issues:read", "comments:write"]}
+  }
+}
